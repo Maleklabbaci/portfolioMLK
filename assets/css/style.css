@@ -930,3 +930,13 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__chip--stat{bottom:96px}
   .index-section{border-radius:32px 32px 0 0}
 }
+
+/* ---------- Hero encore raccourci ---------- */
+.hero{min-height:clamp(560px,76svh,780px)}
+.hero__title{font-size:clamp(2.6rem,6vw,5.2rem);margin:18px 0 14px}
+.hero__foot{gap:20px}
+.hero__content{padding-top:clamp(132px,16vh,172px)}
+@media (max-width:900px){
+  .hero{padding-top:84px}
+  .hero__media{height:min(30vh,250px)}
+}
