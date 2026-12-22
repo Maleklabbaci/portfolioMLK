@@ -268,14 +268,13 @@ a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shad
 @media (max-width:1000px){
   #craftDetail,.real-cat{scroll-margin-top:76px}
   .real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .real-grid--ai{grid-template-columns:1fr}
   .real-grid--video{grid-template-columns:repeat(3,minmax(0,1fr))}
   .real__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real-stat:nth-child(odd){border-left:0}
   .real-stat:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:700px){
-  .real-grid--dev,.real-grid--design,.real-grid--ai,.real-grid--growth{grid-template-columns:1fr}
+  .real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:1fr}
   .real-grid--video{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real__head{gap:18px;margin-block:28px 30px}
   .real__title{font-size:clamp(2.3rem,9vw,3.6rem)}
@@ -1356,4 +1355,10 @@ body[data-page="realisations"] .folio{border-top:0;padding-top:clamp(52px,7vw,84
   #cat-ai .real-chips{display:none}
   #cat-ai .real-card.ai-cut{display:none}
   #cat-ai .ai-more-btn{display:flex;margin:22px auto 0;padding:13px 28px;border:0;border-radius:999px;background:#0071E3;color:#fff;font-size:.9rem;font-weight:600;font-family:inherit;cursor:pointer}
+}
+@media (max-width:700px){
+  #cat-ai .real-grid{gap:10px}
+  #cat-ai .real-card__body{padding:14px}
+  #cat-ai .real-card__type{font-size:.65rem}
+  #cat-ai .real-card__name{font-size:.95rem}
 }
