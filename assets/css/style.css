@@ -880,3 +880,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .hero__content{padding-top:0}
 }
+
+/* ---------- Barre minimale : nom, trois mots, langue ---------- */
+.header__inner{height:64px;max-width:none;padding-inline:clamp(20px,4vw,56px);position:relative}
+.brand strong{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
+.nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
+.nav a{font-size:.9rem}
+.nav a[href="#index"],.nav a[href="#portfolio"],.nav a[href="#about"],.nav a.nav__cv{display:none}
+.lang{font-size:.85rem}
