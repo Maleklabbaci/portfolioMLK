@@ -1249,3 +1249,21 @@ body[data-page="craft"] .real{padding-top:26px}
 .footer{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 html[data-page="home"] .footer{background:#000;border-top-color:rgba(255,255,255,.14)}
 html[data-page="home"] .footer__inner{color:rgba(255,255,255,.62)}
+
+/* ---------- Page Projets Réels refaite comme l'accueil : hero clair + fiches alternées ---------- */
+body[data-page="projets"] .stage{display:none!important}
+body[data-page="projets"] .work-m{display:block;padding-block:clamp(60px,8vw,110px)}
+body[data-page="projets"] .work-m .sec-head{display:none!important}
+#workMobile{scroll-margin-top:80px}
+@media (min-width:901px){
+  body[data-page="projets"] .work-m__item{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(36px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,110px);background:transparent;border:0;box-shadow:none;padding:0}
+  body[data-page="projets"] .work-m__item:first-child{margin-top:8px}
+  body[data-page="projets"] .work-m__item:nth-child(even) .work-m__shot{order:2}
+  body[data-page="projets"] .work-m__item:nth-child(even) .work-m__text{order:1}
+  body[data-page="projets"] .work-m .shot{border-radius:22px;box-shadow:0 30px 80px rgba(15,23,42,.16);border:1px solid rgba(22,32,51,.10)}
+  body[data-page="projets"] .work-m__text h2{font-size:clamp(2rem,3.4vw,3.1rem);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:14px 0}
+  body[data-page="projets"] .work-m__text p{color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:480px}
+  body[data-page="projets"] .work-m__meta{color:#0071E3;font-weight:600;letter-spacing:.08em}
+  body[data-page="projets"] .work-m__link{display:inline-flex;align-items:center;gap:6px;background:#0071E3;color:#fff;border-radius:999px;padding:12px 22px;font-size:.9rem;font-weight:600;margin-top:24px;text-decoration:none;transition:background .3s,transform .3s}
+  body[data-page="projets"] .work-m__link:hover{background:#0077ED;transform:translateY(-1px)}
+}
