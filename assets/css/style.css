@@ -71,14 +71,14 @@ h1,h2,p,figure{margin:0}
 .header.is-over-media .lang{border-color:rgba(255,255,255,.7)}
 
 /* ---------- Menu mobile ---------- */
-.menu{position:fixed;inset:0;z-index:95;background:var(--paper);color:var(--ink);padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-101%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
+.menu{position:fixed;inset:0;z-index:95;background:var(--paper);color:var(--ink);padding:88px 28px 28px;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;transform:translateY(-101%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
 .menu.is-open{transform:none;visibility:visible}
-.menu nav a{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(2rem,9vw,3.4rem);font-weight:500;letter-spacing:-.055em}
-.menu nav a span:first-child{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:0;color:var(--accent)}
-.menu__foot{display:flex;flex-direction:column;gap:6px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.menu__langrow{display:flex;gap:10px;margin-bottom:26px}
-.menu__langopt{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.menu__langopt.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.menu nav a{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid rgba(15,23,42,.08);padding:15px 2px;font-size:clamp(1.7rem,6.8vw,2rem);font-weight:400;color:#1D1D1F;letter-spacing:-.01em;transition:color .25s ease}
+.menu nav a span:first-child{display:none}
+.menu__foot{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:18px;font-size:.78rem;letter-spacing:.01em;color:#86868B}
+.menu__langrow{display:flex;gap:2px;background:#E9E9EE;border-radius:999px;padding:3px;margin-bottom:22px}
+.menu__langopt{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border:0;border-radius:999px;background:transparent;color:#55565B;font-family:inherit;font-size:.72rem;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+.menu__langopt.is-active{background:#fff;color:#1D1D1F;box-shadow:0 1px 5px rgba(15,23,42,.14)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--white);isolation:isolate}
@@ -494,7 +494,7 @@ body{background:var(--paper);color:var(--ink)}
 
 /* ---------- Menu mobile : verre clair ---------- */
 .menu{background:radial-gradient(640px 420px at 90% 0%,rgba(37,99,235,.10),transparent 60%),rgba(247,248,250,.97);color:#162033;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.menu__langopt.is-active{background:#2563EB;color:#fff;border-color:transparent}
+.menu__langopt.is-active{background:#fff;color:#1D1D1F;box-shadow:0 1px 5px rgba(15,23,42,.14)}
 
 /* ---------- Hero : la photo fond dans le fond clair ---------- */
 .hero{color:#162033}
@@ -642,7 +642,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
 .progress span{background:#0071E3;box-shadow:none}
 .progress span::after{display:none}
 .menu{background:rgba(251,251,253,.94);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
-.menu__langopt.is-active{background:#0071E3}
+.menu__langopt.is-active{background:#fff;color:#1D1D1F;box-shadow:0 1px 5px rgba(15,23,42,.14)}
 
 /* ---------- Hero centré façon page produit Apple ---------- */
 .hero{background:#FBFBFD;color:#1D1D1F}
@@ -1471,3 +1471,15 @@ body[data-page="projets"] #allProjects{background:var(--paper-2)}
 .reel-view.is-info-hidden .reel-slide__info::before{opacity:0}
 .reel-hide-btn{align-self:flex-start;margin-top:6px;background:rgba(245,245,247,.92);color:#0A0A0C;font-family:inherit;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:11px 20px;border:0;border-radius:999px;cursor:pointer;transition:transform .25s ease,background .25s ease}
 .reel-hide-btn:hover{background:#fff;transform:translateY(-1px)}
+/* Menu telephone facon Apple : burger -> croix animee, liens en cascade douce */
+.menu-btn__bars::before,.menu-btn__bars::after{transition:transform .35s ease,width .35s ease}
+body.menu-open .menu-btn__bars::before{transform:translateY(3.5px) rotate(45deg);width:20px}
+body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg);width:20px}
+.menu nav a.is-active{color:#0071E3}
+@keyframes menuLinkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.menu.is-open nav a{animation:menuLinkIn .5s cubic-bezier(.22,1,.36,1) both}
+.menu.is-open nav a:nth-child(2){animation-delay:.05s}
+.menu.is-open nav a:nth-child(3){animation-delay:.1s}
+.menu.is-open nav a:nth-child(4){animation-delay:.15s}
+.menu.is-open nav a:nth-child(5){animation-delay:.2s}
+.menu.is-open nav a:nth-child(6){animation-delay:.25s}
