@@ -1035,3 +1035,10 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__media img{opacity:.45}
   .hero__shade{background:linear-gradient(180deg,rgba(251,251,253,.88) 0%,rgba(251,251,253,.52) 55%,rgba(251,251,253,.36) 100%)}
 }
+
+/* ---------- Phone : FIVE CRAFTS encore réduite (-35%) + photo à 60% ---------- */
+@media (max-width:900px){
+  .index-section{padding-top:26px}
+  .hero__media img{opacity:.6}
+  .hero__shade{background:linear-gradient(180deg,rgba(251,251,253,.82) 0%,rgba(251,251,253,.44) 55%,rgba(251,251,253,.3) 100%)}
+}
