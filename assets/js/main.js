@@ -24,7 +24,8 @@
       'next.tag':'LA SUITE','next.title':'Le travail, en vrai.','next.text':'Les détails sont sur leurs propres pages : projets réels, réalisations par métier, parcours et contact.','next.ctaProjects':'Voir les projets réels','next.ctaReal':'Voir les réalisations',
       'craft.projects':'projets','craft.scroll':'Voir les projets','craft.back':'Tous les métiers','craft.prev':'← Précédent','craft.next':'Suivant →','hub.tag':'LES MÉTIERS','hub.title':'Six métiers, six pages.','hub.text':'Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.',
       'proj.eyebrow':'PROJETS RÉELS · iVISION AGENCY','proj.title':'Projets réels.','proj.intro':'Les 79 projets et livrables du studio iVISION, en captures réelles : sites vitrines, produits IA, vidéos, designs et campagnes — tous métiers confondus.','proj.count':'projets au total','proj.scroll':'Voir les projets','proj.flagship':'SÉLECTION PHARE',
-      'all.tag':'TOUS LES PROJETS','all.title':'Tout le travail, au même endroit.','all.intro':'Les 79 projets et livrables du studio, tous métiers confondus. Filtre par métier ou clique une carte pour ouvrir le projet.','all.filterAll':'Tous','all.empty':'Aucun projet ici pour le moment.',
+      'all.tag':'TOUS LES PROJETS','all.title':'Tout le travail, au même endroit.','all.intro':'Dans l\'ordre, sans tout mélanger : d\'abord les grands projets, puis les vidéos, les designs, et le reste. Clique une carte pour ouvrir le projet.','all.filterAll':'Tous','all.empty':'Aucun projet ici pour le moment.',
+      'grp.grands':'Grands projets','grp.videos':'Vidéos','grp.designs':'Designs','grp.reste':'Le reste',
       'p0':'Leadership & CEO','p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
@@ -89,7 +90,8 @@
       'next.tag':"WHAT'S NEXT",'next.title':'The work, for real.','next.text':'The details live on their own pages: real projects, showcase by craft, background and contact.','next.ctaProjects':'See real projects','next.ctaReal':'See the showcase',
       'craft.projects':'projects','craft.scroll':'See the projects','craft.back':'All crafts','craft.prev':'← Previous','craft.next':'Next →','hub.tag':'THE CRAFTS','hub.title':'Six crafts, six pages.','hub.text':'Pick a craft: each one has its own page with its projects in detail.',
       'proj.eyebrow':'REAL PROJECTS · iVISION AGENCY','proj.title':'Real projects.','proj.intro':'All 79 projects and deliverables from the iVISION studio, in real captures: showcase sites, AI products, videos, designs and campaigns — across every craft.','proj.count':'projects in total','proj.scroll':'See the projects','proj.flagship':'FLAGSHIP PICKS',
-      'all.tag':'ALL PROJECTS','all.title':'All the work, in one place.','all.intro':'All 79 projects and deliverables from the studio, across every craft. Filter by craft or click a card to open the project.','all.filterAll':'All','all.empty':'Nothing here yet.',
+      'all.tag':'ALL PROJECTS','all.title':'All the work, in one place.','all.intro':'In order, never mixed together: big projects first, then videos, designs, and the rest. Click a card to open the project.','all.filterAll':'All','all.empty':'Nothing here yet.',
+      'grp.grands':'Big projects','grp.videos':'Videos','grp.designs':'Designs','grp.reste':'The rest',
       'p0':'Leadership & CEO','p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
@@ -333,40 +335,54 @@
       /* Tous les projets sur la page Projets Réels : mêmes cartes, tous métiers */
       const allGrid = document.getElementById('allProjectsGrid');
       if (allGrid) {
+        const ALL_GROUPS = [
+          { key:'grands', cats:['lead','dev','ai'] },
+          { key:'videos', cats:['video'] },
+          { key:'designs', cats:['design'] },
+          { key:'reste', cats:['growth'] }
+        ];
         let allHtml = '';
-        cats.forEach(cat => {
-          const items = Array.isArray(SITE.showcase[cat.key]) ? SITE.showcase[cat.key] : [];
-          items.forEach(it => {
-            const url = resolveUrl(it.url);
-            const tag = url ? 'a' : 'article';
-            const ctaKey = cat.key === 'video' ? 'real.watch' : 'real.view';
-            let media = '';
-            if (it.thumb) {
-              media = '<div class="real-card__media real-card__media--thumb">'
-                + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
-                + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
-                + '</div>';
-            } else if (it.img) {
-              media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy"></div>';
-            } else {
-              media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
-            }
-            const chips = Array.isArray(it.features) && it.features.length
-              ? '<ul class="real-chips">' + it.features.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '';
-            const typeHtml = it.type
-              ? '<span class="real-card__type">' + esc(it.type) + '</span>'
-              : '<span class="real-card__type" data-i18n="cat.' + cat.key + '.title">' + esc(I18N[lang]['cat.' + cat.key + '.title'] || cat.key) + '</span>';
-            allHtml += '<' + tag + ' class="real-card all-projects__card" data-craft="' + cat.key + '" data-anim'
-              + (url ? ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"' : '') + '>'
-              + media
-              + '<div class="real-card__body">'
-              + typeHtml
-              + '<h4 class="real-card__name">' + esc(it.name) + '</h4>'
-              + (it.desc ? '<p class="real-card__desc">' + esc(it.desc) + '</p>' : '')
-              + chips
-              + (url ? '<span class="real-card__cta" data-i18n="' + ctaKey + '">' + esc(I18N[lang][ctaKey] || '') + '</span>' : '')
-              + '</div></' + tag + '>';
+        ALL_GROUPS.forEach((group, gi) => {
+          const groupCats = group.cats.map(k => cats.find(c => c.key === k)).filter(Boolean);
+          const groupCount = groupCats.reduce((n, c) => n + (Array.isArray(SITE.showcase[c.key]) ? SITE.showcase[c.key].length : 0), 0);
+          allHtml += '<div class="all-projects__group" data-group="' + group.key + '">';
+          allHtml += '<div class="all-projects__group-head"><span class="all-projects__group-num">0' + (gi + 1) + '</span><h3 class="all-projects__group-title" data-i18n="grp.' + group.key + '">' + esc(I18N[lang]['grp.' + group.key] || group.key) + '</h3><span class="all-projects__group-count">' + groupCount + ' <span data-i18n="craft.projects">' + esc(I18N[lang]['craft.projects'] || '') + '</span></span></div>';
+          allHtml += '<div class="all-projects__grid real-grid">';
+          groupCats.forEach(cat => {
+            const items = Array.isArray(SITE.showcase[cat.key]) ? SITE.showcase[cat.key] : [];
+            items.forEach(it => {
+              const url = resolveUrl(it.url);
+              const tag = url ? 'a' : 'article';
+              const ctaKey = cat.key === 'video' ? 'real.watch' : 'real.view';
+              let media = '';
+              if (it.thumb) {
+                media = '<div class="real-card__media real-card__media--thumb">'
+                  + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+                  + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
+                  + '</div>';
+              } else if (it.img) {
+                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy"></div>';
+              } else {
+                media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
+              }
+              const chips = Array.isArray(it.features) && it.features.length
+                ? '<ul class="real-chips">' + it.features.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '';
+              const typeHtml = it.type
+                ? '<span class="real-card__type">' + esc(it.type) + '</span>'
+                : '<span class="real-card__type" data-i18n="cat.' + cat.key + '.title">' + esc(I18N[lang]['cat.' + cat.key + '.title'] || cat.key) + '</span>';
+              allHtml += '<' + tag + ' class="real-card all-projects__card" data-craft="' + cat.key + '" data-anim'
+                + (url ? ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"' : '') + '>'
+                + media
+                + '<div class="real-card__body">'
+                + typeHtml
+                + '<h4 class="real-card__name">' + esc(it.name) + '</h4>'
+                + (it.desc ? '<p class="real-card__desc">' + esc(it.desc) + '</p>' : '')
+                + chips
+                + (url ? '<span class="real-card__cta" data-i18n="' + ctaKey + '">' + esc(I18N[lang][ctaKey] || '') + '</span>' : '')
+                + '</div></' + tag + '>';
+            });
           });
+          allHtml += '</div></div>';
         });
         allGrid.innerHTML = allHtml;
         allGrid.querySelectorAll('img').forEach(im => {
@@ -558,6 +574,10 @@
       const show = f === 'all' || card.dataset.craft === f;
       card.classList.toggle('is-filtered-out', !show);
       if (show) visibleCount++;
+    });
+    document.querySelectorAll('.all-projects__group').forEach(g => {
+      const anyVisible = [...g.querySelectorAll('.all-projects__card')].some(c => !c.classList.contains('is-filtered-out'));
+      g.classList.toggle('is-filtered-out', !anyVisible);
     });
     const empty = document.getElementById('allProjectsEmpty');
     if (empty) empty.hidden = visibleCount > 0;

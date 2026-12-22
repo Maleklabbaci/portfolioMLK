@@ -1281,3 +1281,14 @@ body[data-page="projets"] .work-m{display:block;padding-block:clamp(60px,8vw,110
   body[data-page="projets"] .work-m__item::after{display:none!important}
   body[data-page="projets"] .work-m .shot__tag{display:none!important}
 }
+
+/* ---------- Tous les projets : groupes ordonnés (grands projets / vidéos / designs / le reste) ---------- */
+.all-projects__group{margin-top:84px}
+#allProjectsGrid .all-projects__group:first-child{margin-top:0}
+.all-projects__group.is-filtered-out{display:none!important}
+.all-projects__group-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.all-projects__group-num{color:#0071E3;font-weight:600;font-size:.92rem}
+.all-projects__group-title{font-size:clamp(1.55rem,3vw,2.35rem);font-weight:600;letter-spacing:-.028em;line-height:1.1}
+.all-projects__group-count{margin-left:auto;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.all-projects__group .all-projects__grid{margin-top:30px}
+#allProjectsGrid{display:block}
