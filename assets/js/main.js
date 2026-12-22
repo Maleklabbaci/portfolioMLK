@@ -575,7 +575,13 @@
       const target = document.getElementById(anchorId);
       if (target && target.scrollIntoView) setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }), 40);
     } else {
-      if (!same) document.documentElement.scrollTop = 0;
+      if (!same) {
+        // Retour en haut INSTANTANÉ (html a scroll-behavior:smooth : on le neutralise le temps du saut)
+        const root = document.documentElement, prevSB = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        root.scrollTop = 0;
+        root.style.scrollBehavior = prevSB;
+      }
       requestAnimationFrame(() => { syncReveals(); updateStage(); });
     }
   }
