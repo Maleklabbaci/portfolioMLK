@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222cj">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222ck">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -457,7 +457,23 @@
     <span class="wa-bubble__label" data-i18n="wa.label">Discute avec moi</span>
   </a>
 
+  <!-- Visionneuse Reels plein écran (Vidéo & Design) -->
+  <div class="reel-view" id="reelView" hidden role="dialog" aria-modal="true" aria-label="Visionneuse plein écran">
+    <span class="reel-view__count" id="reelCount"></span>
+    <button type="button" class="reel-view__close" id="reelClose" aria-label="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="reel-view__track" id="reelTrack"></div>
+    <div class="reel-view__nav">
+      <button type="button" id="reelPrev" aria-label="Précédent">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+      </button>
+      <button type="button" id="reelNext" aria-label="Suivant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
   <script src="assets/js/config.js?v=20261222ay"></script>
-  <script src="assets/js/main.js?v=20261222by"></script>
+  <script src="assets/js/main.js?v=20261222bz"></script>
 </body>
 </html>

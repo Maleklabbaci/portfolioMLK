@@ -1430,14 +1430,34 @@ body[data-page="projets"] #allProjects{background:var(--paper-2)}
 .view-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .view-toggle__icon{display:inline-flex;line-height:0}
 .view-toggle__icon svg{display:block}
-.real-grid.is-pano{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 2px 20px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
-.real-grid.is-pano::-webkit-scrollbar{display:none}
-.real-grid.is-pano.is-dragging{cursor:grabbing}
-.real-grid.is-pano .real-card{flex:0 0 auto;scroll-snap-align:start;user-select:none}
-.real-grid.is-pano img{-webkit-user-drag:none}
-.real-grid--video.is-pano .real-card{width:min(254px,74vw)}
-.real-grid--design.is-pano .real-card{width:min(410px,82vw)}
+
+/* Visionneuse façon Reels — un projet à la fois, plein écran */
+.reel-view{position:fixed;inset:0;z-index:120;background:rgba(9,10,14,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#F5F5F7;opacity:0;transition:opacity .3s ease}
+.reel-view.is-open{opacity:1}
+.reel-view[hidden]{display:none}
+.reel-view__track{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reel-view__track::-webkit-scrollbar{display:none}
+.reel-slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:70px 20px 30px;box-sizing:border-box}
+.reel-slide__media{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.reel-slide__media img{border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.reel-slide__media--video img{max-height:min(64dvh,100%);width:auto;max-width:min(92vw,430px);object-fit:contain;background:#141419}
+.reel-slide__media--design img{max-width:min(94vw,860px);width:auto;height:auto;max-height:min(56dvh,100%);object-fit:contain;background:#EEF1F4}
+.reel-slide__info{width:min(640px,94vw);display:flex;flex-direction:column;gap:8px;flex:none}
+.reel-slide__type{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6AA6FF}
+.reel-slide__name{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.reel-slide__desc{font-size:.92rem;line-height:1.55;color:rgba(245,245,247,.72)}
+.reel-slide__cta{align-self:flex-start;margin-top:6px;background:#F5F5F7;color:#0A0A0C;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .25s ease,background .25s ease}
+.reel-slide__cta:hover{background:#fff;transform:translateY(-1px)}
+.reel-view__close{position:absolute;top:16px;right:16px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s ease,transform .35s ease}
+.reel-view__close:hover{background:rgba(255,255,255,.18);transform:rotate(90deg)}
+.reel-view__count{position:absolute;top:29px;left:20px;z-index:6;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:rgba(245,245,247,.78)}
+.reel-view__nav{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:10px}
+.reel-view__nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s ease,opacity .25s ease}
+.reel-view__nav button:hover{background:rgba(255,255,255,.18)}
+.reel-view__nav button[disabled]{opacity:.3;pointer-events:none}
 @media (max-width:700px){
-  .real-grid--video.is-pano .real-card{width:176px}
-  .real-grid--design.is-pano .real-card{width:238px}
+  .reel-view__nav{top:auto;bottom:16px;right:16px;transform:none;flex-direction:row}
+  .reel-slide{padding:70px 16px 92px}
+  .reel-slide__media--video img{max-width:min(88vw,360px);max-height:min(58dvh,100%)}
+  .reel-slide__media--design img{max-height:min(50dvh,100%)}
 }

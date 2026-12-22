@@ -10,10 +10,8 @@
   root.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer:fine)').matches;
-  const panoState = { video: false, design: false };
   const VIEW_ICONS = {
-    pano: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="7" width="5" height="10" rx="1.2"/><rect x="9.5" y="7" width="5" height="10" rx="1.2"/><rect x="16.5" y="7" width="5" height="10" rx="1.2"/></svg>',
-    grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'
+    pano: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
   };
 
   /* ---------------------------------------------------------
@@ -309,7 +307,7 @@
         html += '<span class="real-cat__count">' + items.length + '</span>';
         html += '</div>';
         if (cat.key === 'video' || cat.key === 'design') {
-          html += '<div class="real-cat__bar"><button type="button" class="view-toggle" data-view-toggle="' + cat.key + '" aria-pressed="false">'
+          html += '<div class="real-cat__bar"><button type="button" class="view-toggle" data-view-toggle="' + cat.key + '">'
             + '<span class="view-toggle__icon" aria-hidden="true"></span>'
             + '<span class="view-toggle__label" data-i18n="real.pano">' + esc(I18N[lang]['real.pano'] || 'Panorama') + '</span></button></div>';
         }
@@ -712,68 +710,130 @@
     document.body.style.overflow = 'hidden';
   }
 
-  /* Vidéo & Design : bouton Grille / Panorama (bande défilante horizontale façon Instagram) */
-  function applyViewState(btn) {
-    const key = btn.dataset.viewToggle;
-    const cat = document.getElementById('cat-' + key);
-    if (!cat) return;
-    const grid = cat.querySelector('.real-grid');
-    const on = !!panoState[key];
-    if (grid) grid.classList.toggle('is-pano', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    const label = btn.querySelector('.view-toggle__label');
-    const icon = btn.querySelector('.view-toggle__icon');
-    const dict = I18N[lang] || {};
-    if (label) {
-      label.textContent = dict[on ? 'real.grid' : 'real.pano'] || (on ? 'Grille' : 'Panorama');
-      label.setAttribute('data-i18n', on ? 'real.grid' : 'real.pano');
-    }
-    if (icon) icon.innerHTML = on ? VIEW_ICONS.grid : VIEW_ICONS.pano;
+  /* Vidéo & Design : visionneuse plein écran façon Reels — un projet à la fois, en grand */
+  const reelEsc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const reelResolve = u => {
+    if (!u) return '';
+    if (u === 'portfolioSites') return SITE.portfolioSites || 'https://ivision.agency/portfolio-sites-web-algerie.html';
+    if (u === 'portfolioSocial') return SITE.portfolioSocial || 'https://ivision.agency/portfolio-social-media-algerie.html';
+    return u;
+  };
+  let reelCat = '';
+  let reelLastFocus = null;
+  function reelIndex() {
+    const track = document.getElementById('reelTrack');
+    if (!track || track.clientHeight === 0) return 0;
+    return Math.round(track.scrollTop / track.clientHeight);
+  }
+  function updateReelCount() {
+    const countEl = document.getElementById('reelCount');
+    const prev = document.getElementById('reelPrev');
+    const next = document.getElementById('reelNext');
+    const items = SITE.showcase[reelCat] || [];
+    const i = reelIndex();
+    if (countEl) countEl.textContent = (i + 1) + ' / ' + items.length;
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= items.length - 1;
+  }
+  function reelGoTo(idx) {
+    const track = document.getElementById('reelTrack');
+    const items = SITE.showcase[reelCat] || [];
+    if (!track || !items.length) return;
+    const target = Math.max(0, Math.min(items.length - 1, idx));
+    track.scrollTo({ top: target * track.clientHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function isReelOpen() {
+    const v = document.getElementById('reelView');
+    return !!v && !v.hidden;
+  }
+  function closeReelViewer() {
+    const view = document.getElementById('reelView');
+    if (!view) return;
+    view.classList.remove('is-open');
+    view.hidden = true;
+    document.body.style.overflow = '';
+    if (reelLastFocus && reelLastFocus.focus) reelLastFocus.focus({ preventScroll: true });
+  }
+  function buildReelSlides(key) {
+    const track = document.getElementById('reelTrack');
+    if (!track) return;
+    const items = Array.isArray(SITE.showcase[key]) ? SITE.showcase[key] : [];
+    const ctaKey = key === 'video' ? 'real.watch' : 'real.view';
+    const ctaLabel = (I18N[lang] && I18N[lang][ctaKey]) || '';
+    track.innerHTML = items.map(it => {
+      const url = reelResolve(it.url);
+      const src = it.thumb
+        ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
+        : (it.img ? 'assets/img/' + it.img : '');
+      const media = src
+        ? '<div class="reel-slide__media reel-slide__media--' + key + '"><img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy"></div>'
+        : '';
+      return '<section class="reel-slide">' + media
+        + '<div class="reel-slide__info">'
+        + (it.type ? '<span class="reel-slide__type">' + reelEsc(it.type) + '</span>' : '')
+        + '<h4 class="reel-slide__name">' + reelEsc(it.name) + '</h4>'
+        + (it.desc ? '<p class="reel-slide__desc">' + reelEsc(it.desc) + '</p>' : '')
+        + (url ? '<a class="reel-slide__cta" href="' + reelEsc(url) + '" target="_blank" rel="noopener noreferrer">' + reelEsc(ctaLabel) + '</a>' : '')
+        + '</div></section>';
+    }).join('');
+  }
+  function openReelViewer(key, index) {
+    const view = document.getElementById('reelView');
+    const track = document.getElementById('reelTrack');
+    if (!view || !track) return;
+    if (reelCat !== key) { buildReelSlides(key); reelCat = key; }
+    reelLastFocus = document.activeElement;
+    view.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      view.classList.add('is-open');
+      track.scrollTop = Math.max(0, (index || 0) * track.clientHeight);
+      updateReelCount();
+    });
+    const closeBtn = document.getElementById('reelClose');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
   function setupViewToggle() {
     document.querySelectorAll('[data-view-toggle]').forEach(btn => {
       const key = btn.dataset.viewToggle;
-      applyViewState(btn);
-      if (!btn.dataset.bound) {
-        btn.dataset.bound = '1';
-        btn.addEventListener('click', () => {
-          panoState[key] = !panoState[key];
-          applyViewState(btn);
-        });
-      }
-      const cat = document.getElementById('cat-' + key);
-      const grid = cat ? cat.querySelector('.real-grid') : null;
-      if (grid && !grid.dataset.panoDrag) {
-        grid.dataset.panoDrag = '1';
-        let down = false, startX = 0, startScroll = 0, dragged = false;
-        grid.addEventListener('dragstart', e => { if (grid.classList.contains('is-pano')) e.preventDefault(); });
-        grid.addEventListener('pointerdown', e => {
-          if (e.pointerType !== 'mouse' || !grid.classList.contains('is-pano')) return;
-          e.preventDefault();
-          down = true; dragged = false; startX = e.clientX; startScroll = grid.scrollLeft;
-          try { grid.setPointerCapture(e.pointerId); } catch (err) {}
-        });
-        grid.addEventListener('pointermove', e => {
-          if (!down) return;
-          const dx = e.clientX - startX;
-          if (Math.abs(dx) > 5) { dragged = true; grid.classList.add('is-dragging'); }
-          if (dragged) grid.scrollLeft = startScroll - dx;
-        });
-        const endDrag = () => {
-          if (!down) return;
-          down = false;
-          grid.classList.remove('is-dragging');
-          if (dragged) {
-            const kill = e => { e.preventDefault(); e.stopPropagation(); };
-            grid.addEventListener('click', kill, { capture: true, once: true });
-            setTimeout(() => grid.removeEventListener('click', kill, { capture: true }), 80);
-          }
-          dragged = false;
-        };
-        grid.addEventListener('pointerup', endDrag);
-        grid.addEventListener('pointercancel', endDrag);
-      }
+      const icon = btn.querySelector('.view-toggle__icon');
+      if (icon && !icon.innerHTML) icon.innerHTML = VIEW_ICONS.pano;
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => openReelViewer(key, 0));
     });
+    ['video', 'design'].forEach(key => {
+      const grid = document.querySelector('#cat-' + key + ' .real-grid');
+      if (!grid || grid.dataset.reelBound) return;
+      grid.dataset.reelBound = '1';
+      grid.addEventListener('click', e => {
+        const card = e.target.closest('.real-card');
+        if (!card) return;
+        e.preventDefault();
+        const cards = [...grid.querySelectorAll('.real-card')];
+        openReelViewer(key, cards.indexOf(card));
+      });
+    });
+    const view = document.getElementById('reelView');
+    if (view && !view.dataset.bound) {
+      view.dataset.bound = '1';
+      const track = document.getElementById('reelTrack');
+      document.getElementById('reelClose')?.addEventListener('click', closeReelViewer);
+      document.getElementById('reelPrev')?.addEventListener('click', () => reelGoTo(reelIndex() - 1));
+      document.getElementById('reelNext')?.addEventListener('click', () => reelGoTo(reelIndex() + 1));
+      view.addEventListener('click', e => { if (e.target === view) closeReelViewer(); });
+      let ticking = false;
+      track?.addEventListener('scroll', () => {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(() => { updateReelCount(); ticking = false; });
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        if (!isReelOpen()) return;
+        if (e.key === 'Escape') closeReelViewer();
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); reelGoTo(reelIndex() + 1); }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); reelGoTo(reelIndex() - 1); }
+      });
+    }
   }
 
   /* AI Automation sur téléphone : on montre les 6 premières, bouton pour tout afficher */
