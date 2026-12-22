@@ -966,3 +966,30 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__chip--stat{bottom:84px;right:14px}
   .hero__chip--avail{bottom:124px;right:14px}
 }
+
+/* ---------- Versions séparées : desktop réduit / phone simple ---------- */
+@media (min-width:901px){
+  .hero{min-height:clamp(500px,70svh,700px)}
+  .hero__content{padding-top:clamp(108px,13vh,148px)}
+  .hero__title{font-size:clamp(2.5rem,5.2vw,4.8rem);margin:16px 0 12px}
+  .hero__foot{gap:16px}
+}
+@media (max-width:900px){
+  .hero{display:flex;flex-direction:column;gap:0;padding:76px var(--pad) 68px;min-height:0}
+  .hero__media{display:contents}
+  .hero__media::before{display:none}
+  .hero__media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.3;object-position:center 22%}
+  .hero__shade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,253,.95) 0%,rgba(251,251,253,.66) 55%,rgba(251,251,253,.5) 100%)}
+  .hero__content{order:1;padding:0;max-width:560px;position:relative;z-index:2}
+  .hero__badge{display:none}
+  .hero__title{font-size:clamp(2rem,9vw,2.6rem);line-height:1.04;margin:0 0 10px}
+  .hero__foot{gap:14px}
+  .hero__sub{font-size:1rem;line-height:1.45}
+  .hero__stats{display:none}
+  .hero__cta--ghost{display:none}
+  .hero__actions{display:block}
+  .hero__cta--primary{padding:13px 24px;font-size:.98rem}
+  .hero__chip{position:relative;z-index:2;align-self:flex-start;left:auto;right:auto;top:auto;bottom:auto;padding:9px 13px;font-size:.75rem}
+  .hero__chip--avail{order:2;margin-top:20px}
+  .hero__chip--stat{order:3;margin-top:8px}
+}
