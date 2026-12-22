@@ -849,3 +849,23 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__media{margin-left:0;margin-top:-52px}
   .hero__chip--avail{top:68px;left:14px}
 }
+
+/* ---------- Barre de navigation corrigée + hero relevé ---------- */
+.header{background:rgba(251,251,253,.82);border-bottom:1px solid rgba(0,0,0,.08)}
+.header.is-solid,.header.is-over-media{background:rgba(251,251,253,.88);border-bottom-color:rgba(0,0,0,.08)}
+.header__inner{height:56px}
+.brand strong{font-size:1rem}
+.brand small{display:block;color:#6E6E73;opacity:1;font-size:.62rem;font-weight:500}
+.nav a{font-size:.85rem;font-weight:500;color:#1D1D1F;opacity:.72}
+.nav a::after{display:block;height:2px;border-radius:2px;background:#0071E3;bottom:-7px}
+.nav a:hover,.nav a.is-active,.header.is-solid .nav a:hover,.header.is-solid .nav a.is-active,.header.is-over-media .nav a:hover,.header.is-over-media .nav a.is-active{color:#0071E3;opacity:1}
+.nav__cv{font-weight:600}
+.lang{border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.65);padding:.42rem .85rem;font-weight:600;color:#1D1D1F;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang:hover{border-color:#0071E3;color:#0071E3;background:#fff}
+.hero__content{justify-content:flex-start;padding-top:108px}
+@media (max-width:900px){
+  .hero{padding-top:92px}
+}
+@media (max-width:700px){
+  .brand small{display:none}
+}
