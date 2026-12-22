@@ -841,3 +841,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .hero__media::before{background:linear-gradient(180deg,#FBFBFD 0%,rgba(251,251,253,.85) 14%,rgba(251,251,253,.4) 30%,rgba(251,251,253,0) 48%)}
 }
+
+/* ---------- Hero : la photo avance en fondu vers l'écriture ---------- */
+.hero__media{justify-self:stretch;width:auto;margin-left:calc(-1 * clamp(90px,14vw,190px))}
+.hero__chip--avail{left:calc(clamp(90px,14vw,190px) + 18px)}
+@media (max-width:900px){
+  .hero__media{margin-left:0;margin-top:-52px}
+  .hero__chip--avail{top:68px;left:14px}
+}
