@@ -1053,3 +1053,13 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .index-row .t{font-size:clamp(1.12rem,5vw,1.5rem)}
   .index-row .arrow{width:32px;height:32px}
 }
+
+/* ---------- Phone : la section FIVE CRAFTS remonte vraiment ---------- */
+@media (max-width:900px){
+  .hero{padding-bottom:40px}
+  .hero__content{z-index:3}
+  .hero__chip{z-index:3}
+  .hero__chip--avail{margin-top:12px}
+  .hero__chip--stat{margin-top:6px}
+  .index-section{margin-top:-100px}
+}
