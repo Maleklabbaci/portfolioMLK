@@ -407,6 +407,8 @@
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
   const images = ['lead-preview.webp','dev-preview.webp','ai-preview.webp','video-preview.webp','design-preview.webp','growth-preview.webp'];
+  /* Préchargement : l'aperçu doit répondre instantanément au survol */
+  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src; });
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
