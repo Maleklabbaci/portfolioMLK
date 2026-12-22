@@ -238,8 +238,8 @@ h1,h2,p,figure{margin:0}
 .real-cat__intro{margin-top:8px;max-width:62ch;font-size:.92rem;line-height:1.65;color:var(--muted)}
 .real-cat__count{font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--white);color:var(--ink);white-space:nowrap}
 .real-grid{display:grid;gap:clamp(14px,1.8vw,26px)}
-.real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:repeat(3,minmax(0,1fr))}
-.real-grid--ai{grid-template-columns:repeat(2,minmax(0,1fr))}
+.real-grid--dev,.real-grid--growth{grid-template-columns:repeat(3,minmax(0,1fr))}
+.real-grid--ai,.real-grid--design{grid-template-columns:repeat(2,minmax(0,1fr))}
 .real-grid--video{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .real-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
 a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px rgba(20,20,20,.12)}
@@ -267,14 +267,14 @@ a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shad
 .js .index-row:nth-child(5){transition-delay:.28s}
 @media (max-width:1000px){
   #craftDetail,.real-cat{scroll-margin-top:76px}
-  .real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .real-grid--dev,.real-grid--growth{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real-grid--video{grid-template-columns:repeat(3,minmax(0,1fr))}
   .real__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real-stat:nth-child(odd){border-left:0}
   .real-stat:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:700px){
-  .real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:1fr}
+  .real-grid--dev,.real-grid--growth{grid-template-columns:1fr}
   .real-grid--video{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real__head{gap:18px;margin-block:28px 30px}
   .real__title{font-size:clamp(2.3rem,9vw,3.6rem)}
