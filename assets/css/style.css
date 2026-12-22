@@ -907,3 +907,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 .hero__chip--avail{animation-delay:.35s}
 .hero__chip--stat{top:18px;bottom:auto;animation-delay:.5s}
 @keyframes heroChipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Badges en bas + hero descendu + coupure diagonale ---------- */
+.hero__chip--stat{top:auto;bottom:104px}
+.hero__content{padding-top:clamp(190px,23vh,240px)}
+.hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 72px),0 100%)}
+@media (max-width:900px){
+  .hero{padding-top:116px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+}
