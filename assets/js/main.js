@@ -399,7 +399,6 @@
   const bar = document.getElementById('progressBar');
   const menuBtn = document.getElementById('menuBtn');
   const menu = document.getElementById('mobileMenu');
-  const stage = document.getElementById('work');
   const heroImg = document.querySelector('.hero__media img');
   let ticking = false;
 
@@ -413,9 +412,6 @@
     }
     const menuOpen = menu.classList.contains('is-open');
     header.classList.toggle('is-solid', y > 40 || menuOpen);
-    const sr = stage.getBoundingClientRect();
-    header.classList.toggle('is-over-media', !menuOpen && sr.top <= 0 && sr.bottom > 96);
-    updateStage();
     syncReveals();
     ticking = false;
   }
@@ -430,13 +426,12 @@
     menu.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('menu-open', open);
     header.classList.toggle('is-solid', open || window.scrollY > 40);
-    if (open) header.classList.remove('is-over-media');
   }
   menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  document.getElementById('langToggle').addEventListener('click', () => applyLang(lang === 'fr' ? 'en' : 'fr'));
-  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+  document.getElementById('langToggle').addEventListener('click', () => { applyLang(lang === 'fr' ? 'en' : 'fr'); route(); });
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => { applyLang(b.dataset.setLang); route(); }));
 
   /* ---------------------------------------------------------
      4. Parcours dépliable
@@ -495,58 +490,6 @@
         preview.style.top = e.clientY + 'px';
       });
     }
-  });
-
-  /* ---------------------------------------------------------
-     6. Galerie plein écran
-     --------------------------------------------------------- */
-  const figures = [...document.querySelectorAll('.stage__img')];
-  const caps = [...document.querySelectorAll('.cap')];
-  const num = document.getElementById('stageNum');
-  const fill = document.getElementById('railFill');
-  const segs = [...document.querySelectorAll('.rail__segs button')];
-  let current = -1;
-
-  function updateStage() {
-    if (!stage || reduceMotion || window.matchMedia('(max-width:900px)').matches) return;
-    const rect = stage.getBoundingClientRect();
-    const total = stage.offsetHeight - window.innerHeight;
-    if (total <= 0 || rect.top > window.innerHeight || rect.bottom < 0) return;
-    const p = Math.min(1, Math.max(0, -rect.top / total));
-    const idx = Math.min(figures.length - 1, Math.floor(p * figures.length));
-    if (idx !== current) {
-      current = idx;
-      figures.forEach((f, n) => f.classList.toggle('is-active', n === idx));
-      caps.forEach((c, n) => c.classList.toggle('is-active', n === idx));
-      if (num) {
-        num.textContent = String(idx + 1).padStart(2, '0');
-        if (!reduceMotion) {
-          num.classList.remove('is-bump');
-          void num.offsetWidth;
-          num.classList.add('is-bump');
-        }
-      }
-    }
-    if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
-    if (segs.length) {
-      const local = p * figures.length - idx;
-      segs.forEach((seg, n) => {
-        const inner = seg.firstElementChild;
-        if (inner) inner.style.width = (n < idx ? 100 : n === idx ? Math.max(0, Math.min(1, local)) * 100 : 0) + '%';
-        seg.classList.toggle('is-on', n === idx);
-      });
-    }
-  }
-  window.addEventListener('resize', updateStage);
-  /* Segments cliquables : saut direct au projet choisi */
-  segs.forEach(seg => {
-    seg.addEventListener('click', () => {
-      if (!stage) return;
-      const i = Number(seg.dataset.go);
-      const totalH = stage.offsetHeight - window.innerHeight;
-      const top = stage.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + totalH * ((i + 0.5) / figures.length), behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
   });
 
   /* ---------------------------------------------------------
@@ -625,7 +568,7 @@
      Routeur multi-pages : Accueil (hero + Six Crafts) / Projets / Réalisations / À propos / Contact
      --------------------------------------------------------- */
   const pageSections = [...document.querySelectorAll('main [data-page]')];
-  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', about:'apropos', contact:'contact' };
+  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', about:'apropos', contact:'contact' }; // compatibilité anciens liens #section
   const routePage = { '':'home', '/':'home', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
   const pageTitles = {
     fr:{ home:'Abdelmalek Labbaci — Accueil', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },
@@ -681,7 +624,7 @@
     if (pT) { pT.dataset.i18n = prev.p; pT.textContent = dict[prev.p] || prev.key; }
     if (nT) { nT.dataset.i18n = next.p; nT.textContent = dict[next.p] || next.key; }
     document.querySelectorAll('.real-cat').forEach(el => el.classList.toggle('is-selected', el.id === 'cat-' + key));
-    const realSec = document.getElementById('realisations');
+    const realSec = document.getElementById('craftDetail');
     if (realSec) realSec.classList.add('is-craft-view');
   }
   function showPage(page, anchorId, craftKey) {
@@ -705,7 +648,7 @@
       document.title = (pageTitles[lang] && pageTitles[lang][page]) || 'Abdelmalek Labbaci — Portfolio';
     }
     if (anchorId) {
-      requestAnimationFrame(() => { syncReveals(); updateStage(); });
+      requestAnimationFrame(syncReveals);
       const target = document.getElementById(anchorId);
       if (target && target.scrollIntoView) setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }), 40);
     } else {
@@ -716,7 +659,7 @@
         root.scrollTop = 0;
         root.style.scrollBehavior = prevSB;
       }
-      requestAnimationFrame(() => { syncReveals(); updateStage(); });
+      requestAnimationFrame(syncReveals);
     }
   }
   function route() {
@@ -727,15 +670,23 @@
     if (h.startsWith('#/')) { showPage(routePage[h.slice(1)] || 'home', null); return; }
     const id = h.slice(1);
     if (id === 'realisations') { showPage('realisations', 'craftHub'); return; }
-    if (id && document.getElementById(id)) {
-      if (id.startsWith('cat-')) { showPage('craft', id, id.slice(4)); return; }
-      const page = pageBySectionId[id];
-      if (page) { showPage(page, id); return; }
-    }
+    if (id && id.startsWith('cat-') && document.getElementById(id)) { showPage('craft', id, id.slice(4)); return; }
+    const legacyPage = pageBySectionId[id];
+    if (legacyPage) { showPage(legacyPage, document.getElementById(id) ? id : null); return; }
     showPage('home', null);
   }
   window.addEventListener('hashchange', route);
   route();
+  /* Clic sur le lien de la page déjà affichée : le hash ne change pas, on remonte en haut */
+  document.querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => {
+    const href = a.getAttribute('href');
+    if (href === location.hash || (href === '#/' && !location.hash)) {
+      const root = document.documentElement, prevSB = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      root.scrollTop = 0;
+      root.style.scrollBehavior = prevSB;
+    }
+  }));
 
   /* ---------------------------------------------------------
      9. Init
@@ -744,7 +695,6 @@
   applyLang(lang);
   setCv(false);
   onScroll();
-  updateStage();
   syncBrandName();
   requestAnimationFrame(syncReveals);
 })();

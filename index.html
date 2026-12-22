@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bg">
-  <script>try{var h=location.hash||'';var m={'':'home','#/':'home','#/crafts':'home','#/projets':'projets','#/realisations':'realisations','#/apropos':'apropos','#/contact':'contact','#index':'home','#work':'projets','#portfolio':'realisations','#realisations':'realisations','#about':'apropos','#contact':'contact'};document.documentElement.dataset.page=m[h]||(h.indexOf('#cat-')===0?'craft':(h.indexOf('#/craft/')===0?'craft':'home'));}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bh">
+  <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
 
@@ -37,10 +37,10 @@
         <strong class="brand__full">L.Abdelmalek</strong><strong class="brand__short" aria-hidden="true" style="display:none">L.Abdelmalek</strong>
       </a>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="#index" data-i18n="nav.index">Index</a>
+        <a href="#/crafts" data-i18n="nav.index">Index</a>
         <a href="#/projets" data-i18n="nav.work">Travaux</a>
         <a href="#/realisations" data-i18n="nav.real">Réalisations</a>
-        <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#/realisations" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#/apropos" data-i18n="nav.about">À propos</a>
         <a href="#/contact" data-i18n="nav.contact">Contact</a>
         <a class="nav__cv" data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span data-i18n="nav.cv">CV</span> ↗</a>
@@ -59,10 +59,10 @@
       <button class="menu__langopt" type="button" data-set-lang="en" aria-pressed="false">EN — English</button>
     </div>
     <nav aria-label="Navigation mobile">
-      <a href="#index"><span>01</span><span data-i18n="nav.index">Six Crafts</span></a>
+      <a href="#/crafts"><span>01</span><span data-i18n="nav.index">Six Crafts</span></a>
       <a href="#/projets"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
       <a href="#/realisations"><span>03</span><span data-i18n="nav.real">Réalisations</span></a>
-      <a href="#portfolio"><span>04</span><span data-i18n="nav.portfolio">Portfolio</span></a>
+      <a href="#/realisations"><span>04</span><span data-i18n="nav.portfolio">Portfolio</span></a>
       <a href="#/apropos"><span>05</span><span data-i18n="nav.about">À propos</span></a>
       <a href="#/contact"><span>06</span><span data-i18n="nav.contact">Contact</span></a>
       <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>07</span><span data-i18n="nav.cv">CV</span></a>
@@ -70,6 +70,7 @@
     <div class="menu__foot"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span data-bind="location">Alger, Algérie</span></div>
   </div>
 
+  <!-- Carte du site : #/ accueil (hero + Six Crafts + suite) · #/projets (hero + fiches + tous les projets) · #/realisations (portfolio + hub des métiers) · #/craft/<slug> (une page par métier) · #/apropos · #/contact -->
   <main id="top">
 
     <!-- ================= HERO ================= -->
@@ -146,65 +147,6 @@
           </div>
         </div>
         <div class="craft-hero__visual"><img src="assets/img/real-movesmart.webp" alt="Capture du site MoveSmart, immobilier à Dubaï"></div>
-      </div>
-    </section>
-
-    <!-- ================= GALERIE PLEIN ÉCRAN (masquée : remplacée par les fiches ci-dessous) ================= -->
-    <section class="stage" id="work" data-page="projets">
-      <div class="stage__viewport">
-        <div class="stage__images">
-          <figure class="stage__img is-active" data-i="0">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">movesmart-ecru.vercel.app</span></div>
-              <div class="shot__screen"><img src="assets/img/real-movesmart.webp" alt="Capture complète du site MoveSmart, immobilier à Dubaï" loading="eager"></div><span class="shot__tag">MoveSmart</span></div>
-          </figure>
-          <figure class="stage__img" data-i="1">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio sites web</span></div>
-              <div class="shot__screen"><img src="assets/img/real-jawebflow.webp" alt="Capture complète du site JawebFlow, assistant de discussion pour entreprises" loading="eager"></div><span class="shot__tag">JawebFlow</span></div>
-          </figure>
-          <figure class="stage__img" data-i="2">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">fidali.vercel.app</span></div>
-              <div class="shot__screen"><img src="assets/img/real-fidali.webp" alt="Capture complète du site Fidali, programme de fidélité digital" loading="eager"></div><span class="shot__tag">Fidali</span></div>
-          </figure>
-          <figure class="stage__img" data-i="3">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio social &amp; vidéo</span></div>
-              <div class="shot__screen"><img src="assets/img/real-msc.webp" alt="Deux affiches Match Day MS Cherchell, présentées en planche" loading="eager"></div><span class="shot__tag">MS Cherchell</span></div>
-          </figure>
-        </div>
-        <div class="stage__shade" aria-hidden="true"></div>
-        <div class="stage__top wrap">
-          <span data-i18n="work.label">PROJETS RÉELS · iVISION AGENCY</span>
-          <span>CAPTURES RÉELLES</span>
-        </div>
-        <div class="stage__captions">
-          <div class="cap is-active" data-i="0">
-            <span class="cap__meta">01 / <span data-i18n="cat1">DÉVELOPPEMENT &amp; SAAS</span></span>
-            <h2>MoveSmart</h2>
-            <p data-i18n="c1">Site vitrine immobilier pour Dubaï : présentation immersive, opportunités, journal et prise de contact.</p>
-            <a href="https://movesmart-ecru.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="1">
-            <span class="cap__meta">02 / <span data-i18n="cat2">IA &amp; AUTOMATISATION</span></span>
-            <h2>JawebFlow</h2>
-            <p data-i18n="c2">Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.</p>
-            <a data-bind-href="portfolioSites" href="https://ivision.agency/portfolio-sites-web-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="2">
-            <span class="cap__meta">03 / <span data-i18n="cat3">GROWTH &amp; E-COMMERCE</span></span>
-            <h2>Fidali</h2>
-            <p data-i18n="c3">Programme de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.</p>
-            <a href="https://fidali.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="3">
-            <span class="cap__meta">04 / <span data-i18n="cat4">DIRECTION ARTISTIQUE</span></span>
-            <h2>MS Cherchell</h2>
-            <p data-i18n="c4">Affiches match day et direction visuelle pour le club : compositing, lumière et typographie.</p>
-            <a data-bind-href="portfolioSocial" href="https://ivision.agency/portfolio-social-media-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="stage__rail">
-          <span class="rail__num" id="stageNum">01</span><span class="rail__total">/ 04</span>
-          <span class="rail__segs" id="railSegs"><button type="button" data-go="0" aria-label="Projet 1"><i></i></button><button type="button" data-go="1" aria-label="Projet 2"><i></i></button><button type="button" data-go="2" aria-label="Projet 3"><i></i></button><button type="button" data-go="3" aria-label="Projet 4"><i></i></button></span>
-        </div>
       </div>
     </section>
 
@@ -346,7 +288,7 @@
     </section>
 
     <!-- ================= PAGE D'UN CRAFT (projet par projet, un seul métier à la fois) ================= -->
-    <section class="real is-craft-view" id="realisations" data-page="craft">
+    <section class="real is-craft-view" id="craftDetail" data-page="craft">
       <div class="wrap">
         <div class="sec-head line" data-anim>
           <span data-i18n="real.label">RÉALISATIONS DÉTAILLÉES</span>
@@ -460,6 +402,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222bf"></script>
+  <script src="assets/js/main.js?v=20261222bg"></script>
 </body>
 </html>

@@ -219,7 +219,7 @@ h1,h2,p,figure{margin:0}
 .cv-links a:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- Réalisations détaillées (par métier) ---------- */
-#realisations,.real-cat{scroll-margin-top:88px}
+#craftDetail,.real-cat{scroll-margin-top:88px}
 .real{background:var(--paper-2);padding-block:clamp(90px,11vw,150px);border-top:1px solid var(--line)}
 .real__head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin:clamp(36px,5vw,72px) 0 clamp(28px,4vw,48px)}
 .real__title{font-size:clamp(2.4rem,5.6vw,6rem);font-weight:500;line-height:1;letter-spacing:-.065em}
@@ -266,7 +266,7 @@ a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shad
 .real-card:hover .real-card__cta{color:var(--accent)}
 .js .index-row:nth-child(5){transition-delay:.28s}
 @media (max-width:1000px){
-  #realisations,.real-cat{scroll-margin-top:76px}
+  #craftDetail,.real-cat{scroll-margin-top:76px}
   .real-grid--dev,.real-grid--design,.real-grid--growth{grid-template-columns:repeat(2,minmax(0,1fr))}
   .real-grid--video{grid-template-columns:repeat(3,minmax(0,1fr))}
   .real__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -886,7 +886,7 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 .brand strong{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
 .nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
 .nav a{font-size:.9rem}
-.nav a[href="#index"],.nav a[href="#portfolio"],.nav a[href="#/apropos"],.nav a.nav__cv{display:none}
+.nav a[href="#/crafts"],.nav a[href="#portfolio"],.nav a[href="#/apropos"],.nav a.nav__cv{display:none}
 .lang{font-size:.85rem}
 
 /* ---------- Barre : transparente en haut, fond givré au scroll ---------- */
@@ -1127,15 +1127,6 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 /* ---------- Transition scroll : SIX CRAFTS -> Projets Réels ---------- */
 .index-section{border-radius:44px;box-shadow:0 -20px 50px rgba(15,23,42,.10),0 24px 50px rgba(15,23,42,.14)}
 .stage,.work-m{position:relative;z-index:1;margin-top:-44px}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .index-section .wrap{animation:idxLeave linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    .stage__top{animation:stageLabelIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-    .work-m .sec-head{animation:stageLabelIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  }
-}
-@keyframes idxLeave{from{opacity:1;transform:translateY(0)}to{opacity:.3;transform:translateY(-40px)}}
-@keyframes stageLabelIn{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:translateY(0)}}
 
 /* ---------- REAL PROJECTS : nouvelle version ---------- */
 @media (min-width:901px){
@@ -1186,7 +1177,6 @@ body[data-page="apropos"] .about{padding-top:112px}
 
 /* ---------- Accueil : supprimer le vide entre SIX CRAFTS et LA SUITE ---------- */
 html[data-page="home"] .index-section{padding-bottom:56px}
-html[data-page="home"] .index-section .wrap{animation:none!important}
 @media (max-width:700px){
   html[data-page="home"] .index-section{padding-bottom:40px}
 }
@@ -1251,7 +1241,6 @@ html[data-page="home"] .footer{background:#000;border-top-color:rgba(255,255,255
 html[data-page="home"] .footer__inner{color:rgba(255,255,255,.62)}
 
 /* ---------- Page Projets Réels refaite comme l'accueil : hero clair + fiches alternées ---------- */
-body[data-page="projets"] .stage{display:none!important}
 body[data-page="projets"] .work-m{display:block;padding-block:clamp(60px,8vw,110px)}
 body[data-page="projets"] .work-m .sec-head{display:none!important}
 #workMobile{scroll-margin-top:80px}
