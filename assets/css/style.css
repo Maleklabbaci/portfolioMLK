@@ -1028,3 +1028,10 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero{min-height:clamp(560px,72svh,720px)}
   .index-section{margin-top:-44px}
 }
+
+/* ---------- Phone : FIVE CRAFTS réduite + photo plus présente ---------- */
+@media (max-width:900px){
+  .index-section{padding-top:40px}
+  .hero__media img{opacity:.45}
+  .hero__shade{background:linear-gradient(180deg,rgba(251,251,253,.88) 0%,rgba(251,251,253,.52) 55%,rgba(251,251,253,.36) 100%)}
+}
