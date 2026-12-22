@@ -10,6 +10,11 @@
   root.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer:fine)').matches;
+  const panoState = { video: false, design: false };
+  const VIEW_ICONS = {
+    pano: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="7" width="5" height="10" rx="1.2"/><rect x="9.5" y="7" width="5" height="10" rx="1.2"/><rect x="16.5" y="7" width="5" height="10" rx="1.2"/></svg>',
+    grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'
+  };
 
   /* ---------------------------------------------------------
      1. Textes FR / EN (faits réels du CV uniquement)
@@ -30,7 +35,7 @@
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
-      'real.view':'Voir ↗','real.watch':'Regarder ↗','ai.more':'Voir toutes les automatisations',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗','real.pano':'Panorama','real.grid':'Grille','ai.more':'Voir toutes les automatisations',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
       'cat.lead.title':'Leadership & CEO',
@@ -96,7 +101,7 @@
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
-      'real.view':'View ↗','real.watch':'Watch ↗','ai.more':'See all automations',
+      'real.view':'View ↗','real.watch':'Watch ↗','real.pano':'Panorama','real.grid':'Grid','ai.more':'See all automations',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
       'cat.lead.title':'Leadership & CEO',
@@ -303,6 +308,11 @@
         html += '</div>';
         html += '<span class="real-cat__count">' + items.length + '</span>';
         html += '</div>';
+        if (cat.key === 'video' || cat.key === 'design') {
+          html += '<div class="real-cat__bar"><button type="button" class="view-toggle" data-view-toggle="' + cat.key + '" aria-pressed="false">'
+            + '<span class="view-toggle__icon" aria-hidden="true"></span>'
+            + '<span class="view-toggle__label" data-i18n="real.pano">' + esc(I18N[lang]['real.pano'] || 'Panorama') + '</span></button></div>';
+        }
         html += '<div class="real-grid real-grid--' + cat.key + '">';
         items.forEach(it => {
           const url = resolveUrl(it.url);
@@ -337,6 +347,7 @@
         html += '</div></div>';
       });
       realBody.innerHTML = html;
+      setupViewToggle();
       realBody.querySelectorAll('img').forEach(im => {
         im.addEventListener('error', () => {
           const m = im.closest('.real-card__media');
@@ -699,6 +710,70 @@
     }
     aiModalEl.hidden = false;
     document.body.style.overflow = 'hidden';
+  }
+
+  /* Vidéo & Design : bouton Grille / Panorama (bande défilante horizontale façon Instagram) */
+  function applyViewState(btn) {
+    const key = btn.dataset.viewToggle;
+    const cat = document.getElementById('cat-' + key);
+    if (!cat) return;
+    const grid = cat.querySelector('.real-grid');
+    const on = !!panoState[key];
+    if (grid) grid.classList.toggle('is-pano', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const label = btn.querySelector('.view-toggle__label');
+    const icon = btn.querySelector('.view-toggle__icon');
+    const dict = I18N[lang] || {};
+    if (label) {
+      label.textContent = dict[on ? 'real.grid' : 'real.pano'] || (on ? 'Grille' : 'Panorama');
+      label.setAttribute('data-i18n', on ? 'real.grid' : 'real.pano');
+    }
+    if (icon) icon.innerHTML = on ? VIEW_ICONS.grid : VIEW_ICONS.pano;
+  }
+  function setupViewToggle() {
+    document.querySelectorAll('[data-view-toggle]').forEach(btn => {
+      const key = btn.dataset.viewToggle;
+      applyViewState(btn);
+      if (!btn.dataset.bound) {
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          panoState[key] = !panoState[key];
+          applyViewState(btn);
+        });
+      }
+      const cat = document.getElementById('cat-' + key);
+      const grid = cat ? cat.querySelector('.real-grid') : null;
+      if (grid && !grid.dataset.panoDrag) {
+        grid.dataset.panoDrag = '1';
+        let down = false, startX = 0, startScroll = 0, dragged = false;
+        grid.addEventListener('dragstart', e => { if (grid.classList.contains('is-pano')) e.preventDefault(); });
+        grid.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'mouse' || !grid.classList.contains('is-pano')) return;
+          e.preventDefault();
+          down = true; dragged = false; startX = e.clientX; startScroll = grid.scrollLeft;
+          try { grid.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        grid.addEventListener('pointermove', e => {
+          if (!down) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 5) { dragged = true; grid.classList.add('is-dragging'); }
+          if (dragged) grid.scrollLeft = startScroll - dx;
+        });
+        const endDrag = () => {
+          if (!down) return;
+          down = false;
+          grid.classList.remove('is-dragging');
+          if (dragged) {
+            const kill = e => { e.preventDefault(); e.stopPropagation(); };
+            grid.addEventListener('click', kill, { capture: true, once: true });
+            setTimeout(() => grid.removeEventListener('click', kill, { capture: true }), 80);
+          }
+          dragged = false;
+        };
+        grid.addEventListener('pointerup', endDrag);
+        grid.addEventListener('pointercancel', endDrag);
+      }
+    });
   }
 
   /* AI Automation sur téléphone : on montre les 6 premières, bouton pour tout afficher */
