@@ -30,7 +30,7 @@
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
-      'real.view':'Voir ↗','real.watch':'Regarder ↗',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗','ai.details':'Détails',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
       'cat.lead.title':'Leadership & CEO',
@@ -96,7 +96,7 @@
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
-      'real.view':'View ↗','real.watch':'Watch ↗',
+      'real.view':'View ↗','real.watch':'Watch ↗','ai.details':'Details',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
       'cat.lead.title':'Leadership & CEO',
@@ -647,6 +647,29 @@
     const realSec = document.getElementById('craftDetail');
     if (realSec) realSec.classList.add('is-craft-view');
   }
+  /* AI Automation sur téléphone : bouton dépliant par carte (le CSS ne l'affiche qu'en mobile) */
+  function setupAiAccordion() {
+    const grid = document.querySelector('#cat-ai .real-grid');
+    if (!grid || grid.querySelector('.ai-toggle')) return;
+    grid.querySelectorAll('.real-card').forEach(card => {
+      const body = card.querySelector('.real-card__body');
+      if (!body) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ai-toggle';
+      btn.setAttribute('data-i18n', 'ai.details');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = (I18N[lang] && I18N[lang]['ai.details']) || 'Détails';
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = card.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      body.appendChild(btn);
+    });
+  }
+
   function showPage(page, anchorId, craftKey) {
     if (page === 'craft') { if (craftIndex(craftKey) < 0) page = 'home'; }
     else if (!routePage['/' + page] && page !== 'home') page = 'home';
@@ -662,6 +685,7 @@
     });
     if (page === 'craft') {
       fillCraftHero(craftKey);
+      if (craftKey === 'ai') setupAiAccordion();
       const c = CRAFTS[craftIndex(craftKey)];
       document.title = ((I18N[lang] && I18N[lang][c.p]) || c.key) + ' — Abdelmalek Labbaci';
     } else {
