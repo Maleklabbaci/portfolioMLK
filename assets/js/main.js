@@ -404,18 +404,33 @@
   const rows = [...document.querySelectorAll('.index-row')];
   const preview = document.getElementById('preview');
   const previewImg = document.getElementById('previewImg');
+  const previewCollage = document.getElementById('previewCollage');
+  /* Filmmaking : collage des 6 premières vraies vidéos (miniatures du portfolio) */
+  const videoThumbs = ((SITE.showcase && SITE.showcase.video) || []).filter(it => it.thumb).slice(0, 6);
+  if (previewCollage && videoThumbs.length) {
+    previewCollage.innerHTML = videoThumbs.map(it =>
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+    ).join('');
+  }
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
   const images = ['lead-preview.webp','dev-preview.webp','ai-preview.webp','video-preview.webp','design-preview.webp','growth-preview.webp'];
   /* Préchargement : l'aperçu doit répondre instantanément au survol */
-  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=4'; });
+  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=5'; });
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
     if (finePointer && !reduceMotion) {
       row.addEventListener('mouseenter', () => {
-        if (!images[i]) return;
-        previewImg.src = 'assets/img/' + images[i] + '?v=4';
+        if (i === 3 && previewCollage && previewCollage.children.length) {
+          previewImg.style.display = 'none';
+          previewCollage.hidden = false;
+        } else {
+          if (!images[i]) return;
+          previewCollage.hidden = true;
+          previewImg.style.display = '';
+          previewImg.src = 'assets/img/' + images[i] + '?v=5';
+        }
         preview.classList.add('is-on');
       });
       row.addEventListener('mouseleave', () => preview.classList.remove('is-on'));
