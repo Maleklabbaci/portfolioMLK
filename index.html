@@ -22,8 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bn">
-  <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bo">
+  <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
 
@@ -230,6 +230,24 @@
       </div>
     </section>
 
+    <!-- ================= HERO SHOWCASE (même système que les autres pages) ================= -->
+    <section class="craft-hero showcase-hero" id="showcaseHero" data-page="realisations">
+      <span class="craft-hero__big" aria-hidden="true">06</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" data-i18n="folio.label">PORTFOLIO — iVISION AGENCY</span>
+          <h1 class="craft-hero__title" data-reveal data-i18n="show.title">Réalisations.</h1>
+          <p class="craft-hero__intro" data-i18n="folio.intro">Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.</p>
+          <div class="craft-hero__meta"><span class="craft-hero__count"><strong>12</strong> <span data-i18n="show.count">captures du studio</span></span></div>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" href="#portfolio"><span data-i18n="show.cta">Voir les captures</span><span aria-hidden="true">↓</span></a>
+            <a class="craft-hero__back" href="#craftHub"><span aria-hidden="true">↓</span> <span data-i18n="craft.back">Tous les métiers</span></a>
+          </div>
+        </div>
+        <div class="craft-hero__visual"><img src="assets/img/real-jawebflow.webp" alt="Capture du site JawebFlow"></div>
+      </div>
+    </section>
+
     <!-- ================= PORTFOLIO IVISION (captures réelles) ================= -->
     <section class="folio" id="portfolio" data-page="realisations">
       <div class="wrap">
@@ -259,12 +277,12 @@
         <h2 class="craft-hub__title" data-reveal data-i18n="hub.title">Six métiers, six pages.</h2>
         <p class="craft-hub__text" data-anim data-i18n="hub.text">Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.</p>
         <div class="craft-hub__grid">
-          <a class="craft-hub__card" href="#/craft/lead"><span class="craft-hub__num">01</span><h3 data-i18n="p0">Leadership &amp; CEO</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/dev"><span class="craft-hub__num">02</span><h3 data-i18n="p1">Développement Web &amp; Logiciel</h3><span class="craft-hub__count">13 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/ai"><span class="craft-hub__num">03</span><h3 data-i18n="p2">IA &amp; Automatisation</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/video"><span class="craft-hub__num">04</span><h3 data-i18n="p5">Filmmaking &amp; Editing</h3><span class="craft-hub__count">28 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/design"><span class="craft-hub__num">05</span><h3 data-i18n="p4">Design &amp; Direction Artistique</h3><span class="craft-hub__count">24 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/growth"><span class="craft-hub__num">06</span><h3 data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</h3><span class="craft-hub__count">6 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/lead"><span class="craft-hub__thumb"><img src="assets/img/lead-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">01</span><h3 data-i18n="p0">Leadership &amp; CEO</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/dev"><span class="craft-hub__thumb"><img src="assets/img/dev-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">02</span><h3 data-i18n="p1">Développement Web &amp; Logiciel</h3><span class="craft-hub__count">13 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/ai"><span class="craft-hub__thumb"><img src="assets/img/ai-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">03</span><h3 data-i18n="p2">IA &amp; Automatisation</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/video"><span class="craft-hub__thumb"><img src="https://drive.google.com/thumbnail?id=1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-&sz=w600" alt="" loading="lazy"></span><span class="craft-hub__num">04</span><h3 data-i18n="p5">Filmmaking &amp; Editing</h3><span class="craft-hub__count">28 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/design"><span class="craft-hub__thumb"><img src="assets/img/design-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">05</span><h3 data-i18n="p4">Design &amp; Direction Artistique</h3><span class="craft-hub__count">24 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/growth"><span class="craft-hub__thumb"><img src="assets/img/growth-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">06</span><h3 data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</h3><span class="craft-hub__count">6 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
         </div>
       </div>
     </section>
@@ -440,6 +458,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222bk"></script>
+  <script src="assets/js/main.js?v=20261222bl"></script>
 </body>
 </html>

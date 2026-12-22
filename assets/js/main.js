@@ -72,7 +72,7 @@
       'cv.edu3':'Claude 101 & Claude Code in Action — Anthropic Education',
       'cv.lang':'Arabe : natif · Français : courant · Anglais : professionnel',
       'cv.linksLabel':'PORTFOLIOS','cv.link1':'Sites web ↗','cv.link2':'Social & vidéo ↗',
-      'folio.label':'PORTFOLIO — iVISION AGENCY','folio.meta':'CAPTURES RÉELLES',
+      'folio.label':'PORTFOLIO — iVISION AGENCY','folio.meta':'CAPTURES RÉELLES','show.title':'Réalisations.','show.count':'captures du studio','show.cta':'Voir les captures',
       'folio.t1':'Des projets,','folio.t2':'en vrai.',
       'folio.intro':'Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.',
       'folio.btn1':'Tout le portfolio sites web','folio.btn2':'Portfolio social & vidéo','folio.visit':'Voir le projet ↗',
@@ -138,7 +138,7 @@
       'cv.edu3':'Claude 101 & Claude Code in Action — Anthropic Education',
       'cv.lang':'Arabic: native · French: fluent · English: professional',
       'cv.linksLabel':'PORTFOLIOS','cv.link1':'Websites ↗','cv.link2':'Social & video ↗',
-      'folio.label':'PORTFOLIO — iVISION AGENCY','folio.meta':'REAL SCREENSHOTS',
+      'folio.label':'PORTFOLIO — iVISION AGENCY','folio.meta':'REAL SCREENSHOTS','show.title':'Showcase.','show.count':'studio captures','show.cta':'See the captures',
       'folio.t1':'Real projects,','folio.t2':'in the wild.',
       'folio.intro':'A selection of sites and creative work from the iVISION studio. Click a screenshot to open the project.',
       'folio.btn1':'Full web portfolio','folio.btn2':'Social & video portfolio','folio.visit':'View project ↗',
@@ -588,7 +588,7 @@
      Routeur multi-pages : Accueil (hero + Six Crafts) / Projets / Réalisations / À propos / Contact
      --------------------------------------------------------- */
   const pageSections = [...document.querySelectorAll('main [data-page]')];
-  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', allProjects:'projets', portfolio:'realisations', about:'apropos', contact:'contact' }; // compatibilité anciens liens #section
+  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', allProjects:'projets', portfolio:'realisations', craftHub:'realisations', about:'apropos', contact:'contact' }; // compatibilité anciens liens #section
   const routePage = { '':'home', '/':'home', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
   const pageTitles = {
     fr:{ home:'Abdelmalek Labbaci — Accueil', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },
