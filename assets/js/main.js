@@ -22,6 +22,7 @@
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Disponible pour nouveaux projets','hero.cta1':'Voir mes réalisations',
       'index.label':'SIX MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
       'next.tag':'LA SUITE','next.title':'Le travail, en vrai.','next.text':'Les détails sont sur leurs propres pages : projets réels, réalisations par métier, parcours et contact.','next.ctaProjects':'Voir les projets réels','next.ctaReal':'Voir les réalisations',
+      'craft.projects':'projets','craft.scroll':'Voir les projets','craft.back':'Tous les métiers','craft.prev':'← Précédent','craft.next':'Suivant →','hub.tag':'LES MÉTIERS','hub.title':'Six métiers, six pages.','hub.text':'Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.',
       'p0':'Leadership & CEO','p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
@@ -83,7 +84,8 @@
       'hero.scroll':'Discover',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Available for new projects','hero.cta1':'View my work',
       'index.label':'SIX CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
-      'next.tag':'COMING NEXT','next.title':'The work, for real.','next.text':'The details live on their own pages: real projects, showcase by craft, background and contact.','next.ctaProjects':'See real projects','next.ctaReal':'See the showcase',
+      'next.tag':"WHAT'S NEXT",'next.title':'The work, for real.','next.text':'The details live on their own pages: real projects, showcase by craft, background and contact.','next.ctaProjects':'See real projects','next.ctaReal':'See the showcase',
+      'craft.projects':'projects','craft.scroll':'See the projects','craft.back':'All crafts','craft.prev':'← Previous','craft.next':'Next →','hub.tag':'THE CRAFTS','hub.title':'Six crafts, six pages.','hub.text':'Pick a craft: each one has its own page with its projects in detail.',
       'p0':'Leadership & CEO','p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
@@ -551,25 +553,85 @@
      Routeur multi-pages : Accueil (hero + Six Crafts) / Projets / Réalisations / À propos / Contact
      --------------------------------------------------------- */
   const pageSections = [...document.querySelectorAll('main [data-page]')];
-  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', realisations:'realisations', about:'apropos', contact:'contact' };
+  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', about:'apropos', contact:'contact' };
   const routePage = { '':'home', '/':'home', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
   const pageTitles = {
     fr:{ home:'Abdelmalek Labbaci — Accueil', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },
     en:{ home:'Abdelmalek Labbaci — Home', projets:'Real Projects — Abdelmalek Labbaci', realisations:'Showcase — Abdelmalek Labbaci', apropos:'About — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' }
   };
+  /* Une page par craft : #/craft/lead, #/craft/dev, #/craft/ai, #/craft/video, #/craft/design, #/craft/growth */
+  const CRAFTS = [
+    { key:'lead', num:'01', p:'p0' },
+    { key:'dev', num:'02', p:'p1' },
+    { key:'ai', num:'03', p:'p2' },
+    { key:'video', num:'04', p:'p5' },
+    { key:'design', num:'05', p:'p4' },
+    { key:'growth', num:'06', p:'p3' }
+  ];
   let currentPage = '';
-  function showPage(page, anchorId) {
-    if (!routePage['/' + page] && page !== 'home') page = 'home';
-    const same = page === currentPage;
+  let currentCraft = '';
+  function craftIndex(key) { return CRAFTS.findIndex(c => c.key === key); }
+  /* Hero Filmmaking : collage des 6 premières vraies vidéos (miniatures Drive du portfolio) */
+  const craftHeroCollage = document.getElementById('craftHeroCollage');
+  if (craftHeroCollage && typeof videoThumbs !== 'undefined' && videoThumbs.length) {
+    craftHeroCollage.innerHTML = videoThumbs.map(it =>
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+    ).join('');
+  }
+  function fillCraftHero(key) {
+    const i = craftIndex(key); if (i < 0) return;
+    const c = CRAFTS[i];
+    const items = (SITE.showcase && SITE.showcase[key]) || [];
+    const dict = I18N[lang] || I18N.fr;
+    const titleEl = document.getElementById('craftHeroTitle');
+    const introEl = document.getElementById('craftHeroIntro');
+    if (titleEl) { titleEl.dataset.i18n = c.p; titleEl.textContent = dict[c.p] || c.key; }
+    if (introEl) { introEl.dataset.i18n = 'cat.' + key + '.intro'; introEl.textContent = dict['cat.' + key + '.intro'] || ''; }
+    const eb = document.getElementById('craftHeroEyebrow'); if (eb) eb.textContent = 'CRAFT ' + c.num + ' / 06';
+    const big = document.getElementById('craftHeroBig'); if (big) big.textContent = c.num;
+    const cnt = document.getElementById('craftHeroCount'); if (cnt) cnt.textContent = items.length;
+    const img = document.getElementById('craftHeroImg');
+    const collage = document.getElementById('craftHeroCollage');
+    if (key === 'video' && collage && collage.children.length) {
+      collage.hidden = false;
+      if (img) img.hidden = true;
+    } else {
+      if (collage) collage.hidden = true;
+      if (img) { img.hidden = false; img.src = 'assets/img/' + images[i] + '?v=5'; img.alt = dict[c.p] || c.key; }
+    }
+    const cta = document.getElementById('craftHeroCta'); if (cta) cta.href = '#cat-' + key;
+    const prev = CRAFTS[(i - 1 + CRAFTS.length) % CRAFTS.length];
+    const next = CRAFTS[(i + 1) % CRAFTS.length];
+    const pA = document.getElementById('craftPrev'), nA = document.getElementById('craftNext');
+    const pT = document.getElementById('craftPrevTitle'), nT = document.getElementById('craftNextTitle');
+    if (pA) pA.href = '#/craft/' + prev.key;
+    if (nA) nA.href = '#/craft/' + next.key;
+    if (pT) { pT.dataset.i18n = prev.p; pT.textContent = dict[prev.p] || prev.key; }
+    if (nT) { nT.dataset.i18n = next.p; nT.textContent = dict[next.p] || next.key; }
+    document.querySelectorAll('.real-cat').forEach(el => el.classList.toggle('is-selected', el.id === 'cat-' + key));
+    const realSec = document.getElementById('realisations');
+    if (realSec) realSec.classList.add('is-craft-view');
+  }
+  function showPage(page, anchorId, craftKey) {
+    if (page === 'craft') { if (craftIndex(craftKey) < 0) page = 'home'; }
+    else if (!routePage['/' + page] && page !== 'home') page = 'home';
+    const same = page === currentPage && (page !== 'craft' || craftKey === currentCraft);
     currentPage = page;
+    currentCraft = page === 'craft' ? craftKey : '';
     document.body.dataset.page = page;
     document.documentElement.dataset.page = page;
     pageSections.forEach(sec => sec.classList.toggle('page-off', sec.dataset.page !== page));
-    const routeHash = page === 'home' ? '#/' : '#/' + page;
+    const routeHash = page === 'craft' ? '#/realisations' : (page === 'home' ? '#/' : '#/' + page);
     document.querySelectorAll('.nav a[href^="#/"], .menu nav a[href^="#/"]').forEach(a => {
       a.classList.toggle('is-active', a.getAttribute('href') === routeHash);
     });
-    document.title = (pageTitles[lang] && pageTitles[lang][page]) || 'Abdelmalek Labbaci — Portfolio';
+    if (page === 'craft') {
+      fillCraftHero(craftKey);
+      const c = CRAFTS[craftIndex(craftKey)];
+      document.title = ((I18N[lang] && I18N[lang][c.p]) || c.key) + ' — Abdelmalek Labbaci';
+    } else {
+      document.title = (pageTitles[lang] && pageTitles[lang][page]) || 'Abdelmalek Labbaci — Portfolio';
+    }
     if (anchorId) {
       requestAnimationFrame(() => { syncReveals(); updateStage(); });
       const target = document.getElementById(anchorId);
@@ -587,11 +649,15 @@
   }
   function route() {
     const h = decodeURIComponent(location.hash || '');
+    if (h === '#top') { document.documentElement.scrollTop = 0; return; }
     if (h === '#/crafts') { showPage('home', 'index'); return; }
+    if (h.startsWith('#/craft/')) { showPage('craft', null, h.slice(8)); return; }
     if (h.startsWith('#/')) { showPage(routePage[h.slice(1)] || 'home', null); return; }
     const id = h.slice(1);
+    if (id === 'realisations') { showPage('realisations', 'craftHub'); return; }
     if (id && document.getElementById(id)) {
-      const page = pageBySectionId[id] || (id.startsWith('cat-') ? 'realisations' : null);
+      if (id.startsWith('cat-')) { showPage('craft', id, id.slice(4)); return; }
+      const page = pageBySectionId[id];
       if (page) { showPage(page, id); return; }
     }
     showPage('home', null);
