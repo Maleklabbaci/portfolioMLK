@@ -765,7 +765,7 @@
     document.body.style.overflow = '';
     if (reelLastFocus && reelLastFocus.focus) reelLastFocus.focus({ preventScroll: true });
   }
-  const REEL_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const REEL_PLAY = '<svg width="28" height="28" viewBox="0 0 24 24" fill="#0A0A0C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   function reelMediaInner(key, it) {
     const src = it.thumb
       ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
@@ -774,7 +774,7 @@
     let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy">';
     if (key === 'video' && it.thumb) {
       const watchLabel = (I18N[lang] && I18N[lang]['real.watchOnDrive']) || 'Watch on Drive';
-      html += '<button type="button" class="reel-watch" data-video-id="' + reelEsc(it.thumb) + '" aria-label="' + reelEsc(watchLabel) + '"><span class="reel-watch__dot">' + REEL_PLAY + '</span>' + reelEsc(watchLabel) + '</button>';
+      html += '<button type="button" class="reel-watch" data-video-id="' + reelEsc(it.thumb) + '" aria-label="' + reelEsc(watchLabel) + '">' + REEL_PLAY + '</button>';
     }
     return html;
   }
@@ -793,7 +793,7 @@
         + (it.type ? '<span class="reel-slide__type">' + reelEsc(it.type) + '</span>' : '')
         + '<h4 class="reel-slide__name">' + reelEsc(it.name) + '</h4>'
         + (it.desc ? '<p class="reel-slide__desc">' + reelEsc(it.desc) + '</p>' : '')
-        + (url ? '<a class="reel-slide__cta" href="' + reelEsc(url) + '" target="_blank" rel="noopener noreferrer">' + reelEsc(ctaLabel) + '</a>' : '')
+        + (url && key !== 'video' ? '<a class="reel-slide__cta" href="' + reelEsc(url) + '" target="_blank" rel="noopener noreferrer">' + reelEsc(ctaLabel) + '</a>' : '')
         + '</div></section>';
     }).join('');
   }
