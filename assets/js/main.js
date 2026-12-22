@@ -483,7 +483,7 @@
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
   const images = ['lead-preview.webp','dev-preview.webp','ai-preview.webp','video-preview.webp','design-preview.webp','growth-preview.webp'];
   /* Préchargement : l'aperçu doit répondre instantanément au survol */
-  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=5'; });
+  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=6'; });
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
@@ -496,7 +496,7 @@
           if (!images[i]) return;
           previewCollage.hidden = true;
           previewImg.style.display = '';
-          previewImg.src = 'assets/img/' + images[i] + '?v=5';
+          previewImg.src = 'assets/img/' + images[i] + '?v=6';
         }
         preview.classList.add('is-on');
       });
@@ -632,7 +632,7 @@
       if (img) img.hidden = true;
     } else {
       if (collage) collage.hidden = true;
-      if (img) { img.hidden = false; img.src = 'assets/img/' + images[i] + '?v=5'; img.alt = dict[c.p] || c.key; }
+      if (img) { img.hidden = false; img.src = 'assets/img/' + images[i] + '?v=6'; img.alt = dict[c.p] || c.key; }
     }
     const cta = document.getElementById('craftHeroCta'); if (cta) cta.href = '#cat-' + key;
     const prev = CRAFTS[(i - 1 + CRAFTS.length) % CRAFTS.length];
