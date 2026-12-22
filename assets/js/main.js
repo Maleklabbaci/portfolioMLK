@@ -650,7 +650,22 @@
   /* AI Automation sur téléphone : on montre les 6 premières, bouton pour tout afficher */
   function setupAiMobileCut() {
     const cat = document.getElementById('cat-ai');
-    if (!cat || cat.querySelector('.ai-more-btn')) return;
+    if (!cat) return;
+    cat.querySelectorAll('.real-card').forEach(card => {
+      if (card.dataset.aiTap) return;
+      card.dataset.aiTap = '1';
+      card.addEventListener('click', e => {
+        if (window.innerWidth > 1000) return; /* desktop : comportement normal */
+        const wasOpen = card.classList.contains('is-open');
+        cat.querySelectorAll('.real-card.is-open').forEach(c => { if (c !== card) c.classList.remove('is-open'); });
+        if (card.tagName === 'A') {
+          if (!wasOpen) { e.preventDefault(); card.classList.add('is-open'); } /* 1er tap : détails, 2e tap : ouvrir le lien */
+        } else {
+          card.classList.toggle('is-open');
+        }
+      });
+    });
+    if (cat.querySelector('.ai-more-btn')) return;
     const cards = cat.querySelectorAll('.real-card');
     if (cards.length <= 6) return;
     cards.forEach((c, i) => { if (i >= 6) c.classList.add('ai-cut'); });
