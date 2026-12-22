@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bf">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bg">
   <script>try{var h=location.hash||'';var m={'':'home','#/':'home','#/crafts':'home','#/projets':'projets','#/realisations':'realisations','#/apropos':'apropos','#/contact':'contact','#index':'home','#work':'projets','#portfolio':'realisations','#realisations':'realisations','#about':'apropos','#contact':'contact'};document.documentElement.dataset.page=m[h]||(h.indexOf('#cat-')===0?'craft':(h.indexOf('#/craft/')===0?'craft':'home'));}catch(e){}</script>
 </head>
 <body>
@@ -265,6 +265,29 @@
       </div>
     </section>
 
+    <!-- ================= TOUS LES PROJETS (cartes corrigées + filtres par métier) ================= -->
+    <section class="all-projects" id="allProjects" data-page="projets">
+      <div class="wrap">
+        <div class="sec-head line" data-anim>
+          <span data-i18n="all.tag">TOUS LES PROJETS</span>
+          <span>79</span>
+        </div>
+        <h2 class="all-projects__title" data-reveal data-i18n="all.title">Tout le travail, au même endroit.</h2>
+        <p class="all-projects__intro" data-anim data-i18n="all.intro">Les 79 projets et livrables du studio, tous métiers confondus. Filtre par métier ou clique une carte pour ouvrir le projet.</p>
+        <div class="all-projects__filters" data-anim role="group" aria-label="Filtre par métier">
+          <button type="button" class="all-projects__chip is-active" data-filter="all" aria-pressed="true"><span data-i18n="all.filterAll">Tous</span></button>
+          <button type="button" class="all-projects__chip" data-filter="lead" aria-pressed="false"><span data-i18n="cat.lead.title">Leadership &amp; CEO</span></button>
+          <button type="button" class="all-projects__chip" data-filter="dev" aria-pressed="false"><span data-i18n="cat.dev.title">Développement</span></button>
+          <button type="button" class="all-projects__chip" data-filter="ai" aria-pressed="false"><span data-i18n="cat.ai.title">AI Automation</span></button>
+          <button type="button" class="all-projects__chip" data-filter="video" aria-pressed="false"><span data-i18n="cat.video.title">Filmmaking &amp; Editing</span></button>
+          <button type="button" class="all-projects__chip" data-filter="design" aria-pressed="false"><span data-i18n="cat.design.title">Design</span></button>
+          <button type="button" class="all-projects__chip" data-filter="growth" aria-pressed="false"><span data-i18n="cat.growth.title">Growth &amp; Marketing</span></button>
+        </div>
+        <div class="all-projects__grid real-grid" id="allProjectsGrid"></div>
+        <p class="all-projects__empty" id="allProjectsEmpty" hidden data-i18n="all.empty">Aucun projet ici pour le moment.</p>
+      </div>
+    </section>
+
     <!-- ================= PORTFOLIO IVISION (captures réelles) ================= -->
     <section class="folio" id="portfolio" data-page="realisations">
       <div class="wrap">
@@ -437,6 +460,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222be"></script>
+  <script src="assets/js/main.js?v=20261222bf"></script>
 </body>
 </html>

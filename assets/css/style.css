@@ -1267,3 +1267,29 @@ body[data-page="projets"] .work-m .sec-head{display:none!important}
   body[data-page="projets"] .work-m__link{display:inline-flex;align-items:center;gap:6px;background:#0071E3;color:#fff;border-radius:999px;padding:12px 22px;font-size:.9rem;font-weight:600;margin-top:24px;text-decoration:none;transition:background .3s,transform .3s}
   body[data-page="projets"] .work-m__link:hover{background:#0077ED;transform:translateY(-1px)}
 }
+
+/* ---------- Tous les projets : cartes uniformes corrigées + filtres ---------- */
+.all-projects{background:#fff;border-top:1px solid var(--line);padding-block:clamp(84px,10vw,130px)}
+.all-projects__title{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:16px 0 12px}
+.all-projects__intro{color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:620px}
+.all-projects__filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 42px}
+.all-projects__chip{border:1px solid rgba(22,32,51,.18);background:transparent;color:inherit;border-radius:999px;padding:10px 19px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .3s,color .3s,border-color .3s}
+.all-projects__chip:hover{border-color:#0071E3;color:#0071E3}
+.all-projects__chip.is-active{background:#0071E3;border-color:#0071E3;color:#fff}
+.all-projects__grid{grid-template-columns:repeat(3,1fr)}
+.all-projects__card{height:100%}
+.all-projects__card .real-card__media--thumb,.all-projects__card .real-card__media--img,.all-projects__card .real-card__media--mono{aspect-ratio:4/3}
+.all-projects__card .real-card__cta{margin-top:auto;padding-top:12px}
+.all-projects__card.is-filtered-out{display:none!important}
+.all-projects__empty{color:var(--muted);margin-top:26px}
+@media (max-width:900px){
+  .all-projects__grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .all-projects__grid{grid-template-columns:1fr}
+}
+/* Fiches phares : on enlève le tag qui recouvre la capture et le filet bleu parasite (desktop) */
+@media (min-width:901px){
+  body[data-page="projets"] .work-m__item::after{display:none!important}
+  body[data-page="projets"] .work-m .shot__tag{display:none!important}
+}
