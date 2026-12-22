@@ -1075,3 +1075,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero{padding-bottom:162px}
   .index-section{margin-top:0}
 }
+
+/* ---------- Phone : feuille FIVE CRAFTS style desktop (la coupure) ---------- */
+@media (max-width:900px){
+  .hero{padding-bottom:206px}
+  .index-section{margin-top:-44px;border-radius:44px 44px 0 0}
+}
