@@ -1314,3 +1314,10 @@ a.contact__card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(15,
   .contact__mail{font-size:1.05rem;padding:16px 24px;max-width:100%}
   .contact__mail span:first-child{overflow-wrap:anywhere}
 }
+
+/* ---------- Page Contact : presque la landing (hero accueil + feuille Six Crafts) ---------- */
+.contact-sheet{position:relative;z-index:2;margin-top:-44px;border-radius:44px 44px 0 0;background:#FBFBFD;box-shadow:0 -20px 50px rgba(15,23,42,.10);padding:72px 0 92px}
+.contact-sheet .contact__cards{margin-top:0}
+@media (max-width:700px){
+  .contact-sheet{border-radius:32px 32px 0 0;padding:54px 0 72px}
+}

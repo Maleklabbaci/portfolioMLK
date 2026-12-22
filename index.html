@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bl">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bm">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -367,13 +367,34 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact" data-page="contact">
-      <div class="wrap contact__wrap">
-        <span class="tag" data-i18n="contact.tag">CONTACT</span>
-        <h1 class="contact__title" data-reveal data-i18n="contact.title">Parlons.</h1>
-        <p class="contact__intro" data-anim data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
-        <a class="contact__mail" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span aria-hidden="true">↗</span></a>
-        <p class="contact__phone" data-anim><span data-i18n="contact.phone">Ou au</span> <a data-bind-href="phoneHref" href="tel:+213697660969"><span data-bind="phone">+213 697 660 969</span></a></p>
+    <!-- ================= CONTACT : même hero que l'accueil ================= -->
+    <section class="hero contact-hero" id="contact" data-page="contact">
+      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer"><div class="hero__chip hero__chip--avail"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></div><div class="hero__chip hero__chip--stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__topshade" aria-hidden="true"></div>
+      <div class="hero__content wrap">
+        <p class="hero__badge" data-anim data-i18n="contact.tag">CONTACT</p>
+        <h1 class="hero__title contact-hero__title" data-anim>
+          <span data-i18n="contact.title">Parlons.</span>
+        </h1>
+        <div class="hero__foot" data-anim>
+          <p class="hero__sub" data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
+          <div class="hero__actions">
+            <a class="hero__cta hero__cta--primary" data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-i18n="contact.ctaMail">Écrire un e-mail</span></a>
+            <a class="hero__cta hero__cta--ghost" href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+          <div class="hero__stats">
+            <span><strong data-bind="location">Alger, Algérie</strong></span><span class="hero__sep" aria-hidden="true">·</span>
+            <span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span class="hero__sep" aria-hidden="true">·</span>
+            <span><strong>40+</strong> <span data-i18n="stat.clients">comptes clients</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT : feuille sous le hero (comme Six Crafts sous l'accueil) ================= -->
+    <section class="contact-sheet" id="contactDetails" data-page="contact">
+      <div class="wrap">
         <div class="contact__cards">
           <a class="contact__card" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com">
             <span class="contact__card-label">E-mail</span>
