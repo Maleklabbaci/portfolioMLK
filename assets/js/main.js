@@ -233,11 +233,24 @@
         a.rel = 'noopener noreferrer';
         const frame = document.createElement('div');
         frame.className = 'cap-card__img';
-        const im = document.createElement('img');
-        im.src = 'assets/img/' + c.img;
-        im.alt = 'Capture réelle du projet ' + c.label;
-        im.loading = 'lazy';
-        frame.appendChild(im);
+        if (Array.isArray(c.thumbs) && c.thumbs.length) {
+          const col = document.createElement('div');
+          col.className = 'cap-collage cap-collage--' + Math.min(c.thumbs.length, 4);
+          c.thumbs.slice(0, 4).forEach(id => {
+            const im = document.createElement('img');
+            im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600';
+            im.alt = 'Visuel ' + c.label;
+            im.loading = 'lazy';
+            col.appendChild(im);
+          });
+          frame.appendChild(col);
+        } else {
+          const im = document.createElement('img');
+          im.src = 'assets/img/' + c.img;
+          im.alt = 'Capture réelle du projet ' + c.label;
+          im.loading = 'lazy';
+          frame.appendChild(im);
+        }
         const tag = document.createElement('span');
         tag.className = 'shot__tag';
         tag.textContent = c.tag || c.label;

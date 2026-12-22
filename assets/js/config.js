@@ -38,14 +38,14 @@ window.SITE = {
     { img: "real-whiteaura.webp",  label: "White Aura",    url: "https://white-aura.vercel.app/" },
     { img: "real-noura.webp",      label: "Cabinet Noura", url: "https://cabinet-noura.vercel.app/" },
     { img: "real-efolio.webp",     label: "eFOLIO",        url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
-    { img: "real-eminora.webp",    label: "Eminora",       tag: "Social Media Marketing", url: "https://ivision.agency/portfolio-social-media-algerie.html" },
+    { label: "Eminora",       tag: "Social Media Marketing", thumbs: ["1JU3K4s7p5myTzKDtNdxrfbgv25TpHZOM", "1t6uRX4MK5P7NydLV7yW8A8qsQx99NjUA", "1L3PrxUlZv9cH-VB6oNJHLINN56yJzj0S", "1UR1BWK5aVQEbpEsyRDpHzGgU_KuYslCZ"], url: "https://ivision.agency/portfolio-social-media-algerie.html" },
     { img: "real-ivisionad.webp",  label: "iVISION AD",    url: "https://www.ivisionads.online/" },
     { img: "real-movesmart.webp",  label: "MoveSmart",     url: "https://movesmart-ecru.vercel.app/" },
     { img: "real-jawebflow.webp",  label: "JawebFlow",     url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
     { img: "real-fidali.webp",     label: "Fidali",        url: "https://fidali.vercel.app/" },
-    { img: "real-msc.webp",        label: "MS Cherchell",  tag: "Social Media Marketing", url: "https://ivision.agency/portfolio-social-media-algerie.html" },
+    { label: "MS Cherchell",  tag: "Social Media Marketing", thumbs: ["1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", "1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y"], url: "https://ivision.agency/portfolio-social-media-algerie.html" },
     { img: "real-sawtify.webp",    label: "Sawtify",       url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
-    { img: "real-bissan-2.webp",     label: "Bissan",        tag: "Social Media Marketing", url: "https://ivision.agency/portfolio-social-media-algerie.html" }
+    { label: "Bissan",        tag: "Social Media Marketing", thumbs: ["16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", "1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN"], url: "https://ivision.agency/portfolio-social-media-algerie.html" }
   ],
 
   // --- Réalisations détaillées par métier ----------------------
