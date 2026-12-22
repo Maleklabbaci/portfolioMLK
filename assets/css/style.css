@@ -993,3 +993,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__chip--avail{order:2;margin-top:20px}
   .hero__chip--stat{order:3;margin-top:8px}
 }
+
+/* ---------- Desktop : texte restauré, seule la fin du hero réduite ---------- */
+@media (min-width:901px){
+  .hero{min-height:clamp(540px,66svh,660px)}
+  .hero__content{padding-top:clamp(132px,16vh,172px)}
+  .hero__title{font-size:clamp(2.6rem,6vw,5.2rem);margin:18px 0 14px}
+  .hero__foot{gap:20px}
+}
