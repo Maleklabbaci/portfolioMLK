@@ -45,7 +45,7 @@ window.SITE = {
     { img: "real-fidali.webp",     label: "Fidali",        url: "https://fidali.vercel.app/" },
     { label: "MS Cherchell",  tag: "Social Media Marketing", thumbs: ["1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", "1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y"], url: "https://ivision.agency/portfolio-social-media-algerie.html" },
     { img: "real-sawtify.webp",    label: "Sawtify",       url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
-    { label: "Bissan",        tag: "Social Media Marketing", thumbs: ["16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", "1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN"], url: "https://ivision.agency/portfolio-social-media-algerie.html" }
+    { label: "Bissan",        tag: "Social Media Marketing", thumbs: ["16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", "1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", "1Clw-ue7PB337rf4kmyhkAa_tcwl0oH0P", "1W9CjGuy_zhErTYVWAdcHvTkkZXDu4HVH", "1NtTJa2CKtiRRbyp1daY2Kyk_rePfDopM", "1IKm7FbNy_r6d0tVW-q3gjT9xZ6BcUzXT", "1_xhlxCg7bplCAmimXxx7Dap47ubWflD8", "1_2cAvxgXk9UkwjC1Kp-gjNphltP4nJw8"], url: "https://ivision.agency/portfolio-social-media-algerie.html" }
   ],
 
   // --- Réalisations détaillées par métier ----------------------
