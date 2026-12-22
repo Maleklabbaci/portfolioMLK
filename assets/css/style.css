@@ -888,3 +888,7 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 .nav a{font-size:.9rem}
 .nav a[href="#index"],.nav a[href="#portfolio"],.nav a[href="#about"],.nav a.nav__cv{display:none}
 .lang{font-size:.85rem}
+
+/* ---------- Barre : transparente en haut, fond givré au scroll ---------- */
+.header{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header.is-solid,.header.is-over-media{background:rgba(251,251,253,.85);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom-color:rgba(0,0,0,.08)}
