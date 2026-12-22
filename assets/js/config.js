@@ -48,6 +48,107 @@ window.SITE = {
     { img: "real-bissan-2.webp",     label: "Bissan",        url: "https://ivision.agency/portfolio-social-media-algerie.html" }
   ],
 
+  // --- Réalisations détaillées par métier ----------------------
+  // Données RÉELLES issues des portfolios iVISION (liens ci-dessus).
+  // Pour ajouter / retirer une réalisation, édite simplement ces listes.
+  // url : "portfolioSites" / "portfolioSocial" = lien du portfolio iVISION.
+  showcase: {
+    // 01 — Développement : sites déjà développés
+    dev: [
+      { name:"MoveSmart", type:"Site vitrine · Immobilier Dubaï", img:"real-movesmart.webp", url:"https://movesmart-ecru.vercel.app/", desc:"Un grand visuel situe le projet à Dubaï. La navigation mène vers les opportunités, le journal et le contact.", features:["Présentation immersive","Opportunités","Journal","Prise de contact"] },
+      { name:"JawebFlow", type:"Produit digital · Assistant IA", img:"real-jawebflow.webp", url:"portfolioSites", desc:"Une page d'accueil qui présente l'assistant de discussion aux entreprises, avec une explication rapide, une démo et un accès à l'espace personnel.", features:["Message d'accueil","Démo","Espace personnel"] },
+      { name:"Fidali", type:"Produit digital · Fidélité", img:"real-fidali.webp", url:"https://fidali.vercel.app/", desc:"La page explique d'emblée l'idée du programme de fidélité et invite à découvrir ses fonctionnalités ou à commencer.", features:["Promesse expliquée","Fonctionnalités","Accès au produit"] },
+      { name:"DC16 X WYN", type:"Boutique · Streetwear", img:"real-dc16.webp", url:"https://dc16.shop/", desc:"Une présentation de la collection autour de l'album Picasso : pochette, vinyle et récit de l'univers DC16 X WYN prolongent l'expérience de la boutique.", features:["Univers de collection","Page éditoriale","Parcours boutique"] },
+      { name:"White Aura", type:"Boutique · Beauté", img:"real-whiteaura.webp", url:"https://white-aura.vercel.app/", desc:"Une photographie de marque et une invitation à explorer les produits ouvrent l'expérience de la boutique.", features:["Identité visuelle","Découverte des produits","Collections"] },
+      { name:"Cabinet Noura", type:"Site vitrine · Gynécologie & obstétrique", img:"real-noura.webp", url:"https://cabinet-noura.vercel.app/", desc:"Un site apaisant pour un cabinet de gynécologie à Oran : accueil, présentation du cabinet, soins et prise de rendez-vous en un seul regard, en français comme en arabe.", features:["Prise de rendez-vous","Version FR / AR","Présentation du cabinet"] },
+      { name:"eFOLIO", type:"Plateforme · Portfolios", img:"real-efolio.webp", url:"portfolioSites", desc:"Un espace pour créer et explorer des portfolios, introduit par un titre affirmé, une composition en deux volets et des accès directs aux créations.", features:["Portfolios en ligne","Création","Exploration"] },
+      { name:"Sawtify", type:"Produit digital · Voix en darija", img:"real-sawtify.webp", url:"portfolioSites", desc:"Une interface dédiée à la voix en darija algérienne : le message d'accueil présente le produit et dirige vers un essai, les fonctionnalités, les tarifs et les questions fréquentes.", features:["Voix en darija","Essai","Tarifs & FAQ"] },
+      { name:"iVISION AD", type:"Site web · Publicité", img:"real-ivisionad.webp", url:"https://www.ivisionads.online/", desc:"Le site vitrine de l'activité publicitaire d'iVISION : présentation, services et contact.", features:["Présentation","Services","Contact"] },
+      { name:"Abdou Zouheir", type:"Portfolio personnel", url:"https://www.abdouzouheir.space/", desc:"Un portfolio personnel à découvrir en ligne.", features:["Portfolio en ligne"] },
+      { name:"NSPEAR Agency", type:"Landing page · Formations en branding", url:"https://www.nspearagency.online/", desc:"Une landing page dédiée aux formations en branding.", features:["Landing page","Formations","Branding"] },
+      { name:"Clinique El Chifa", type:"Site vitrine · Clinique pluridisciplinaire", url:"https://clinique-el-chifa-urgences.vercel.app/", desc:"Une clinique pluridisciplinaire à Hydra (Alger) présentée avec ses spécialités, ses urgences 24h/24 et sa réservation en ligne, dans une mise en page rassurante et lisible sur mobile.", features:["Urgences 24h/24","Spécialités","Réservation en ligne"] },
+      { name:"iVISION", type:"Site de l'agence · Projet interne", url:"https://ivision.agency/", desc:"Notre propre site, présenté séparément des autres projets : une vitrine de l'identité d'iVISION avec un accès aux services, aux projets et au contact.", features:["Projet interne","Services","Projets"] }
+    ],
+
+    // 02 — AI Automation : automations déjà créées
+    ai: [
+      { name:"JawebFlow", type:"Assistant de discussion IA", url:"portfolioSites", desc:"Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.", features:["LLM APIs","RAG","Prompt engineering","Espace client"] },
+      { name:"Sawtify", type:"Génération de voix IA en darija", url:"portfolioSites", desc:"Interface de génération de voix en darija algérienne avec essai, tarifs et FAQ.", features:["Text-to-Speech","Voix darija","API"] },
+      { name:"Fidali", type:"Automatisation fidélité", url:"https://fidali.vercel.app/", desc:"QR code intelligent, validation sécurisée et notifications en temps réel pour un programme de fidélité digital.", features:["Supabase","Edge Functions","Webhooks","Temps réel"] },
+      { name:"Automatisations sur mesure", type:"Agents & workflows IA", desc:"Agents IA, RAG, fine-tuning et automatisations planifiées pour les entreprises.", features:["AI agents","RAG","Fine-tuning","Claude Code","pg_cron","Webhooks"] }
+    ],
+
+    // 03 — Video Editing : vidéos déjà éditées (miniatures Google Drive)
+    video: [
+      { name:"iVISION Ads — Présentation", type:"Spot 9:16 · Reel & Ads", thumb:"1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-", url:"https://drive.google.com/file/d/1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-/view", desc:"Format 9:16 · Reel & Ads" },
+      { name:"Reel Budget & Rentabilité Ads", type:"Contenu éducatif · Ads", thumb:"1T8sZMExfEs7i1-l-mtaWjR6zOGYnCQy4", url:"https://drive.google.com/file/d/1T8sZMExfEs7i1-l-mtaWjR6zOGYnCQy4/view", desc:"Montage dynamique · 9:16" },
+      { name:"La Payette — Présentation Vidéo", type:"Brand content", thumb:"1xwmqUfxhQ_lj8NC7X98P2fcssiHR7k4j", url:"https://drive.google.com/file/d/1xwmqUfxhQ_lj8NC7X98P2fcssiHR7k4j/view", desc:"Tournage & montage" },
+      { name:"AfricPub — Présentation", type:"Corporate", thumb:"1hAi2_Ob-LzOV13jiwjXWijI3Otd79skF", url:"https://drive.google.com/file/d/1hAi2_Ob-LzOV13jiwjXWijI3Otd79skF/view", desc:"Storytelling & voix-off" },
+      { name:"Dana Models — Lookbook Reel 01", type:"Mode & e-commerce", thumb:"15Z1gwzxIGqZmCDWHx8rZ-Jf29s2XdyX-", url:"https://drive.google.com/file/d/15Z1gwzxIGqZmCDWHx8rZ-Jf29s2XdyX-/view", desc:"Format vertical · Reels" },
+      { name:"Dana Models — Lookbook Reel 02", type:"Mode & e-commerce", thumb:"1HhzTuv2SQrv0FTu-N4_KP3U0lxM5EO3y", url:"https://drive.google.com/file/d/1HhzTuv2SQrv0FTu-N4_KP3U0lxM5EO3y/view", desc:"Mise en scène collection" },
+      { name:"Clarra — Présentation Ensemble", type:"Mode", thumb:"1Ga-U7i99Y2t95NwuOYxDRJySfl_dJU5m", url:"https://drive.google.com/file/d/1Ga-U7i99Y2t95NwuOYxDRJySfl_dJU5m/view", desc:"Créative conversion Ads" },
+      { name:"Deo Chic — Spot Produit", type:"Beauté & soin", thumb:"1ekdsU1Jhm-Iqo8Na-hIUe1AnscckoZGm", url:"https://drive.google.com/file/d/1ekdsU1Jhm-Iqo8Na-hIUe1AnscckoZGm/view", desc:"UGC & démonstration" },
+      { name:"El Yamama — Présentation", type:"Brand content", thumb:"1lImKovn-s1vYQ2mMxdYsf_WUCqWxtK41", url:"https://drive.google.com/file/d/1lImKovn-s1vYQ2mMxdYsf_WUCqWxtK41/view", desc:"Captation & habillage" },
+      { name:"Graviola — Créative E-commerce", type:"Bien-être · Sahab Bio", thumb:"1rWpj2DHFPMIkbpRBIBESIPufUjEUT3ov", url:"https://drive.google.com/file/d/1rWpj2DHFPMIkbpRBIBESIPufUjEUT3ov/view", desc:"Script & montage Ads" },
+      { name:"Z-Alassal — Créative 03", type:"Produit naturel", thumb:"17-WfMWtCng-TPdQka9j5rqo_NJ-b5uF3", url:"https://drive.google.com/file/d/17-WfMWtCng-TPdQka9j5rqo_NJ-b5uF3/view", desc:"Campagne Meta & TikTok" },
+      { name:"Campagne Omrah — Benazouz", type:"Tourisme & Omrah", thumb:"17iQa3ULs-cmZ5rknPp0fijO8wzQR0HnI", url:"https://drive.google.com/file/d/17iQa3ULs-cmZ5rknPp0fijO8wzQR0HnI/view", desc:"Reel annonce & offre" },
+      { name:"Jeba Tunis — Spot Collection", type:"Prêt-à-porter · Ramadan", thumb:"1V9RVOEos0MXYlq1IF_VTe6mi9rTydUvV", url:"https://drive.google.com/file/d/1V9RVOEos0MXYlq1IF_VTe6mi9rTydUvV/view", desc:"Mise en scène boutique" },
+      { name:"Mlaya — Campagne Ramadan", type:"Mode traditionnelle", thumb:"1uyj_AlUULSE33xwOc-IFEYRZTIXW1hcg", url:"https://drive.google.com/file/d/1uyj_AlUULSE33xwOc-IFEYRZTIXW1hcg/view", desc:"Tournage & étalonnage" },
+      { name:"Al Fakhama — Reel Showroom", type:"Commerce · El Eulma", thumb:"1ZnFFbP8V1ylsxoWNrHDpfLjxFpbD1g_r", url:"https://drive.google.com/file/d/1ZnFFbP8V1ylsxoWNrHDpfLjxFpbD1g_r/view", desc:"Visite & produits phares" },
+      { name:"Formation PA — Spot Inscriptions", type:"Éducation & santé", thumb:"13tzoJB3t5zCo6kEMGOxebEu47uVXkQ3s", url:"https://drive.google.com/file/d/13tzoJB3t5zCo6kEMGOxebEu47uVXkQ3s/view", desc:"Campagne d'inscription" },
+      { name:"Vidéo 1011", type:"Extrait vidéo · 00:28", thumb:"1xs1u7YaUMqrtLxdnnz9N-sUnH1U3eC6p", url:"https://drive.google.com/file/d/1xs1u7YaUMqrtLxdnnz9N-sUnH1U3eC6p/view", desc:"Durée · 00:28" },
+      { name:"Vidéo 0926 (2)", type:"Extrait vidéo · 00:30", thumb:"1hLdRrKt3u7QeYoDZNiHGBg_jvzxZz4dp", url:"https://drive.google.com/file/d/1hLdRrKt3u7QeYoDZNiHGBg_jvzxZz4dp/view", desc:"Durée · 00:30" },
+      { name:"Vidéo 0903 (3)", type:"Extrait vidéo · 00:20", thumb:"1HI_Lbwqmj0e0JjnOYtG-W561tOmHO50o", url:"https://drive.google.com/file/d/1HI_Lbwqmj0e0JjnOYtG-W561tOmHO50o/view", desc:"Durée · 00:20" },
+      { name:"Vidéo 0913 (1)", type:"Extrait vidéo · 00:33", thumb:"1nRXCYj4S2bq7IBQU3fgbBbPcb6Dt9sl7", url:"https://drive.google.com/file/d/1nRXCYj4S2bq7IBQU3fgbBbPcb6Dt9sl7/view", desc:"Durée · 00:33" },
+      { name:"Reel 004", type:"Extrait vidéo · 00:32", thumb:"17QmxM3SmEG-MFQLtYJCOgvRG5Rf4yw7A", url:"https://drive.google.com/file/d/17QmxM3SmEG-MFQLtYJCOgvRG5Rf4yw7A/view", desc:"Durée · 00:32" },
+      { name:"Reel 011", type:"Extrait vidéo · 00:52", thumb:"1GU7q0BuDfTVu0eq9vYHN6QaUjxDPMC94", url:"https://drive.google.com/file/d/1GU7q0BuDfTVu0eq9vYHN6QaUjxDPMC94/view", desc:"Durée · 00:52" },
+      { name:"Reel 013", type:"Extrait vidéo · 00:33", thumb:"1jc0o0qWXAi4BE3CapU8EqI3Qrf883vmA", url:"https://drive.google.com/file/d/1jc0o0qWXAi4BE3CapU8EqI3Qrf883vmA/view", desc:"Durée · 00:33" },
+      { name:"Reel 012", type:"Extrait vidéo · 00:40", thumb:"1toGsrYWxHU-xYx_t62ZziUYUI1ifWfyX", url:"https://drive.google.com/file/d/1toGsrYWxHU-xYx_t62ZziUYUI1ifWfyX/view", desc:"Durée · 00:40" },
+      { name:"Vidéo 1005 (2)", type:"Extrait vidéo · 00:40", thumb:"1RhHTfzNqSudLJge4SG562IpZ9WD6MtIV", url:"https://drive.google.com/file/d/1RhHTfzNqSudLJge4SG562IpZ9WD6MtIV/view", desc:"Durée · 00:40" },
+      { name:"NSPEARag", type:"Extrait vidéo · 00:43", thumb:"14d5uEG_xY1Ugc-LCwE_6gbbfAuUEm_6I", url:"https://drive.google.com/file/d/14d5uEG_xY1Ugc-LCwE_6gbbfAuUEm_6I/view", desc:"Durée · 00:43" },
+      { name:"SSASSO 2", type:"Extrait vidéo · 00:39", thumb:"1I6Zr4-zI_mrIKWeCKTmhgT45N5H8p_rQ", url:"https://drive.google.com/file/d/1I6Zr4-zI_mrIKWeCKTmhgT45N5H8p_rQ/view", desc:"Durée · 00:39" },
+      { name:"DRAPcreative", type:"Extrait vidéo · 00:37", thumb:"1XbZefw9k6-aMxKE_kW2xdbx1aUMOxW-n", url:"https://drive.google.com/file/d/1XbZefw9k6-aMxKE_kW2xdbx1aUMOxW-n/view", desc:"Durée · 00:37" }
+    ],
+
+    // 04 — Design : designs déjà créés (miniatures Google Drive)
+    design: [
+      { name:"Eminora — Édition D016", type:"Identité & Social Design", thumb:"1JU3K4s7p5myTzKDtNdxrfbgv25TpHZOM", url:"portfolioSocial", desc:"Composition éditoriale et direction typographique pour campagne social media." },
+      { name:"Eminora — Édition D015", type:"Identité & Social Design", thumb:"1t6uRX4MK5P7NydLV7yW8A8qsQx99NjUA", url:"portfolioSocial", desc:"Déclinaison visuelle cohérente pour le fil Instagram et la mise en avant de marque." },
+      { name:"Eminora — Édition D019", type:"Identité & Social Design", thumb:"1L3PrxUlZv9cH-VB6oNJHLINN56yJzj0S", url:"portfolioSocial", desc:"Mise en scène graphique et contraste visuel pensé pour l'engagement organique." },
+      { name:"Eminora — Édition D018", type:"Identité & Social Design", thumb:"1UR1BWK5aVQEbpEsyRDpHzGgU_KuYslCZ", url:"portfolioSocial", desc:"Création social media structurée autour de l'identité visuelle de la collection." },
+      { name:"Eminora — Édition D017", type:"Identité & Social Design", thumb:"1xWaGUwodHcBYlIpFAYK8IuyZBGOx070Y", url:"portfolioSocial", desc:"Visuel de campagne combinant hiérarchie d'information claire et esthétique premium." },
+      { name:"Eminora — Édition D014", type:"Identité & Social Design", thumb:"1xf0Z_ueHzEkiJJ0T3PbygajMiHDM224b", url:"portfolioSocial", desc:"Post social media conçu pour renforcer la reconnaissance visuelle de la marque." },
+      { name:"Eminora — Édition D012", type:"Identité & Social Design", thumb:"1E8o4-9F26Tz_bR6rsul6y74NlLFFlNC4", url:"portfolioSocial", desc:"Charte social media et habillage graphique pour publication sponsorisée." },
+      { name:"Propolis — Mise en avant produit", type:"Post produit · Bien-être", thumb:"15RQ5OxKuW5uQ9JtMWZjsSvsBU745Sfvd", url:"portfolioSocial", desc:"Création publicitaire orientée bénéfices produit et conversion e-commerce." },
+      { name:"Graviola — Visuel campagne", type:"Post produit · Bien-être", thumb:"1FmXWnYjdY3KZm8SHJRQHHAx9ybWfj0j8", url:"portfolioSocial", desc:"Design produit haute lisibilité conçu pour les campagnes Meta Ads & Instagram." },
+      { name:"Prosta — Packshot & arguments", type:"Post produit · Bien-être", thumb:"1_q2jzuzvGitN7YjA7C-LQiRKB2XHmhAb", url:"portfolioSocial", desc:"Mise en valeur du packaging et des points clés pour publication sponsorisée." },
+      { name:"Bissan — Visuel Fraîcheur 01", type:"Campagne produit · FMCG", thumb:"16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", url:"portfolioSocial", desc:"Direction artistique dynamique et effets visuels autour du produit." },
+      { name:"Bissan — Visuel Fraîcheur 02", type:"Campagne produit · FMCG", thumb:"1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", url:"portfolioSocial", desc:"Déclinaison publicitaire grand public pour réseaux sociaux." },
+      { name:"La Payette — Post Instagram", type:"Social media · Marque", thumb:"1VIS3W7C953x-z4bquu1EWPSnvRE7i8qj", url:"portfolioSocial", desc:"Création visuelle sur mesure alignée avec l'univers de la marque." },
+      { name:"La Payette — Flyer promotionnel", type:"Print & social · Flyer", thumb:"1FOlgIZSHEP22Y-DrpacRR_0thwqdAG9Y", url:"portfolioSocial", desc:"Support promotionnel décliné pour la communication locale et digitale." },
+      { name:"AfricPub — Campagne Hiring", type:"Corporate · Marque employeur", thumb:"13DbeXQHjSDlOAyViiKaDbF_E5ShPp2VD", url:"portfolioSocial", desc:"Annonce de recrutement impactante pour LinkedIn, Facebook et Instagram." },
+      { name:"Campagne Social — Visuel 01", type:"Social media · Créative Ads", thumb:"1eN5fbC5fTsyJMp8OTuhy9HBnhYE9TqB1", url:"portfolioSocial", desc:"Visuel publicitaire conçu pour maximiser le taux de clic (CTR) sur Meta Ads." },
+      { name:"Campagne Social — Visuel 02", type:"Social media · Créative Ads", thumb:"1QDtc-e7xjbtABJkXcm7MDe2HFwK8Jb9X", url:"portfolioSocial", desc:"Composition visuelle moderne pour carrousel et publication fil d'actualité." },
+      { name:"Campagne Social — Visuel 03", type:"Social media · Créative Ads", thumb:"1a4Gig4Q7X16ejT3czr3UzDozmDAy8SDy", url:"portfolioSocial", desc:"Design promotionnel haute résolution prêt pour la diffusion sponsorisée." },
+      { name:"Campagne Social — Visuel 04", type:"Social media · Créative Ads", thumb:"1H2-olUgrB6vT3KrAtl0GCKLqPJ-2Zq-o", url:"portfolioSocial", desc:"Mise en page éditoriale et appel à l'action structuré pour la conversion." },
+      { name:"MSC × WBM — Match Day", type:"Affiche sportive · Match day", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
+      { name:"MSC — Visual Poster", type:"Affiche sportive · Club", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
+      { name:"2e Journée — Édition 01", type:"Affiche sportive · Championnat", thumb:"1AB4DGTJw2uThNaTddCDBi42f0yuKSNRP", url:"portfolioSocial", desc:"Annonce de match grand format conçue pour Instagram et Stories." },
+      { name:"2e Journée — Édition 02", type:"Affiche sportive · Championnat", thumb:"1jpL4Ri-VE18RZcJhVaF1t-6xHEl7FP7_", url:"portfolioSocial", desc:"Déclinaison graphique et retouche photo sportive par iVISION." },
+      { name:"Poster Sportif — Édition Spéciale", type:"Affiche sportive · Événement", thumb:"1T7GezAI7SFnTw6O3Hks5elVfv5wmrIe5", url:"portfolioSocial", desc:"Direction artistique sportive, travail des textures et des contrastes." }
+    ],
+
+    // 05 — Growth & Marketing : le reste
+    growth: [
+      { name:"40+ comptes clients", type:"Gestion de comptes · iVISION Agency", desc:"Gestion et croissance de plus de 40 comptes clients via iVISION Agency : stratégie, contenu et publicité.", features:["Stratégie","Contenu","Publicité"] },
+      { name:"Meta Ads & e-commerce", type:"Campagnes publicitaires", desc:"Campagnes Meta Ads, créatives vidéo et tunnels de conversion pour boutiques e-commerce (Shopify, cash on delivery).", features:["Meta Ads","Tunnels de conversion","Shopify","Cash on delivery"] },
+      { name:"Fidali — Programme de fidélité", type:"Produit growth", desc:"Produit de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.", features:["QR code","Validation sécurisée","Temps réel"] },
+      { name:"Analyse & performance", type:"Data & optimisation", desc:"Suivi GA4, optimisation des campagnes et lecture des données pour améliorer le retour sur investissement.", features:["GA4","Reporting","Optimisation"] },
+      { name:"JIL-FM — Radio nationale", type:"Graphiste · Radio", desc:"Graphiste pour la radio nationale JIL-FM : visuels et habillage graphique.", features:["Design","Habillage","Radio"] },
+      { name:"MSC — Media Manager", type:"Social media · Club de football", desc:"Gestion des réseaux sociaux du club MSC : contenu, affiches et couverture des matchs.", features:["Social media","Affiches","Match day"] }
+    ]
+  },
+
   seoTitle: "Abdelmalek Labbaci — Portfolio",
   seoDescription: "Fondateur technique et développeur SaaS à Alger : développement web, IA & automatisation, growth e-commerce et direction artistique. Fondateur d'iVISION Agency."
 };

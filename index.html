@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261109d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222a">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
       <nav class="nav" aria-label="Navigation principale">
         <a href="#index" data-i18n="nav.index">Index</a>
         <a href="#work" data-i18n="nav.work">Travaux</a>
+        <a href="#realisations" data-i18n="nav.real">Réalisations</a>
         <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#about" data-i18n="nav.about">À propos</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -52,10 +53,11 @@
     <nav aria-label="Navigation mobile">
       <a href="#index"><span>01</span><span data-i18n="nav.index">Index</span></a>
       <a href="#work"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
-      <a href="#portfolio"><span>03</span><span data-i18n="nav.portfolio">Portfolio</span></a>
-      <a href="#about"><span>04</span><span data-i18n="nav.about">À propos</span></a>
-      <a href="#contact"><span>05</span><span data-i18n="nav.contact">Contact</span></a>
-      <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>06</span><span data-i18n="nav.cv">CV</span></a>
+      <a href="#realisations"><span>03</span><span data-i18n="nav.real">Réalisations</span></a>
+      <a href="#portfolio"><span>04</span><span data-i18n="nav.portfolio">Portfolio</span></a>
+      <a href="#about"><span>05</span><span data-i18n="nav.about">À propos</span></a>
+      <a href="#contact"><span>06</span><span data-i18n="nav.contact">Contact</span></a>
+      <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>07</span><span data-i18n="nav.cv">CV</span></a>
     </nav>
     <div class="menu__foot"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span data-bind="location">Alger, Algérie</span></div>
   </div>
@@ -83,16 +85,17 @@
     <section class="index-section" id="index">
       <div class="wrap">
         <div class="sec-head line" data-anim>
-          <span data-i18n="index.label">QUATRE MÉTIERS</span>
-          <span>01 — 04</span>
+          <span data-i18n="index.label">CINQ MÉTIERS</span>
+          <span>01 — 05</span>
         </div>
         <ul class="index-list" id="indexList">
-          <li class="index-row" data-index="0"><a href="#work"><span class="n">01</span><span class="t" data-i18n="p1">Développement Web &amp; Logiciel</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="1"><a href="#work"><span class="n">02</span><span class="t" data-i18n="p2">IA &amp; Automatisation</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="2"><a href="#work"><span class="n">03</span><span class="t" data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="3"><a href="#work"><span class="n">04</span><span class="t" data-i18n="p4">Direction Artistique &amp; Multimédia</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="0"><a href="#cat-dev"><span class="n">01</span><span class="t" data-i18n="p1">Développement Web &amp; Logiciel</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="1"><a href="#cat-ai"><span class="n">02</span><span class="t" data-i18n="p2">IA &amp; Automatisation</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="2"><a href="#cat-video"><span class="n">03</span><span class="t" data-i18n="p5">Video Editing</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="3"><a href="#cat-design"><span class="n">04</span><span class="t" data-i18n="p4">Design &amp; Direction Artistique</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="4"><a href="#cat-growth"><span class="n">05</span><span class="t" data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</span><span class="arrow" aria-hidden="true">↗</span></a></li>
         </ul>
-        <p class="index-note"><span class="note--hover" data-i18n="index.note">Survole un pôle pour l'aperçu · clique pour voir le projet</span><span class="note--touch" data-i18n="index.noteTouch">Touche un pôle pour voir le projet</span></p>
+        <p class="index-note"><span class="note--hover" data-i18n="index.note">Survole un pôle pour l'aperçu · clique pour arriver au détail du métier</span><span class="note--touch" data-i18n="index.noteTouch">Touche un pôle pour arriver au détail du métier</span></p>
       </div>
       <div class="preview" id="preview" aria-hidden="true"><img id="previewImg" src="assets/img/real-movesmart.webp" alt=""></div>
     </section>
@@ -232,11 +235,36 @@
       </div>
     </section>
 
+    <!-- ================= RÉALISATIONS DÉTAILLÉES (par métier) ================= -->
+    <section class="real" id="realisations">
+      <div class="wrap">
+        <div class="sec-head line" data-anim>
+          <span data-i18n="real.label">RÉALISATIONS DÉTAILLÉES</span>
+          <span data-i18n="real.meta">PAR MÉTIER</span>
+        </div>
+        <div class="real__head line" data-anim>
+          <h2 class="real__title"><span data-i18n="real.t1">Le travail,</span> <em data-i18n="real.t2">en détail.</em></h2>
+          <p class="real__intro" data-i18n="real.intro">Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.</p>
+        </div>
+        <div class="real__stats" data-anim>
+          <div class="real-stat"><strong>13</strong><span data-i18n="stat.sites">sites développés</span></div>
+          <div class="real-stat"><strong>28+</strong><span data-i18n="stat.videos">vidéos éditées</span></div>
+          <div class="real-stat"><strong>52</strong><span data-i18n="stat.designs">designs créés</span></div>
+          <div class="real-stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div>
+        </div>
+        <div id="realBody"></div>
+        <div class="folio__actions" data-anim>
+          <a class="folio__btn" data-bind-href="portfolioSites" href="https://ivision.agency/portfolio-sites-web-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="real.allSites">Tout le portfolio sites web</span><span aria-hidden="true">↗</span></a>
+          <a class="folio__btn folio__btn--ghost" data-bind-href="portfolioSocial" href="https://ivision.agency/portfolio-social-media-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="real.allVideos">Toutes les vidéos &amp; designs</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= À PROPOS + PARCOURS ================= -->
     <section class="about" id="about">
       <div class="about__col" data-reveal>
         <span class="tag" data-i18n="about.tag">À PROPOS</span>
-        <h2 class="about__title"><span data-i18n="about.l1">Un profil,</span><em data-i18n="about.l2">quatre métiers.</em></h2>
+        <h2 class="about__title"><span data-i18n="about.l1">Un profil,</span><em data-i18n="about.l2">cinq métiers.</em></h2>
         <p class="about__text" data-i18n="about.text">Fondateur d'iVISION Agency : développement SaaS, automatisation IA et croissance de plus de 40 comptes clients. Direction artistique et production visuelle depuis 2018.</p>
 
         <button class="cv-toggle" id="cvToggle" type="button" aria-expanded="false" aria-controls="cvPanel">
@@ -316,7 +344,7 @@
     <span class="wa-bubble__label" data-i18n="wa.label">Discute avec moi</span>
   </a>
 
-  <script src="assets/js/config.js?v=20261109d"></script>
-  <script src="assets/js/main.js?v=20261109d"></script>
+  <script src="assets/js/config.js?v=20261222a"></script>
+  <script src="assets/js/main.js?v=20261222a"></script>
 </body>
 </html>

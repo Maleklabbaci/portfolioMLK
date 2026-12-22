@@ -16,18 +16,34 @@
      --------------------------------------------------------- */
   const I18N = {
     fr: {
-      'nav.index':'Index','nav.work':'Travaux','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Index','nav.work':'Travaux','nav.real':'Réalisations','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Développement · IA & automatisation · Growth · Direction artistique',
       'hero.scroll':'DÉFILER',
-      'index.label':'QUATRE MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour voir le projet",'index.noteTouch':'Touche un pôle pour voir le projet',
-      'p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Direction Artistique & Multimédia',
+      'index.label':'CINQ MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
+      'p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Video Editing',
+      'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
+      'real.t1':'Le travail,','real.t2':'en détail.',
+      'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗',
+      'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
+      'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
+      'cat.dev.title':'Développement',
+      'cat.dev.intro':'Les sites et produits digitaux déjà développés : vitrines, boutiques et applications SaaS, de Dubaï à Alger.',
+      'cat.ai.title':'AI Automation',
+      'cat.ai.intro':'Les automations et produits IA déjà créés : assistants de discussion, voix IA, notifications temps réel et agents sur mesure.',
+      'cat.video.title':'Video Editing',
+      'cat.video.intro':'Les vidéos déjà éditées : Reels 9:16, spots publicitaires, lookbooks et créatives e-commerce tournés et montés pour Instagram, TikTok et Meta Ads.',
+      'cat.design.title':'Design',
+      'cat.design.intro':'Les designs déjà créés : identités social media, affiches sportives, visuels produits et campagnes publicitaires.',
+      'cat.growth.title':'Growth & Marketing',
+      'cat.growth.intro':'Le reste : gestion de comptes clients, campagnes Meta Ads, e-commerce et stratégie de croissance.',
       'work.label':'PROJETS RÉELS · iVISION AGENCY','work.more':'Voir le projet',
       'cat1':'DÉVELOPPEMENT & SAAS','cat2':'IA & AUTOMATISATION','cat3':'GROWTH & E-COMMERCE','cat4':'DIRECTION ARTISTIQUE',
       'c1':'Site vitrine immobilier pour Dubaï : présentation immersive, opportunités, journal et prise de contact.',
       'c2':'Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.',
       'c3':'Programme de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.',
       'c4':'Affiches match day et direction visuelle pour le club : compositing, lumière et typographie.',
-      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'quatre métiers.',
+      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'cinq métiers.',
       'about.text':"CEO & Founder d'iVISION Agency — également CEO de Sawtify et eFOLIO. Développement SaaS, automatisation IA et croissance de plus de 40 comptes clients. Direction artistique et production visuelle depuis 2018.",
       'cv.toggle':'Parcours & compétences','cv.hide':'Masquer le parcours','cv.exp':'EXPÉRIENCE',
       'cv.e1':'Fondateur & Marketing Manager · iVISION Agency (40+ comptes clients)',
@@ -58,18 +74,34 @@
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
     en: {
-      'nav.index':'Index','nav.work':'Work','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Index','nav.work':'Work','nav.real':'Showcase','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Development · AI & automation · Growth · Art direction',
       'hero.scroll':'SCROLL',
-      'index.label':'FOUR CRAFTS','index.note':'Hover a discipline for a preview · click to see the project','index.noteTouch':'Tap a discipline to see the project',
-      'p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Art Direction & Multimedia',
+      'index.label':'FIVE CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
+      'p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Video Editing',
+      'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
+      'real.t1':'The work,','real.t2':'in detail.',
+      'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
+      'real.view':'View ↗','real.watch':'Watch ↗',
+      'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
+      'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
+      'cat.dev.title':'Development',
+      'cat.dev.intro':'Websites and digital products already built: showcase sites, shops and SaaS apps, from Dubai to Algiers.',
+      'cat.ai.title':'AI Automation',
+      'cat.ai.intro':'Automations and AI products already created: chat assistants, AI voice, real-time notifications and custom agents.',
+      'cat.video.title':'Video Editing',
+      'cat.video.intro':'Videos already edited: 9:16 Reels, ad spots, lookbooks and e-commerce creatives shot and edited for Instagram, TikTok and Meta Ads.',
+      'cat.design.title':'Design',
+      'cat.design.intro':'Designs already created: social media identities, sports posters, product visuals and ad campaigns.',
+      'cat.growth.title':'Growth & Marketing',
+      'cat.growth.intro':'And the rest: client account management, Meta Ads campaigns, e-commerce and growth strategy.',
       'work.label':'REAL PROJECTS · iVISION AGENCY','work.more':'View project',
       'cat1':'DEVELOPMENT & SAAS','cat2':'AI & AUTOMATION','cat3':'GROWTH & E-COMMERCE','cat4':'ART DIRECTION',
       'c1':'Dubai real-estate website: immersive hero, opportunities, journal and contact.',
       'c2':'AI chat assistant for businesses: replies in French and Darja, demo and client area.',
       'c3':'Digital loyalty product: smart QR codes, secure validation and real-time notifications.',
       'c4':'Match-day posters and visual direction for the club: compositing, light and typography.',
-      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'four crafts.',
+      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'five crafts.',
       'about.text':'CEO & Founder of iVISION Agency — also CEO of Sawtify and eFOLIO. SaaS development, AI automation and growth for 40+ client accounts. Art direction and visual production since 2018.',
       'cv.toggle':'Background & skills','cv.hide':'Hide background','cv.exp':'EXPERIENCE',
       'cv.e1':'Founder & Marketing Manager · iVISION Agency (40+ client accounts)',
@@ -206,6 +238,83 @@
         grid.appendChild(a);
       });
     }
+
+    /* --- Réalisations détaillées par métier (config.showcase) --- */
+    const realBody = document.getElementById('realBody');
+    if (realBody && SITE.showcase) {
+      const esc = s => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const resolveUrl = u => {
+        if (!u) return '';
+        if (u === 'portfolioSites') return SITE.portfolioSites || 'https://ivision.agency/portfolio-sites-web-algerie.html';
+        if (u === 'portfolioSocial') return SITE.portfolioSocial || 'https://ivision.agency/portfolio-social-media-algerie.html';
+        return u;
+      };
+      const initials = name => (String(name || '?').trim().split(/[\s—×-]+/).filter(Boolean)
+        .slice(0, 2).map(w => w.charAt(0)).join('') || '?').toUpperCase();
+      const cats = [
+        { key: 'dev',    num: '01' },
+        { key: 'ai',     num: '02' },
+        { key: 'video',  num: '03' },
+        { key: 'design', num: '04' },
+        { key: 'growth', num: '05' }
+      ];
+      let html = '';
+      cats.forEach(cat => {
+        const items = Array.isArray(SITE.showcase[cat.key]) ? SITE.showcase[cat.key] : [];
+        if (!items.length) return;
+        html += '<div class="real-cat" id="cat-' + cat.key + '">';
+        html += '<div class="real-cat__head" data-anim>';
+        html += '<span class="real-cat__num">' + cat.num + '</span>';
+        html += '<div class="real-cat__titles">';
+        html += '<h3 class="real-cat__title" data-i18n="cat.' + cat.key + '.title">' + esc(I18N[lang]['cat.' + cat.key + '.title'] || cat.key) + '</h3>';
+        html += '<p class="real-cat__intro" data-i18n="cat.' + cat.key + '.intro">' + esc(I18N[lang]['cat.' + cat.key + '.intro'] || '') + '</p>';
+        html += '</div>';
+        html += '<span class="real-cat__count">' + items.length + '</span>';
+        html += '</div>';
+        html += '<div class="real-grid real-grid--' + cat.key + '">';
+        items.forEach(it => {
+          const url = resolveUrl(it.url);
+          const tag = url ? 'a' : 'article';
+          const ctaKey = cat.key === 'video' ? 'real.watch' : 'real.view';
+          let media = '';
+          if (it.thumb) {
+            media = '<div class="real-card__media real-card__media--thumb">'
+              + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+              + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
+              + '</div>';
+          } else if (it.img) {
+            media = '<div class="real-card__media real-card__media--img">'
+              + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">'
+              + '</div>';
+          } else if (cat.key === 'dev') {
+            media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
+          }
+          const chips = Array.isArray(it.features) && it.features.length
+            ? '<ul class="real-chips">' + it.features.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '';
+          html += '<' + tag + ' class="real-card" data-anim'
+            + (url ? ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"' : '') + '>'
+            + media
+            + '<div class="real-card__body">'
+            + (it.type ? '<span class="real-card__type">' + esc(it.type) + '</span>' : '')
+            + '<h4 class="real-card__name">' + esc(it.name) + '</h4>'
+            + (it.desc ? '<p class="real-card__desc">' + esc(it.desc) + '</p>' : '')
+            + chips
+            + (url ? '<span class="real-card__cta" data-i18n="' + ctaKey + '">' + esc(I18N[lang][ctaKey] || '') + '</span>' : '')
+            + '</div></' + tag + '>';
+        });
+        html += '</div></div>';
+      });
+      realBody.innerHTML = html;
+      realBody.querySelectorAll('img').forEach(im => {
+        im.addEventListener('error', () => {
+          const m = im.closest('.real-card__media');
+          if (m) m.classList.add('is-empty');
+          im.remove();
+        }, { once: true });
+      });
+    }
   }
   bindConfig();
 
@@ -288,26 +397,15 @@
   const rows = [...document.querySelectorAll('.index-row')];
   const preview = document.getElementById('preview');
   const previewImg = document.getElementById('previewImg');
-  const images = ['real-movesmart.webp','real-jawebflow.webp','real-fidali.webp','real-msc.webp'];
+  /* Ordre de l'index : dev, ai, video, design, growth — les liens
+     pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
+  const images = ['real-movesmart.webp','real-jawebflow.webp','real-eminora.webp','real-msc.webp','real-fidali.webp'];
 
-  function goToStep(i, smooth) {
-    if (window.matchMedia('(max-width:900px)').matches) {
-      const items = document.querySelectorAll('.work-m__item');
-      if (items[i]) {
-        const top = items[i].getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
-      }
-      return;
-    }
-    const total = stage.offsetHeight - window.innerHeight;
-    const top = stage.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: Math.max(0, top + ((i + 0.12) / 4) * total), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
-  }
   rows.forEach(row => {
     const i = Number(row.dataset.index);
-    row.querySelector('a').addEventListener('click', e => { e.preventDefault(); goToStep(i, true); });
     if (finePointer && !reduceMotion) {
       row.addEventListener('mouseenter', () => {
+        if (!images[i]) return;
         previewImg.src = 'assets/img/' + images[i];
         preview.classList.add('is-on');
       });
@@ -391,7 +489,7 @@
         if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin:'-40% 0px -55% 0px' });
-    ['index','work','portfolio','about','contact'].forEach(id => {
+    ['index','work','portfolio','realisations','about','contact'].forEach(id => {
       const el = document.getElementById(id); if (el) navObs.observe(el);
     });
   } else {
