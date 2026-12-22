@@ -33,7 +33,7 @@
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
-      'real.view':'Voir ↗','real.watch':'Regarder ↗','real.pano':'Panorama','real.grid':'Grille','ai.more':'Voir toutes les automatisations',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗','real.pano':'Panorama','real.grid':'Grille','real.watchOnDrive':'Regarder sur Drive','ai.more':'Voir toutes les automatisations',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
       'cat.lead.title':'Leadership & CEO',
@@ -99,7 +99,7 @@
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
-      'real.view':'View ↗','real.watch':'Watch ↗','real.pano':'Panorama','real.grid':'Grid','ai.more':'See all automations',
+      'real.view':'View ↗','real.watch':'Watch ↗','real.pano':'Panorama','real.grid':'Grid','real.watchOnDrive':'Watch on Drive','ai.more':'See all automations',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
       'cat.lead.title':'Leadership & CEO',
@@ -725,6 +725,16 @@
     if (!track || track.clientHeight === 0) return 0;
     return Math.round(track.scrollTop / track.clientHeight);
   }
+  function resetInactivePlayers(activeIdx) {
+    const track = document.getElementById('reelTrack');
+    if (!track) return;
+    const items = SITE.showcase[reelCat] || [];
+    track.querySelectorAll('.reel-slide__media').forEach((m, i) => {
+      if (i !== activeIdx && m.querySelector('.reel-embed') && items[i]) {
+        m.innerHTML = reelMediaInner(reelCat, items[i]);
+      }
+    });
+  }
   function updateReelCount() {
     const countEl = document.getElementById('reelCount');
     const prev = document.getElementById('reelPrev');
@@ -734,6 +744,7 @@
     if (countEl) countEl.textContent = (i + 1) + ' / ' + items.length;
     if (prev) prev.disabled = i <= 0;
     if (next) next.disabled = i >= items.length - 1;
+    resetInactivePlayers(i);
   }
   function reelGoTo(idx) {
     const track = document.getElementById('reelTrack');
@@ -754,6 +765,19 @@
     document.body.style.overflow = '';
     if (reelLastFocus && reelLastFocus.focus) reelLastFocus.focus({ preventScroll: true });
   }
+  const REEL_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  function reelMediaInner(key, it) {
+    const src = it.thumb
+      ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
+      : (it.img ? 'assets/img/' + it.img : '');
+    if (!src) return '';
+    let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy">';
+    if (key === 'video' && it.thumb) {
+      const watchLabel = (I18N[lang] && I18N[lang]['real.watchOnDrive']) || 'Watch on Drive';
+      html += '<button type="button" class="reel-watch" data-video-id="' + reelEsc(it.thumb) + '" aria-label="' + reelEsc(watchLabel) + '"><span class="reel-watch__dot">' + REEL_PLAY + '</span>' + reelEsc(watchLabel) + '</button>';
+    }
+    return html;
+  }
   function buildReelSlides(key) {
     const track = document.getElementById('reelTrack');
     if (!track) return;
@@ -762,12 +786,8 @@
     const ctaLabel = (I18N[lang] && I18N[lang][ctaKey]) || '';
     track.innerHTML = items.map(it => {
       const url = reelResolve(it.url);
-      const src = it.thumb
-        ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
-        : (it.img ? 'assets/img/' + it.img : '');
-      const media = src
-        ? '<div class="reel-slide__media reel-slide__media--' + key + '"><img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy"></div>'
-        : '';
+      const inner = reelMediaInner(key, it);
+      const media = inner ? '<div class="reel-slide__media reel-slide__media--' + key + '">' + inner + '</div>' : '';
       return '<section class="reel-slide">' + media
         + '<div class="reel-slide__info">'
         + (it.type ? '<span class="reel-slide__type">' + reelEsc(it.type) + '</span>' : '')
@@ -827,6 +847,16 @@
         if (ticking) return; ticking = true;
         requestAnimationFrame(() => { updateReelCount(); ticking = false; });
       }, { passive: true });
+      track?.addEventListener('click', e => {
+        const btn = e.target.closest('.reel-watch');
+        if (!btn || !btn.dataset.videoId) return;
+        const media = btn.closest('.reel-slide__media');
+        const slide = btn.closest('.reel-slide');
+        if (!media || !slide) return;
+        const idx = [...track.children].indexOf(slide);
+        const item = (SITE.showcase[reelCat] || [])[idx];
+        media.innerHTML = '<iframe class="reel-embed" src="https://drive.google.com/file/d/' + encodeURIComponent(btn.dataset.videoId) + '/preview" title="' + reelEsc(item ? item.name : 'Vidéo') + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+      });
       document.addEventListener('keydown', e => {
         if (!isReelOpen()) return;
         if (e.key === 'Escape') closeReelViewer();
