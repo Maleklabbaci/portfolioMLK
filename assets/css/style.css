@@ -1069,3 +1069,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero{padding-bottom:72px}
   .index-section{margin-top:-20px}
 }
+
+/* ---------- Phone : feuille FIVE CRAFTS descendue de ~110px ---------- */
+@media (max-width:900px){
+  .hero{padding-bottom:162px}
+  .index-section{margin-top:0}
+}
