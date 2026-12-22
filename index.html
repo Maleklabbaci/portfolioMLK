@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bm">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bn">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -367,27 +367,27 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <!-- ================= CONTACT : même hero que l'accueil ================= -->
-    <section class="hero contact-hero" id="contact" data-page="contact">
-      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer"><div class="hero__chip hero__chip--avail"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></div><div class="hero__chip hero__chip--stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div></div>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__topshade" aria-hidden="true"></div>
-      <div class="hero__content wrap">
-        <p class="hero__badge" data-anim data-i18n="contact.tag">CONTACT</p>
-        <h1 class="hero__title contact-hero__title" data-anim>
-          <span data-i18n="contact.title">Parlons.</span>
-        </h1>
-        <div class="hero__foot" data-anim>
-          <p class="hero__sub" data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
-          <div class="hero__actions">
-            <a class="hero__cta hero__cta--primary" data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-i18n="contact.ctaMail">Écrire un e-mail</span></a>
-            <a class="hero__cta hero__cta--ghost" href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <!-- ================= CONTACT : hero propre, même thème que le site ================= -->
+    <section class="craft-hero contact-hero" id="contact" data-page="contact">
+      <span class="craft-hero__big" aria-hidden="true">@</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" data-i18n="contact.tag">CONTACT</span>
+          <h1 class="craft-hero__title" data-reveal data-i18n="contact.title">Parlons.</h1>
+          <p class="craft-hero__intro" data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-i18n="contact.ctaMail">Écrire un e-mail</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-hero__ghost" href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero__stats">
-            <span><strong data-bind="location">Alger, Algérie</strong></span><span class="hero__sep" aria-hidden="true">·</span>
-            <span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span class="hero__sep" aria-hidden="true">·</span>
+          <div class="contact-hero__meta">
+            <span><strong data-bind="location">Alger, Algérie</strong></span><span aria-hidden="true">·</span>
+            <span id="localTime"></span><span aria-hidden="true">·</span>
             <span><strong>40+</strong> <span data-i18n="stat.clients">comptes clients</span></span>
           </div>
+        </div>
+        <div class="craft-hero__visual contact-hero__visual">
+          <img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci en costume" fetchpriority="high">
+          <span class="contact-hero__chip"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></span>
         </div>
       </div>
     </section>
@@ -406,11 +406,11 @@
             <span class="contact__card-value" data-bind="phone">+213 697 660 969</span>
             <span class="contact__card-cta"><span data-i18n="wa.label">Discute avec moi</span> <span aria-hidden="true">↗</span></span>
           </a>
-          <div class="contact__card contact__card--static" data-anim>
-            <span class="contact__card-label" data-i18n="contact.locationLabel">Basé à</span>
-            <span class="contact__card-value" data-bind="location">Alger, Algérie</span>
-            <span class="contact__card-cta"><span id="localTime"></span></span>
-          </div>
+          <a class="contact__card" data-anim data-bind-href="phoneHref" href="tel:+213697660969">
+            <span class="contact__card-label" data-i18n="contact.telLabel">Téléphone</span>
+            <span class="contact__card-value" data-bind="phone">+213 697 660 969</span>
+            <span class="contact__card-cta"><span data-i18n="contact.ctaCall">Appeler</span> <span aria-hidden="true">↗</span></span>
+          </a>
         </div>
         <div class="contact__bottom" data-anim>
           <div class="socials" id="socials"></div>
@@ -440,6 +440,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222bj"></script>
+  <script src="assets/js/main.js?v=20261222bk"></script>
 </body>
 </html>

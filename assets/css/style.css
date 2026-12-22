@@ -1321,3 +1321,11 @@ a.contact__card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(15,
 @media (max-width:700px){
   .contact-sheet{border-radius:32px 32px 0 0;padding:54px 0 72px}
 }
+
+/* ---------- Contact : hero propre (pas une copie de l'accueil), même thème ---------- */
+.contact-hero__ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,113,227,.45);color:#0071E3;border-radius:999px;padding:13px 24px;font-weight:600;font-size:.95rem;text-decoration:none;transition:background .3s,transform .3s}
+.contact-hero__ghost:hover{background:rgba(0,113,227,.07);transform:translateY(-1px)}
+.contact-hero__meta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted);font-size:.98rem}
+.contact-hero__meta strong{color:#1D1D1F;font-weight:700}
+.contact-hero__visual{position:relative}
+.contact-hero__chip{position:absolute;left:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 36px rgba(0,0,0,.16);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);font-size:.85rem;font-weight:600;color:#1D1D1F;line-height:1}
