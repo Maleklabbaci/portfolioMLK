@@ -898,3 +898,6 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .hero__chip--avail{top:auto;bottom:14px;left:14px}
 }
+
+/* ---------- Hero : photo relevée, tête alignée au début des textes ---------- */
+.hero__media img{object-position:center 38%}
