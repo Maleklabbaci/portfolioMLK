@@ -174,18 +174,8 @@ window.SITE = {
       { name:"Campagne Social — Visuel 04", type:"Social media · Créative Ads", thumb:"1H2-olUgrB6vT3KrAtl0GCKLqPJ-2Zq-o", url:"portfolioSocial", desc:"Mise en page éditoriale et appel à l'action structuré pour la conversion." },
       { name:"2e Journée — Édition 01", type:"Affiche sportive · Championnat", thumb:"1AB4DGTJw2uThNaTddCDBi42f0yuKSNRP", url:"portfolioSocial", desc:"Annonce de match grand format conçue pour Instagram et Stories." },
       { name:"2e Journée — Édition 02", type:"Affiche sportive · Championnat", thumb:"1jpL4Ri-VE18RZcJhVaF1t-6xHEl7FP7_", url:"portfolioSocial", desc:"Déclinaison graphique et retouche photo sportive par iVISION." },
-      { name:"Poster Sportif — Édition Spéciale", type:"Affiche sportive · Événement", thumb:"1T7GezAI7SFnTw6O3Hks5elVfv5wmrIe5", url:"portfolioSocial", desc:"Direction artistique sportive, travail des textures et des contrastes." }
-    ],
-
-    // 05 — Growth & Marketing : le reste
-    growth: [
-      { name:"40+ comptes clients", type:"Gestion de comptes · iVISION Agency", desc:"Gestion et croissance de plus de 40 comptes clients via iVISION Agency : stratégie, contenu et publicité.", features:["Stratégie","Contenu","Publicité"] },
-      { name:"Meta Ads & e-commerce", type:"Campagnes publicitaires", desc:"Campagnes Meta Ads, créatives vidéo et tunnels de conversion pour boutiques e-commerce (Shopify, cash on delivery).", features:["Meta Ads","Tunnels de conversion","Shopify","Cash on delivery"] },
-      { name:"Fidali — Programme de fidélité", type:"Produit growth", desc:"Produit de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.", features:["QR code","Validation sécurisée","Temps réel"] },
-      { name:"Analyse & performance", type:"Data & optimisation", desc:"Suivi GA4, optimisation des campagnes et lecture des données pour améliorer le retour sur investissement.", features:["GA4","Reporting","Optimisation"] },
-      { name:"JIL-FM — Radio nationale", type:"Graphiste · Radio", desc:"Graphiste pour la radio nationale JIL-FM : visuels et habillage graphique.", features:["Design","Habillage","Radio"] },
-      { name:"MSC — Media Manager", type:"Social Media Marketing", desc:"Gestion des réseaux sociaux du club MSC : contenu, affiches et couverture des matchs.", features:["Social media","Affiches","Match day"] },
-      // Eminora — Social Media Marketing (campagnes réseaux sociaux)
+      { name:"Poster Sportif — Édition Spéciale", type:"Affiche sportive · Événement", thumb:"1T7GezAI7SFnTw6O3Hks5elVfv5wmrIe5", url:"portfolioSocial", desc:"Direction artistique sportive, travail des textures et des contrastes." },
+      // Eminora & Bissan — designs des dossiers Drive envoyés
       { name:"Eminora — Édition D016", type:"Social Media Marketing", thumb:"1JU3K4s7p5myTzKDtNdxrfbgv25TpHZOM", url:"portfolioSocial", desc:"Composition éditoriale et direction typographique pour campagne social media." },
       { name:"Eminora — Édition D015", type:"Social Media Marketing", thumb:"1t6uRX4MK5P7NydLV7yW8A8qsQx99NjUA", url:"portfolioSocial", desc:"Déclinaison visuelle cohérente pour le fil Instagram et la mise en avant de marque." },
       { name:"Eminora — Édition D019", type:"Social Media Marketing", thumb:"1L3PrxUlZv9cH-VB6oNJHLINN56yJzj0S", url:"portfolioSocial", desc:"Mise en scène graphique et contraste visuel pensé pour l'engagement organique." },
@@ -193,10 +183,8 @@ window.SITE = {
       { name:"Eminora — Édition D017", type:"Social Media Marketing", thumb:"1xWaGUwodHcBYlIpFAYK8IuyZBGOx070Y", url:"portfolioSocial", desc:"Visuel de campagne combinant hiérarchie d'information claire et esthétique premium." },
       { name:"Eminora — Édition D014", type:"Social Media Marketing", thumb:"1xf0Z_ueHzEkiJJ0T3PbygajMiHDM224b", url:"portfolioSocial", desc:"Post social media conçu pour renforcer la reconnaissance visuelle de la marque." },
       { name:"Eminora — Édition D012", type:"Social Media Marketing", thumb:"1E8o4-9F26Tz_bR6rsul6y74NlLFFlNC4", url:"portfolioSocial", desc:"Charte social media et habillage graphique pour publication sponsorisée." },
-      // Bissan & MSC Cherchell — Social Media Marketing
       { name:"Bissan — Visuel Fraîcheur 01", type:"Social Media Marketing", thumb:"16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", url:"portfolioSocial", desc:"Direction artistique dynamique et effets visuels autour du produit." },
       { name:"Bissan — Visuel Fraîcheur 02", type:"Social Media Marketing", thumb:"1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", url:"portfolioSocial", desc:"Déclinaison publicitaire grand public pour réseaux sociaux." },
-      // Bissan — Designs (dossier Drive "Designs")
       { name:"Bissan — Design 01", type:"Social Media Marketing", thumb:"1Clw-ue7PB337rf4kmyhkAa_tcwl0oH0P", url:"portfolioSocial", desc:"Création social media pour la marque Bissan, visuel pensé pour le fil Instagram." },
       { name:"Bissan — Design 02", type:"Social Media Marketing", thumb:"1W9CjGuy_zhErTYVWAdcHvTkkZXDu4HVH", url:"portfolioSocial", desc:"Déclinaison publicitaire à fort impact visuel pour les réseaux sociaux de Bissan." },
       { name:"Bissan — Design 03", type:"Social Media Marketing", thumb:"1NtTJa2CKtiRRbyp1daY2Kyk_rePfDopM", url:"portfolioSocial", desc:"Habillage graphique premium autour de l’univers de la marque Bissan." },
@@ -207,9 +195,6 @@ window.SITE = {
       { name:"Bissan — Nouveauté 02", type:"Social Media Marketing", thumb:"1M3DOJfLMSYuB_Tcibe97HbPA7pkidtTN", url:"portfolioSocial", desc:"Nouveau visuel de campagne pour Bissan : lancement et nouveautés de la marque." },
       { name:"Bissan — Nouveauté 03", type:"Social Media Marketing", thumb:"17zS94IAV5f0TWdooPEGoAA8udMQ0ySnv", url:"portfolioSocial", desc:"Nouveau visuel de campagne pour Bissan : lancement et nouveautés de la marque." },
       { name:"Bissan — Design 8.1", type:"Social Media Marketing", thumb:"1_2cAvxgXk9UkwjC1Kp-gjNphltP4nJw8", url:"portfolioSocial", desc:"Déclinaison publicitaire à fort impact visuel pour les réseaux sociaux de Bissan." },
-      { name:"MSC × WBM — Match Day", type:"Social Media Marketing", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
-      { name:"MSC — Visual Poster", type:"Social Media Marketing", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
-      // Eminora — visuels ajoutés depuis les dossiers Drive (manquants)
       { name:"Eminora — Édition D011", type:"Social Media Marketing", thumb:"1IP4vBSBEp6B7fbsgTqa8JP0Dx7AwrTPY", url:"portfolioSocial", desc:"Création social media pour la campagne Eminora, visuel structuré autour de l’identité de la collection." },
       { name:"Eminora — Édition D013", type:"Social Media Marketing", thumb:"1IikpKrmE9IlhPov5kjQSaa1DDaKIsHh7", url:"portfolioSocial", desc:"Déclinaison visuelle pour les réseaux sociaux d’Eminora, pensée pour l’engagement organique." },
       { name:"Eminora — Poster Front", type:"Social Media Marketing", thumb:"1prllWOeuLkisk-h6DekTUZnnxux-nQAs", url:"portfolioSocial", desc:"Affiche recto de la campagne Eminora : le visuel principal de la collection." },
@@ -225,6 +210,20 @@ window.SITE = {
       { name:"Eminora — Design 008", type:"Social Media Marketing", thumb:"19FquBu7pcANPBjm9E4XCc9QW4Ftc2Dor", url:"portfolioSocial", desc:"Habillage graphique premium pour les réseaux sociaux de la marque." },
       { name:"Eminora — Design 009", type:"Social Media Marketing", thumb:"17P1z2-d-gJuEAJ3ueQYh5mRtQ0TAOs-a", url:"portfolioSocial", desc:"Création social media structurée autour de l’identité visuelle de la collection." },
       { name:"Eminora — Design 010", type:"Social Media Marketing", thumb:"1jpG130U7a_Z9k_DMlSAhFO1Y57knFhqI", url:"portfolioSocial", desc:"Visuel de campagne pour les réseaux sociaux d’Eminora, esthétique premium et lisibilité immédiate." },
+    ],
+
+    // 05 — Growth & Marketing : le reste
+    growth: [
+      { name:"40+ comptes clients", type:"Gestion de comptes · iVISION Agency", desc:"Gestion et croissance de plus de 40 comptes clients via iVISION Agency : stratégie, contenu et publicité.", features:["Stratégie","Contenu","Publicité"] },
+      { name:"Meta Ads & e-commerce", type:"Campagnes publicitaires", desc:"Campagnes Meta Ads, créatives vidéo et tunnels de conversion pour boutiques e-commerce (Shopify, cash on delivery).", features:["Meta Ads","Tunnels de conversion","Shopify","Cash on delivery"] },
+      { name:"Fidali — Programme de fidélité", type:"Produit growth", desc:"Produit de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.", features:["QR code","Validation sécurisée","Temps réel"] },
+      { name:"Analyse & performance", type:"Data & optimisation", desc:"Suivi GA4, optimisation des campagnes et lecture des données pour améliorer le retour sur investissement.", features:["GA4","Reporting","Optimisation"] },
+      { name:"JIL-FM — Radio nationale", type:"Graphiste · Radio", desc:"Graphiste pour la radio nationale JIL-FM : visuels et habillage graphique.", features:["Design","Habillage","Radio"] },
+      { name:"MSC — Media Manager", type:"Social Media Marketing", desc:"Gestion des réseaux sociaux du club MSC : contenu, affiches et couverture des matchs.", features:["Social media","Affiches","Match day"] },
+      // Eminora — Social Media Marketing (campagnes réseaux sociaux)
+      // MSC Cherchell — Social Media Marketing
+      { name:"MSC × WBM — Match Day", type:"Social Media Marketing", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
+      { name:"MSC — Visual Poster", type:"Social Media Marketing", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
     ]
   },
 
