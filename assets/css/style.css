@@ -1022,3 +1022,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (prefers-reduced-motion:reduce){
   .hero__chip{animation:none}
 }
+
+/* ---------- Desktop : FIVE CRAFTS redescendue d'un cran ---------- */
+@media (min-width:901px){
+  .hero{min-height:clamp(560px,72svh,720px)}
+  .index-section{margin-top:-44px}
+}
