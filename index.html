@@ -4,17 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Abdelmalek Labbaci — fondateur technique, développeur SaaS, growth & IA à Alger.">
-  <meta name="theme-color" content="#EFEDE7">
+  <meta name="theme-color" content="#FBFBFD">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdelmalek Labbaci — Portfolio">
   <meta property="og:description" content="Fondateur technique, développeur SaaS, growth & IA à Alger. Fondateur d'iVISION Agency.">
-  <meta property="og:image" content="apercu.png">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdelmalek Labbaci — CEO & Founder d'iVISION Agency">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdelmalek Labbaci — Portfolio">
+  <meta name="twitter:description" content="Fondateur technique, développeur SaaS, growth & IA à Alger. Fondateur d'iVISION Agency.">
+  <meta name="twitter:image" content="og-image.jpg">
+  <meta name="twitter:image:alt" content="Abdelmalek Labbaci — CEO & Founder d'iVISION Agency">
   <title>Abdelmalek Labbaci — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261109d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222cq">
+  <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
 
@@ -24,16 +33,16 @@
   <!-- ================= HEADER ================= -->
   <header class="header" id="header">
     <div class="header__inner wrap">
-      <a class="brand" href="#top" aria-label="Retour en haut">
-        <strong class="brand__full" data-bind="name">Abdelmalek Labbaci</strong><strong class="brand__short" aria-hidden="true" style="display:none">Abdelmalek</strong>
-        <small data-bind="role">CEO &amp; Founder · iVISION · Sawtify · eFOLIO</small>
+      <a class="brand" href="#/" aria-label="Retour en haut">
+        <strong class="brand__full">L.Abdelmalek</strong><strong class="brand__short" aria-hidden="true" style="display:none">L.Abdelmalek</strong>
       </a>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="#index" data-i18n="nav.index">Index</a>
-        <a href="#work" data-i18n="nav.work">Travaux</a>
-        <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-        <a href="#about" data-i18n="nav.about">À propos</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#/crafts" data-i18n="nav.index">Index</a>
+        <a href="#/projets" data-i18n="nav.work">Travaux</a>
+        <a href="#/realisations" data-i18n="nav.real">Réalisations</a>
+        <a href="#/realisations" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#/apropos" data-i18n="nav.about">À propos</a>
+        <a href="#/contact" data-i18n="nav.contact">Contact</a>
         <a class="nav__cv" data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span data-i18n="nav.cv">CV</span> ↗</a>
       </nav>
       <div class="header__right">
@@ -50,116 +59,124 @@
       <button class="menu__langopt" type="button" data-set-lang="en" aria-pressed="false">EN — English</button>
     </div>
     <nav aria-label="Navigation mobile">
-      <a href="#index"><span>01</span><span data-i18n="nav.index">Index</span></a>
-      <a href="#work"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
-      <a href="#portfolio"><span>03</span><span data-i18n="nav.portfolio">Portfolio</span></a>
-      <a href="#about"><span>04</span><span data-i18n="nav.about">À propos</span></a>
-      <a href="#contact"><span>05</span><span data-i18n="nav.contact">Contact</span></a>
-      <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>06</span><span data-i18n="nav.cv">CV</span></a>
+      <a href="#/crafts"><span>01</span><span data-i18n="nav.index">Six Crafts</span></a>
+      <a href="#/projets"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
+      <a href="#/realisations"><span>03</span><span data-i18n="nav.real">Réalisations</span></a>
+      <a href="#/realisations"><span>04</span><span data-i18n="nav.portfolio">Portfolio</span></a>
+      <a href="#/apropos"><span>05</span><span data-i18n="nav.about">À propos</span></a>
+      <a href="#/contact"><span>06</span><span data-i18n="nav.contact">Contact</span></a>
+      <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>07</span><span data-i18n="nav.cv">CV</span></a>
     </nav>
     <div class="menu__foot"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span data-bind="location">Alger, Algérie</span></div>
   </div>
 
+  <!-- Carte du site : #/ accueil (hero + Six Crafts + suite) · #/projets (hero + fiches + tous les projets) · #/realisations (portfolio + hub des métiers) · #/craft/<slug> (une page par métier) · #/apropos · #/contact -->
   <main id="top">
 
     <!-- ================= HERO ================= -->
-    <section class="hero" id="hero">
-      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp" alt="Abdelmalek Labbaci" fetchpriority="high"></div>
+    <section class="hero" id="hero" data-page="home">
+      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer" fetchpriority="high"><div class="hero__chip hero__chip--avail"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></div><div class="hero__chip hero__chip--stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div></div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__topshade" aria-hidden="true"></div>
       <div class="hero__content wrap">
+        <p class="hero__badge" data-anim data-i18n="hero.badge">CEO &amp; Founder · iVISION Agency</p>
         <h1 class="hero__title" data-anim>
           <span data-bind="firstName">Abdelmalek</span>
           <em data-bind="lastName">Labbaci.</em>
         </h1>
         <div class="hero__foot" data-anim>
-          <p class="hero__sub" data-i18n="hero.sub">Développement · IA &amp; automatisation · Growth · Direction artistique</p>
-          <a class="hero__scroll" href="#index"><span data-i18n="hero.scroll">DÉFILER</span><span class="hero__scroll-line"></span><span aria-hidden="true">↓</span></a>
+          <p class="hero__sub" data-i18n="hero.sub">Développement · IA · Growth · Filmmaking &amp; Editing</p>
+          <div class="hero__actions">
+            <a class="hero__cta hero__cta--primary" href="#/realisations"><span data-i18n="hero.cta1">Voir mes réalisations</span></a>
+            <a class="hero__cta hero__cta--ghost" href="#/contact"><span data-i18n="nav.contact">Contact</span></a>
+          </div>
+          <div class="hero__stats">
+            <span><strong>40+</strong> <span data-i18n="stat.clients">comptes clients</span></span><span class="hero__sep" aria-hidden="true">·</span>
+            <span><strong>13</strong> <span data-i18n="stat.sites">sites développés</span></span><span class="hero__sep" aria-hidden="true">·</span>
+            <span><strong>28+</strong> <span data-i18n="stat.videos">vidéos éditées</span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= INDEX DES 4 PÔLES ================= -->
-    <section class="index-section" id="index">
+    <!-- ================= INDEX DES 6 PÔLES ================= -->
+    <section class="index-section" id="index" data-page="home">
       <div class="wrap">
         <div class="sec-head line" data-anim>
-          <span data-i18n="index.label">QUATRE MÉTIERS</span>
-          <span>01 — 04</span>
+          <span data-i18n="index.label">SIX MÉTIERS</span>
+          <span>01 — 06</span>
         </div>
         <ul class="index-list" id="indexList">
-          <li class="index-row" data-index="0"><a href="#work"><span class="n">01</span><span class="t" data-i18n="p1">Développement Web &amp; Logiciel</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="1"><a href="#work"><span class="n">02</span><span class="t" data-i18n="p2">IA &amp; Automatisation</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="2"><a href="#work"><span class="n">03</span><span class="t" data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="index-row" data-index="3"><a href="#work"><span class="n">04</span><span class="t" data-i18n="p4">Direction Artistique &amp; Multimédia</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="0"><a href="#/craft/lead"><span class="n">01</span><span class="t" data-i18n="p0">Leadership &amp; CEO</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="1"><a href="#/craft/dev"><span class="n">02</span><span class="t" data-i18n="p1">Développement Web &amp; Logiciel</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="2"><a href="#/craft/ai"><span class="n">03</span><span class="t" data-i18n="p2">IA &amp; Automatisation</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="3"><a href="#/craft/video"><span class="n">04</span><span class="t" data-i18n="p5">Filmmaking &amp; Editing</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="4"><a href="#/craft/design"><span class="n">05</span><span class="t" data-i18n="p4">Design &amp; Direction Artistique</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="index-row" data-index="5"><a href="#/craft/growth"><span class="n">06</span><span class="t" data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</span><span class="arrow" aria-hidden="true">↗</span></a></li>
         </ul>
-        <p class="index-note"><span class="note--hover" data-i18n="index.note">Survole un pôle pour l'aperçu · clique pour voir le projet</span><span class="note--touch" data-i18n="index.noteTouch">Touche un pôle pour voir le projet</span></p>
+        <p class="index-note"><span class="note--hover" data-i18n="index.note">Survole un pôle pour l'aperçu · clique pour arriver au détail du métier</span><span class="note--touch" data-i18n="index.noteTouch">Touche un pôle pour arriver au détail du métier</span></p>
       </div>
-      <div class="preview" id="preview" aria-hidden="true"><img id="previewImg" src="assets/img/real-movesmart.webp" alt=""></div>
+      <div class="preview" id="preview" aria-hidden="true"><img id="previewImg" src="assets/img/lead-preview.webp?v=5" alt=""><div class="preview__collage" id="previewCollage" hidden></div></div>
     </section>
 
-    <!-- ================= GALERIE PLEIN ÉCRAN ================= -->
-    <section class="stage" id="work">
-      <div class="stage__viewport">
-        <div class="stage__images">
-          <figure class="stage__img is-active" data-i="0">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">movesmart-ecru.vercel.app</span></div>
-              <div class="shot__screen"><img src="assets/img/real-movesmart.webp" alt="Capture complète du site MoveSmart, immobilier à Dubaï" loading="eager"></div><span class="shot__tag">MoveSmart</span></div>
-          </figure>
-          <figure class="stage__img" data-i="1">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio sites web</span></div>
-              <div class="shot__screen"><img src="assets/img/real-jawebflow.webp" alt="Capture complète du site JawebFlow, assistant de discussion pour entreprises" loading="eager"></div><span class="shot__tag">JawebFlow</span></div>
-          </figure>
-          <figure class="stage__img" data-i="2">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">fidali.vercel.app</span></div>
-              <div class="shot__screen"><img src="assets/img/real-fidali.webp" alt="Capture complète du site Fidali, programme de fidélité digital" loading="eager"></div><span class="shot__tag">Fidali</span></div>
-          </figure>
-          <figure class="stage__img" data-i="3">
-            <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio social &amp; vidéo</span></div>
-              <div class="shot__screen"><img src="assets/img/real-msc.webp" alt="Deux affiches Match Day MS Cherchell, présentées en planche" loading="eager"></div><span class="shot__tag">MS Cherchell</span></div>
-          </figure>
+    <!-- ================= LA SUITE (fin de l'accueil) ================= -->
+    <section class="landing-next" id="suite" data-page="home">
+      <div class="wrap">
+        <span class="tag" data-i18n="next.tag">LA SUITE</span>
+        <h2 class="landing-next__title" data-reveal data-i18n="next.title">Le travail, en vrai.</h2>
+        <p class="landing-next__text" data-anim data-i18n="next.text">Les détails sont sur leurs propres pages : projets réels, réalisations par métier, parcours et contact.</p>
+        <div class="landing-next__actions" data-anim>
+          <a class="landing-next__btn landing-next__btn--primary" href="#/projets"><span data-i18n="next.ctaProjects">Voir les projets réels</span><span aria-hidden="true">→</span></a>
+          <a class="landing-next__btn" href="#/realisations"><span data-i18n="next.ctaReal">Voir les réalisations</span><span aria-hidden="true">→</span></a>
+          <a class="landing-next__btn" href="#/contact"><span data-i18n="nav.contact">Contact</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="stage__shade" aria-hidden="true"></div>
-        <div class="stage__top wrap">
-          <span data-i18n="work.label">PROJETS RÉELS · iVISION AGENCY</span>
-          <span>CAPTURES RÉELLES</span>
-        </div>
-        <div class="stage__captions">
-          <div class="cap is-active" data-i="0">
-            <span class="cap__meta">01 / <span data-i18n="cat1">DÉVELOPPEMENT &amp; SAAS</span></span>
-            <h2>MoveSmart</h2>
-            <p data-i18n="c1">Site vitrine immobilier pour Dubaï : présentation immersive, opportunités, journal et prise de contact.</p>
-            <a href="https://movesmart-ecru.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="1">
-            <span class="cap__meta">02 / <span data-i18n="cat2">IA &amp; AUTOMATISATION</span></span>
-            <h2>JawebFlow</h2>
-            <p data-i18n="c2">Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.</p>
-            <a data-bind-href="portfolioSites" href="https://ivision.agency/portfolio-sites-web-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="2">
-            <span class="cap__meta">03 / <span data-i18n="cat3">GROWTH &amp; E-COMMERCE</span></span>
-            <h2>Fidali</h2>
-            <p data-i18n="c3">Programme de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.</p>
-            <a href="https://fidali.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cap" data-i="3">
-            <span class="cap__meta">04 / <span data-i18n="cat4">DIRECTION ARTISTIQUE</span></span>
-            <h2>MS Cherchell</h2>
-            <p data-i18n="c4">Affiches match day et direction visuelle pour le club : compositing, lumière et typographie.</p>
-            <a data-bind-href="portfolioSocial" href="https://ivision.agency/portfolio-social-media-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="work.more">Voir le projet</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ================= HERO PROJETS RÉELS (même style que l'accueil) ================= -->
+    <section class="craft-hero projets-hero" id="projetsHero" data-page="projets">
+      <span class="craft-hero__big" aria-hidden="true">142</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" data-i18n="proj.eyebrow">PROJETS RÉELS · iVISION AGENCY</span>
+          <h1 class="craft-hero__title" data-i18n="proj.title">Projets réels.</h1>
+          <p class="craft-hero__intro" data-i18n="proj.intro">Les 142 projets et livrables du studio iVISION, en captures réelles : sites vitrines, produits IA, vidéos, designs et campagnes — tous métiers confondus.</p>
+          <div class="craft-hero__meta"><span class="craft-hero__count"><strong>142</strong> <span data-i18n="proj.count">projets au total</span></span></div>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" href="#allProjects"><span data-i18n="proj.scroll">Voir les projets</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="stage__rail">
-          <span class="rail__num" id="stageNum">01</span><span class="rail__total">/ 04</span>
-          <span class="rail__bar"><i id="railFill"></i></span>
+        <div class="craft-hero__visual"><img src="assets/img/real-movesmart.webp" alt="Capture du site MoveSmart, immobilier à Dubaï"></div>
+      </div>
+    </section>
+
+    <!-- ================= TOUS LES PROJETS (cartes corrigées + filtres par métier) ================= -->
+    <section class="all-projects" id="allProjects" data-page="projets">
+      <div class="wrap">
+        <div class="sec-head line" data-anim>
+          <span data-i18n="all.tag">TOUS LES PROJETS</span>
+          <span>142</span>
         </div>
+        <h2 class="all-projects__title" data-reveal data-i18n="all.title">Tout le travail, au même endroit.</h2>
+        <p class="all-projects__intro" data-anim data-i18n="all.intro">Les 142 projets et livrables du studio, tous métiers confondus. Filtre par métier ou clique une carte pour ouvrir le projet.</p>
+        <div class="all-projects__filters" data-anim role="group" aria-label="Filtre par métier">
+          <button type="button" class="all-projects__chip is-active" data-filter="all" aria-pressed="true"><span data-i18n="all.filterAll">Tous</span></button>
+          <button type="button" class="all-projects__chip" data-filter="lead" aria-pressed="false"><span data-i18n="cat.lead.title">Leadership &amp; CEO</span></button>
+          <button type="button" class="all-projects__chip" data-filter="dev" aria-pressed="false"><span data-i18n="cat.dev.title">Développement</span></button>
+          <button type="button" class="all-projects__chip" data-filter="ai" aria-pressed="false"><span data-i18n="cat.ai.title">AI Automation</span></button>
+          <button type="button" class="all-projects__chip" data-filter="video" aria-pressed="false"><span data-i18n="cat.video.title">Filmmaking &amp; Editing</span></button>
+          <button type="button" class="all-projects__chip" data-filter="design" aria-pressed="false"><span data-i18n="cat.design.title">Design</span></button>
+          <button type="button" class="all-projects__chip" data-filter="growth" aria-pressed="false"><span data-i18n="cat.growth.title">Growth &amp; Marketing</span></button>
+        </div>
+        <div class="all-projects__grid real-grid" id="allProjectsGrid"></div>
+        <p class="all-projects__empty" id="allProjectsEmpty" hidden data-i18n="all.empty">Aucun projet ici pour le moment.</p>
       </div>
     </section>
 
     <!-- ================= TRAVAUX — VERSION MOBILE ================= -->
-    <section class="work-m" id="workMobile">
+    <section class="work-m" id="workMobile" data-page="projets">
       <div class="wrap">
-        <div class="sec-head line" data-anim><span data-i18n="work.label">PROJETS RÉELS · iVISION AGENCY</span><span data-i18n="folio.meta">CAPTURES RÉELLES</span></div>
+        <div class="sec-head line" data-anim><span data-i18n="proj.flagship">SÉLECTION PHARE</span><span data-i18n="folio.meta">CAPTURES RÉELLES</span></div>
         <div class="work-m__list">
           <article class="work-m__item line" data-anim>
             <a class="work-m__shot" href="https://movesmart-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -213,8 +230,26 @@
       </div>
     </section>
 
+    <!-- ================= HERO SHOWCASE (même système que les autres pages) ================= -->
+    <section class="craft-hero showcase-hero" id="showcaseHero" data-page="realisations">
+      <span class="craft-hero__big" aria-hidden="true">06</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" data-i18n="folio.label">PORTFOLIO — iVISION AGENCY</span>
+          <h1 class="craft-hero__title" data-reveal data-i18n="show.title">Réalisations.</h1>
+          <p class="craft-hero__intro" data-i18n="folio.intro">Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.</p>
+          <div class="craft-hero__meta"><span class="craft-hero__count"><strong>12</strong> <span data-i18n="show.count">captures du studio</span></span></div>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" href="#portfolio"><span data-i18n="show.cta">Voir les captures</span><span aria-hidden="true">↓</span></a>
+            <a class="craft-hero__back" href="#craftHub"><span aria-hidden="true">↓</span> <span data-i18n="craft.back">Tous les métiers</span></a>
+          </div>
+        </div>
+        <div class="craft-hero__visual"><img src="assets/img/real-jawebflow.webp" alt="Capture du site JawebFlow"></div>
+      </div>
+    </section>
+
     <!-- ================= PORTFOLIO IVISION (captures réelles) ================= -->
-    <section class="folio" id="portfolio">
+    <section class="folio" id="portfolio" data-page="realisations">
       <div class="wrap">
         <div class="sec-head line" data-anim>
           <span data-i18n="folio.label">PORTFOLIO — iVISION AGENCY</span>
@@ -232,11 +267,79 @@
       </div>
     </section>
 
+    <!-- ================= HUB DES MÉTIERS (page Réalisations) ================= -->
+    <section class="craft-hub" id="craftHub" data-page="realisations">
+      <div class="wrap">
+        <div class="sec-head line" data-anim>
+          <span data-i18n="hub.tag">LES MÉTIERS</span>
+          <span>01 — 06</span>
+        </div>
+        <h2 class="craft-hub__title" data-reveal data-i18n="hub.title">Six métiers, six pages.</h2>
+        <p class="craft-hub__text" data-anim data-i18n="hub.text">Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.</p>
+        <div class="craft-hub__grid">
+          <a class="craft-hub__card" href="#/craft/lead"><span class="craft-hub__thumb"><img src="assets/img/lead-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">01</span><h3 data-i18n="p0">Leadership &amp; CEO</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/dev"><span class="craft-hub__thumb"><img src="assets/img/dev-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">02</span><h3 data-i18n="p1">Développement Web &amp; Logiciel</h3><span class="craft-hub__count">13 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/ai"><span class="craft-hub__thumb"><img src="assets/img/ai-preview.webp?v=6" alt="" loading="lazy"></span><span class="craft-hub__num">03</span><h3 data-i18n="p2">IA &amp; Automatisation</h3><span class="craft-hub__count">22 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/video"><span class="craft-hub__thumb"><img src="https://drive.google.com/thumbnail?id=1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-&sz=w600" alt="" loading="lazy"></span><span class="craft-hub__num">04</span><h3 data-i18n="p5">Filmmaking &amp; Editing</h3><span class="craft-hub__count">48 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/design"><span class="craft-hub__thumb"><img src="assets/img/design-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">05</span><h3 data-i18n="p4">Design &amp; Direction Artistique</h3><span class="craft-hub__count">47 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/growth"><span class="craft-hub__thumb"><img src="assets/img/growth-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">06</span><h3 data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</h3><span class="craft-hub__count">8 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HERO DU CRAFT (page propre à chaque métier) ================= -->
+    <section class="craft-hero" id="craftHero" data-page="craft">
+      <span class="craft-hero__big" id="craftHeroBig" aria-hidden="true">01</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" id="craftHeroEyebrow">CRAFT 01 / 06</span>
+          <h1 class="craft-hero__title" id="craftHeroTitle">Leadership &amp; CEO</h1>
+          <p class="craft-hero__intro" id="craftHeroIntro"></p>
+          <div class="craft-hero__meta"><span class="craft-hero__count"><strong id="craftHeroCount">4</strong> <span data-i18n="craft.projects">projets</span></span></div>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" id="craftHeroCta" href="#cat-lead"><span data-i18n="craft.scroll">Voir les projets</span><span aria-hidden="true">↓</span></a>
+            <a class="craft-hero__back" href="#/realisations"><span aria-hidden="true">←</span> <span data-i18n="craft.back">Tous les métiers</span></a>
+          </div>
+        </div>
+        <div class="craft-hero__visual"><div class="craft-hero__collage" id="craftHeroCollage" hidden></div><img id="craftHeroImg" src="assets/img/lead-preview.webp?v=5" alt="Leadership &amp; CEO"></div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE D'UN CRAFT (projet par projet, un seul métier à la fois) ================= -->
+    <section class="real is-craft-view" id="craftDetail" data-page="craft">
+      <div class="wrap">
+        <div class="sec-head line" data-anim>
+          <span data-i18n="real.label">RÉALISATIONS DÉTAILLÉES</span>
+          <span data-i18n="real.meta">PAR MÉTIER</span>
+        </div>
+        <div class="real__head line" data-anim>
+          <h2 class="real__title"><span data-i18n="real.t1">Le travail,</span> <em data-i18n="real.t2">en détail.</em></h2>
+          <p class="real__intro" data-i18n="real.intro">Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.</p>
+        </div>
+        <div class="real__stats" data-anim>
+          <div class="real-stat"><strong>13</strong><span data-i18n="stat.sites">sites développés</span></div>
+          <div class="real-stat"><strong>28+</strong><span data-i18n="stat.videos">vidéos éditées</span></div>
+          <div class="real-stat"><strong>52</strong><span data-i18n="stat.designs">designs créés</span></div>
+          <div class="real-stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div>
+        </div>
+        <div id="realBody"></div>
+        <nav class="craft-nav" aria-label="Navigation entre métiers">
+          <a class="craft-nav__link" id="craftPrev" href="#/craft/lead"><span class="craft-nav__dir"><span data-i18n="craft.prev">← Précédent</span></span><strong id="craftPrevTitle"></strong></a>
+          <a class="craft-nav__hub" href="#/realisations"><span data-i18n="craft.back">Tous les métiers</span></a>
+          <a class="craft-nav__link craft-nav__link--next" id="craftNext" href="#/craft/dev"><span class="craft-nav__dir"><span data-i18n="craft.next">Suivant →</span></span><strong id="craftNextTitle"></strong></a>
+        </nav>
+        <div class="folio__actions" data-anim>
+          <a class="folio__btn" data-bind-href="portfolioSites" href="https://ivision.agency/portfolio-sites-web-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="real.allSites">Tout le portfolio sites web</span><span aria-hidden="true">↗</span></a>
+          <a class="folio__btn folio__btn--ghost" data-bind-href="portfolioSocial" href="https://ivision.agency/portfolio-social-media-algerie.html" target="_blank" rel="noopener noreferrer"><span data-i18n="real.allVideos">Toutes les vidéos &amp; designs</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= À PROPOS + PARCOURS ================= -->
-    <section class="about" id="about">
+    <section class="about" id="about" data-page="apropos">
       <div class="about__col" data-reveal>
         <span class="tag" data-i18n="about.tag">À PROPOS</span>
-        <h2 class="about__title"><span data-i18n="about.l1">Un profil,</span><em data-i18n="about.l2">quatre métiers.</em></h2>
+        <h2 class="about__title"><span data-i18n="about.l1">Un profil,</span><em data-i18n="about.l2">six métiers.</em></h2>
         <p class="about__text" data-i18n="about.text">Fondateur d'iVISION Agency : développement SaaS, automatisation IA et croissance de plus de 40 comptes clients. Direction artistique et production visuelle depuis 2018.</p>
 
         <button class="cv-toggle" id="cvToggle" type="button" aria-expanded="false" aria-controls="cvPanel">
@@ -278,19 +381,57 @@
 
         <div class="about__sign"><span data-bind="name">Abdelmalek Labbaci</span><span data-bind="location">Alger, Algérie</span></div>
       </div>
-      <div class="about__media" data-anim><img src="assets/img/abdelmalek-portrait.webp" alt="Abdelmalek Labbaci, portrait" loading="lazy"></div>
+      <div class="about__media" data-anim><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci en costume" loading="lazy"></div>
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact">
+    <!-- ================= CONTACT : hero propre, même thème que le site ================= -->
+    <section class="craft-hero contact-hero" id="contact" data-page="contact">
+      <span class="craft-hero__big" aria-hidden="true">@</span>
+      <div class="wrap craft-hero__grid">
+        <div class="craft-hero__text">
+          <span class="tag" data-i18n="contact.tag">CONTACT</span>
+          <h1 class="craft-hero__title" data-reveal data-i18n="contact.title">Parlons.</h1>
+          <p class="craft-hero__intro" data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
+          <div class="craft-hero__actions">
+            <a class="craft-hero__cta" data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-i18n="contact.ctaMail">Écrire un e-mail</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-hero__ghost" href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-hero__meta">
+            <span><strong data-bind="location">Alger, Algérie</strong></span><span aria-hidden="true">·</span>
+            <span id="localTime"></span><span aria-hidden="true">·</span>
+            <span><strong>40+</strong> <span data-i18n="stat.clients">comptes clients</span></span>
+          </div>
+        </div>
+        <div class="craft-hero__visual contact-hero__visual">
+          <img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci en costume" fetchpriority="high">
+          <span class="contact-hero__chip"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT : feuille sous le hero (comme Six Crafts sous l'accueil) ================= -->
+    <section class="contact-sheet" id="contactDetails" data-page="contact">
       <div class="wrap">
-        <span class="tag" data-i18n="contact.tag">CONTACT</span>
-        <h2 class="contact__title" data-reveal data-i18n="contact.title">Parlons.</h2>
-        <a class="contact__mail" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span aria-hidden="true">↗</span></a>
-        <p class="contact__phone" data-anim><span data-i18n="contact.phone">Ou au</span> <a data-bind-href="phoneHref" href="tel:+213697660969"><span data-bind="phone">+213 697 660 969</span></a></p>
+        <div class="contact__cards">
+          <a class="contact__card" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com">
+            <span class="contact__card-label">E-mail</span>
+            <span class="contact__card-value" data-bind="email">abdelmaleklabbaci01@gmail.com</span>
+            <span class="contact__card-cta"><span data-i18n="contact.ctaMail">Écrire un e-mail</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="contact__card" data-anim href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">
+            <span class="contact__card-label">WhatsApp</span>
+            <span class="contact__card-value" data-bind="phone">+213 697 660 969</span>
+            <span class="contact__card-cta"><span data-i18n="wa.label">Discute avec moi</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="contact__card" data-anim data-bind-href="phoneHref" href="tel:+213697660969">
+            <span class="contact__card-label" data-i18n="contact.telLabel">Téléphone</span>
+            <span class="contact__card-value" data-bind="phone">+213 697 660 969</span>
+            <span class="contact__card-cta"><span data-i18n="contact.ctaCall">Appeler</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
         <div class="contact__bottom" data-anim>
           <div class="socials" id="socials"></div>
-          <div class="contact__meta"><span data-bind="location">Alger, Algérie</span><span id="localTime"></span></div>
           <a class="contact__top" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
         </div>
       </div>
@@ -316,7 +457,23 @@
     <span class="wa-bubble__label" data-i18n="wa.label">Discute avec moi</span>
   </a>
 
-  <script src="assets/js/config.js?v=20261109d"></script>
-  <script src="assets/js/main.js?v=20261109d"></script>
+  <!-- Visionneuse Reels plein écran (Vidéo & Design) -->
+  <div class="reel-view" id="reelView" hidden role="dialog" aria-modal="true" aria-label="Visionneuse plein écran">
+    <span class="reel-view__count" id="reelCount"></span>
+    <button type="button" class="reel-view__close" id="reelClose" aria-label="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="reel-view__track" id="reelTrack"></div>
+    <div class="reel-view__nav">
+      <button type="button" id="reelPrev" aria-label="Précédent">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+      </button>
+      <button type="button" id="reelNext" aria-label="Suivant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
+  <script src="assets/js/config.js?v=20261222ay"></script>
+  <script src="assets/js/main.js?v=20261222cc"></script>
 </body>
 </html>
