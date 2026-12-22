@@ -1400,3 +1400,14 @@ body[data-page="realisations"] .folio{margin-top:-44px;border-radius:44px 44px 0
 @media (max-width:700px){
   body[data-page="realisations"] .folio{margin-top:-32px;border-radius:32px 32px 0 0}
 }
+
+/* ---------- Cartes bien visibles partout + images jamais rognées ---------- */
+.real-card{border:1px solid rgba(15,23,42,.14);box-shadow:0 12px 32px rgba(15,23,42,.07)}
+a.real-card:hover{box-shadow:0 22px 48px rgba(15,23,42,.13)}
+body[data-page="projets"] #allProjects{background:var(--paper-2)}
+.real-card__media--img{aspect-ratio:2/1;background:#EEF1F4}
+.real-card__media--img img{object-fit:contain;object-position:center}
+.real-card:hover .real-card__media--img img{transform:none}
+.real-grid--design .real-card__media--thumb img{object-fit:contain;background:#EEF1F4}
+.real-grid--design .real-card:hover .real-card__media--thumb img{transform:none}
+.all-projects__card .real-card__media--img{aspect-ratio:2/1}
