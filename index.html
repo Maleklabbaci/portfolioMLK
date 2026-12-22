@@ -22,8 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222az">
-  <script>try{var h=location.hash||'';var m={'':'home','#/ ':'home','#/':'home','#/crafts':'crafts','#/projets':'projets','#/realisations':'realisations','#/apropos':'apropos','#/contact':'contact','#index':'crafts','#work':'projets','#portfolio':'realisations','#realisations':'realisations','#about':'apropos','#contact':'contact'};document.documentElement.dataset.page=m[h]||(h.indexOf('#cat-')===0?'realisations':'home');}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222ay">
 </head>
 <body>
 
@@ -33,16 +32,16 @@
   <!-- ================= HEADER ================= -->
   <header class="header" id="header">
     <div class="header__inner wrap">
-      <a class="brand" href="#/" aria-label="Retour en haut">
+      <a class="brand" href="#top" aria-label="Retour en haut">
         <strong class="brand__full">L.Abdelmalek</strong><strong class="brand__short" aria-hidden="true" style="display:none">L.Abdelmalek</strong>
       </a>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="#/crafts" data-i18n="nav.index">Six Crafts</a>
-        <a href="#/projets" data-i18n="nav.work">Travaux</a>
-        <a href="#/realisations" data-i18n="nav.real">Réalisations</a>
+        <a href="#index" data-i18n="nav.index">Index</a>
+        <a href="#work" data-i18n="nav.work">Travaux</a>
+        <a href="#realisations" data-i18n="nav.real">Réalisations</a>
         <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-        <a href="#/apropos" data-i18n="nav.about">À propos</a>
-        <a href="#/contact" data-i18n="nav.contact">Contact</a>
+        <a href="#about" data-i18n="nav.about">À propos</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a class="nav__cv" data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span data-i18n="nav.cv">CV</span> ↗</a>
       </nav>
       <div class="header__right">
@@ -59,12 +58,12 @@
       <button class="menu__langopt" type="button" data-set-lang="en" aria-pressed="false">EN — English</button>
     </div>
     <nav aria-label="Navigation mobile">
-      <a href="#/crafts"><span>01</span><span data-i18n="nav.index">Six Crafts</span></a>
-      <a href="#/projets"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
-      <a href="#/realisations"><span>03</span><span data-i18n="nav.real">Réalisations</span></a>
+      <a href="#index"><span>01</span><span data-i18n="nav.index">Index</span></a>
+      <a href="#work"><span>02</span><span data-i18n="nav.work">Travaux</span></a>
+      <a href="#realisations"><span>03</span><span data-i18n="nav.real">Réalisations</span></a>
       <a href="#portfolio"><span>04</span><span data-i18n="nav.portfolio">Portfolio</span></a>
-      <a href="#/apropos"><span>05</span><span data-i18n="nav.about">À propos</span></a>
-      <a href="#/contact"><span>06</span><span data-i18n="nav.contact">Contact</span></a>
+      <a href="#about"><span>05</span><span data-i18n="nav.about">À propos</span></a>
+      <a href="#contact"><span>06</span><span data-i18n="nav.contact">Contact</span></a>
       <a data-bind-href="cv" data-cv-download href="assets/RESUMEanglais.pdf" download><span>07</span><span data-i18n="nav.cv">CV</span></a>
     </nav>
     <div class="menu__foot"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span data-bind="location">Alger, Algérie</span></div>
@@ -73,7 +72,7 @@
   <main id="top">
 
     <!-- ================= HERO ================= -->
-    <section class="hero" id="hero" data-page="home">
+    <section class="hero" id="hero">
       <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer" fetchpriority="high"><div class="hero__chip hero__chip--avail"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></div><div class="hero__chip hero__chip--stat"><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div></div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__topshade" aria-hidden="true"></div>
@@ -99,7 +98,7 @@
     </section>
 
     <!-- ================= INDEX DES 6 PÔLES ================= -->
-    <section class="index-section" id="index" data-page="crafts">
+    <section class="index-section" id="index">
       <div class="wrap">
         <div class="sec-head line" data-anim>
           <span data-i18n="index.label">SIX MÉTIERS</span>
@@ -119,7 +118,7 @@
     </section>
 
     <!-- ================= GALERIE PLEIN ÉCRAN ================= -->
-    <section class="stage" id="work" data-page="projets">
+    <section class="stage" id="work">
       <div class="stage__viewport">
         <div class="stage__images">
           <figure class="stage__img is-active" data-i="0">
@@ -178,7 +177,7 @@
     </section>
 
     <!-- ================= TRAVAUX — VERSION MOBILE ================= -->
-    <section class="work-m" id="workMobile" data-page="projets">
+    <section class="work-m" id="workMobile">
       <div class="wrap">
         <div class="sec-head line" data-anim><span data-i18n="work.label">PROJETS RÉELS · iVISION AGENCY</span><span data-i18n="folio.meta">CAPTURES RÉELLES</span></div>
         <div class="work-m__list">
@@ -235,7 +234,7 @@
     </section>
 
     <!-- ================= PORTFOLIO IVISION (captures réelles) ================= -->
-    <section class="folio" id="portfolio" data-page="realisations">
+    <section class="folio" id="portfolio">
       <div class="wrap">
         <div class="sec-head line" data-anim>
           <span data-i18n="folio.label">PORTFOLIO — iVISION AGENCY</span>
@@ -254,7 +253,7 @@
     </section>
 
     <!-- ================= RÉALISATIONS DÉTAILLÉES (par métier) ================= -->
-    <section class="real" id="realisations" data-page="realisations">
+    <section class="real" id="realisations">
       <div class="wrap">
         <div class="sec-head line" data-anim>
           <span data-i18n="real.label">RÉALISATIONS DÉTAILLÉES</span>
@@ -279,7 +278,7 @@
     </section>
 
     <!-- ================= À PROPOS + PARCOURS ================= -->
-    <section class="about" id="about" data-page="apropos">
+    <section class="about" id="about">
       <div class="about__col" data-reveal>
         <span class="tag" data-i18n="about.tag">À PROPOS</span>
         <h2 class="about__title"><span data-i18n="about.l1">Un profil,</span><em data-i18n="about.l2">six métiers.</em></h2>
@@ -328,7 +327,7 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact" data-page="contact">
+    <section class="contact" id="contact">
       <div class="wrap">
         <span class="tag" data-i18n="contact.tag">CONTACT</span>
         <h2 class="contact__title" data-reveal data-i18n="contact.title">Parlons.</h2>
@@ -363,6 +362,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222az"></script>
+  <script src="assets/js/main.js?v=20261222ay"></script>
 </body>
 </html>

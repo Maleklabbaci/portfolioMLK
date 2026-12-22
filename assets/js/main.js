@@ -16,7 +16,7 @@
      --------------------------------------------------------- */
   const I18N = {
     fr: {
-      'nav.index':'Six Crafts','nav.work':'Travaux','nav.real':'Réalisations','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Index','nav.work':'Travaux','nav.real':'Réalisations','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Développement · IA · Growth · Filmmaking & Editing',
       'hero.scroll':'Découvrir',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Disponible pour nouveaux projets','hero.cta1':'Voir mes réalisations',
@@ -77,7 +77,7 @@
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
     en: {
-      'nav.index':'Six Crafts','nav.work':'Work','nav.real':'Showcase','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Index','nav.work':'Work','nav.real':'Showcase','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Development · AI · Growth · Filmmaking & Editing',
       'hero.scroll':'Discover',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Available for new projects','hero.cta1':'View my work',
@@ -529,7 +529,7 @@
     const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
     const navObs = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) navLinks.forEach(a => { const href = a.getAttribute('href'); a.classList.toggle('is-active', href === '#/' + (e.target.dataset.page || '') || href === '#' + e.target.id); });
+        if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin:'-40% 0px -55% 0px' });
     ['index','work','portfolio','realisations','about','contact'].forEach(id => {
@@ -553,51 +553,6 @@
     } catch (e) { el.textContent = ''; }
   }
   setInterval(updateClock, 30000);
-
-  /* ---------------------------------------------------------
-     Routeur multi-pages : Accueil / Six Crafts / Projets / Réalisations / À propos / Contact
-     --------------------------------------------------------- */
-  const pageSections = [...document.querySelectorAll('[data-page]')];
-  const pageBySectionId = { hero:'home', index:'crafts', work:'projets', workMobile:'projets', portfolio:'realisations', realisations:'realisations', about:'apropos', contact:'contact' };
-  const routePage = { '':'home', '/':'home', '/crafts':'crafts', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
-  const pageTitles = {
-    fr:{ home:'Abdelmalek Labbaci — Accueil', crafts:'Six Crafts — Abdelmalek Labbaci', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },
-    en:{ home:'Abdelmalek Labbaci — Home', crafts:'Six Crafts — Abdelmalek Labbaci', projets:'Real Projects — Abdelmalek Labbaci', realisations:'Showcase — Abdelmalek Labbaci', apropos:'About — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' }
-  };
-  let currentPage = '';
-  function showPage(page, anchorId) {
-    if (!routePage['/' + page] && page !== 'home') page = 'home';
-    const same = page === currentPage;
-    currentPage = page;
-    document.body.dataset.page = page;
-    document.documentElement.dataset.page = page;
-    pageSections.forEach(sec => sec.classList.toggle('page-off', sec.dataset.page !== page));
-    const routeHash = page === 'home' ? '#/' : '#/' + page;
-    document.querySelectorAll('.nav a[href^="#/"], .menu nav a[href^="#/"]').forEach(a => {
-      a.classList.toggle('is-active', a.getAttribute('href') === routeHash);
-    });
-    document.title = (pageTitles[lang] && pageTitles[lang][page]) || 'Abdelmalek Labbaci — Portfolio';
-    if (anchorId) {
-      requestAnimationFrame(() => { syncReveals(); updateStage(); });
-      const target = document.getElementById(anchorId);
-      if (target) setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }), 40);
-    } else {
-      if (!same) document.documentElement.scrollTop = 0;
-      requestAnimationFrame(() => { syncReveals(); updateStage(); });
-    }
-  }
-  function route() {
-    const h = decodeURIComponent(location.hash || '');
-    if (h.startsWith('#/')) { showPage(routePage[h.slice(1)] || 'home', null); return; }
-    const id = h.slice(1);
-    if (id && document.getElementById(id)) {
-      const page = pageBySectionId[id] || (id.startsWith('cat-') ? 'realisations' : null);
-      if (page) { showPage(page, id); return; }
-    }
-    showPage('home', null);
-  }
-  window.addEventListener('hashchange', route);
-  route();
 
   /* ---------------------------------------------------------
      9. Init
