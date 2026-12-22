@@ -151,6 +151,13 @@ window.SITE = {
       { name:"Eminora — Reel 012", type:"Reel 9:16 · Social Media", thumb:"1v61nmPCKlG3S0cFaKhYEspQC-AXqy8d9", url:"https://drive.google.com/file/d/1v61nmPCKlG3S0cFaKhYEspQC-AXqy8d9/view", desc:"Contenu vidéo vertical pensé pour Instagram et TikTok." },
       { name:"Eminora — Reel 013", type:"Reel 9:16 · Social Media", thumb:"1Z1V0d5ECTQQNSSvDTm0mml2tZHAIjXaE", url:"https://drive.google.com/file/d/1Z1V0d5ECTQQNSSvDTm0mml2tZHAIjXaE/view", desc:"Reel vertical pour les réseaux sociaux d’Eminora." },
       { name:"Eminora — Reel 014", type:"Reel 9:16 · Social Media", thumb:"19UCixpmaKOAweXLTMevfkopw0JPs26fu", url:"https://drive.google.com/file/d/19UCixpmaKOAweXLTMevfkopw0JPs26fu/view", desc:"Format 9:16 · Reel & Ads pour la marque Eminora." },
+      // Bissan — Vidéos (dossier Drive "Video")
+      { name:"Bissan — Vidéo 01", type:"Reel 9:16 · Social Media", thumb:"1VLKn25W5xlG-k4c9vmxlqluc7xo8AgLp", url:"https://drive.google.com/file/d/1VLKn25W5xlG-k4c9vmxlqluc7xo8AgLp/view", desc:"Vidéo verticale pour les réseaux sociaux de la marque Bissan." },
+      { name:"Bissan — Vidéo 02", type:"Reel 9:16 · Social Media", thumb:"1qIoPSXPSkHRqn4sScxCDFzEtmesAsYa1", url:"https://drive.google.com/file/d/1qIoPSXPSkHRqn4sScxCDFzEtmesAsYa1/view", desc:"Format 9:16 · Reel & Ads pour Bissan." },
+      { name:"Bissan — Vidéo 03", type:"Reel 9:16 · Social Media", thumb:"1lIXveGPr10FFY9jq6q9mvZSmhEAaHJkE", url:"https://drive.google.com/file/d/1lIXveGPr10FFY9jq6q9mvZSmhEAaHJkE/view", desc:"Contenu vidéo pensé pour Instagram et TikTok — marque Bissan." },
+      { name:"Bissan — Vidéo 04", type:"Reel 9:16 · Social Media", thumb:"1oADOCMWF8_TrFJBQObTU-JGNs6ScmLfi", url:"https://drive.google.com/file/d/1oADOCMWF8_TrFJBQObTU-JGNs6ScmLfi/view", desc:"Vidéo verticale pour les réseaux sociaux de la marque Bissan." },
+      { name:"Bissan — Vidéo 05", type:"Reel 9:16 · Social Media", thumb:"1lyos-i6Tbv0MWImVJhtzZ72flIK3bNiM", url:"https://drive.google.com/file/d/1lyos-i6Tbv0MWImVJhtzZ72flIK3bNiM/view", desc:"Format 9:16 · Reel & Ads pour Bissan." },
+      { name:"Bissan — Vidéo 06", type:"Reel 9:16 · Social Media", thumb:"1pjOJFxYar2J7umdhGIn5DzedoBigXkYh", url:"https://drive.google.com/file/d/1pjOJFxYar2J7umdhGIn5DzedoBigXkYh/view", desc:"Contenu vidéo pensé pour Instagram et TikTok — marque Bissan." },
     ],
 
     // 04 — Design : designs déjà créés (miniatures Google Drive)
@@ -189,6 +196,17 @@ window.SITE = {
       // Bissan & MSC Cherchell — Social Media Marketing
       { name:"Bissan — Visuel Fraîcheur 01", type:"Social Media Marketing", thumb:"16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", url:"portfolioSocial", desc:"Direction artistique dynamique et effets visuels autour du produit." },
       { name:"Bissan — Visuel Fraîcheur 02", type:"Social Media Marketing", thumb:"1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", url:"portfolioSocial", desc:"Déclinaison publicitaire grand public pour réseaux sociaux." },
+      // Bissan — Designs (dossier Drive "Designs")
+      { name:"Bissan — Design 01", type:"Social Media Marketing", thumb:"1Clw-ue7PB337rf4kmyhkAa_tcwl0oH0P", url:"portfolioSocial", desc:"Création social media pour la marque Bissan, visuel pensé pour le fil Instagram." },
+      { name:"Bissan — Design 02", type:"Social Media Marketing", thumb:"1W9CjGuy_zhErTYVWAdcHvTkkZXDu4HVH", url:"portfolioSocial", desc:"Déclinaison publicitaire à fort impact visuel pour les réseaux sociaux de Bissan." },
+      { name:"Bissan — Design 03", type:"Social Media Marketing", thumb:"1NtTJa2CKtiRRbyp1daY2Kyk_rePfDopM", url:"portfolioSocial", desc:"Habillage graphique premium autour de l’univers de la marque Bissan." },
+      { name:"Bissan — Design 05", type:"Social Media Marketing", thumb:"1IKm7FbNy_r6d0tVW-q3gjT9xZ6BcUzXT", url:"portfolioSocial", desc:"Création social media pour la marque Bissan, visuel pensé pour le fil Instagram." },
+      { name:"Bissan — Design 06", type:"Social Media Marketing", thumb:"1Ya8BtEI_2gna-dslY24IjdVA2ZPo-Rup", url:"portfolioSocial", desc:"Déclinaison publicitaire à fort impact visuel pour les réseaux sociaux de Bissan." },
+      { name:"Bissan — Design 07", type:"Social Media Marketing", thumb:"1FHlhyvCwBxsmTY6HdzmvRWeVwmwSm1CS", url:"portfolioSocial", desc:"Habillage graphique premium autour de l’univers de la marque Bissan." },
+      { name:"Bissan — Nouveauté 01", type:"Social Media Marketing", thumb:"1_xhlxCg7bplCAmimXxx7Dap47ubWflD8", url:"portfolioSocial", desc:"Nouveau visuel de campagne pour Bissan : lancement et nouveautés de la marque." },
+      { name:"Bissan — Nouveauté 02", type:"Social Media Marketing", thumb:"1M3DOJfLMSYuB_Tcibe97HbPA7pkidtTN", url:"portfolioSocial", desc:"Nouveau visuel de campagne pour Bissan : lancement et nouveautés de la marque." },
+      { name:"Bissan — Nouveauté 03", type:"Social Media Marketing", thumb:"17zS94IAV5f0TWdooPEGoAA8udMQ0ySnv", url:"portfolioSocial", desc:"Nouveau visuel de campagne pour Bissan : lancement et nouveautés de la marque." },
+      { name:"Bissan — Design 8.1", type:"Social Media Marketing", thumb:"1_2cAvxgXk9UkwjC1Kp-gjNphltP4nJw8", url:"portfolioSocial", desc:"Déclinaison publicitaire à fort impact visuel pour les réseaux sociaux de Bissan." },
       { name:"MSC × WBM — Match Day", type:"Social Media Marketing", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
       { name:"MSC — Visual Poster", type:"Social Media Marketing", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
       // Eminora — visuels ajoutés depuis les dossiers Drive (manquants)
