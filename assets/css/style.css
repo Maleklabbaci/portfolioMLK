@@ -1335,8 +1335,9 @@ body[data-page="realisations"] .folio .sec-head,body[data-page="realisations"] .
 body[data-page="realisations"] .folio{border-top:0;padding-top:clamp(52px,7vw,84px)}
 #craftHub{scroll-margin-top:88px}
 .cap-card::after{display:none!important}
-.cap-card__img{aspect-ratio:4/3;padding:0;background:#EDF2F5}
-.cap-card__img img{object-fit:cover;object-position:center top}
+.cap-card__img{aspect-ratio:2/1;padding:0;background:#F5F5F7}
+.cap-card__img img{object-fit:contain;object-position:center}
+.cap-card__meta strong{text-decoration:none}
 .craft-hub__card{padding:0;overflow:hidden;min-height:0}
 .craft-hub__thumb{display:block;aspect-ratio:16/10;overflow:hidden;background:#EDF2F5}
 .craft-hub__thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
