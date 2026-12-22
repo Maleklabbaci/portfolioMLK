@@ -408,14 +408,14 @@
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
   const images = ['lead-preview.webp','dev-preview.webp','ai-preview.webp','video-preview.webp','design-preview.webp','growth-preview.webp'];
   /* Préchargement : l'aperçu doit répondre instantanément au survol */
-  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=3'; });
+  images.forEach(src => { const im = new Image(); im.src = 'assets/img/' + src + '?v=4'; });
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
     if (finePointer && !reduceMotion) {
       row.addEventListener('mouseenter', () => {
         if (!images[i]) return;
-        previewImg.src = 'assets/img/' + images[i] + '?v=3';
+        previewImg.src = 'assets/img/' + images[i] + '?v=4';
         preview.classList.add('is-on');
       });
       row.addEventListener('mouseleave', () => preview.classList.remove('is-on'));
