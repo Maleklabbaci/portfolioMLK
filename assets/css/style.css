@@ -822,3 +822,16 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__dot::after{animation:none;display:none}
   .hero__cta--primary:hover,.hero__cta--ghost:hover{transform:none}
 }
+
+/* ---------- Hero sans cadre : photo plein bord à bord ---------- */
+.hero{padding:0 0 0 var(--pad);align-items:stretch}
+.hero__media{height:auto;max-width:none;border-radius:0;border:0;box-shadow:none}
+.hero__content{padding:118px 0 56px}
+@media (max-width:900px){
+  .hero{padding:100px 0 0;row-gap:0;align-content:stretch}
+  .hero__content{padding:0 var(--pad) 36px}
+  .hero__media{height:min(54vh,470px)}
+}
+@media (max-width:700px){
+  .hero__media{height:min(50vh,400px);border-radius:0}
+}
