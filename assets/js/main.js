@@ -23,7 +23,7 @@
       'index.label':'SIX MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
       'next.tag':'LA SUITE','next.title':'Le travail, en vrai.','next.text':'Les détails sont sur leurs propres pages : projets réels, réalisations par métier, parcours et contact.','next.ctaProjects':'Voir les projets réels','next.ctaReal':'Voir les réalisations',
       'craft.projects':'projets','craft.scroll':'Voir les projets','craft.back':'Tous les métiers','craft.prev':'← Précédent','craft.next':'Suivant →','hub.tag':'LES MÉTIERS','hub.title':'Six métiers, six pages.','hub.text':'Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.',
-      'proj.eyebrow':'PROJETS RÉELS · iVISION AGENCY','proj.title':'Projets réels.','proj.intro':'Quatre projets phares du studio iVISION, en captures réelles : sites vitrines, produit IA, programme de fidélité et direction artistique.','proj.count':'projets phares','proj.scroll':'Voir les projets',
+      'proj.eyebrow':'PROJETS RÉELS · iVISION AGENCY','proj.title':'Projets réels.','proj.intro':'Les 79 projets et livrables du studio iVISION, en captures réelles : sites vitrines, produits IA, vidéos, designs et campagnes — tous métiers confondus.','proj.count':'projets au total','proj.scroll':'Voir les projets','proj.flagship':'SÉLECTION PHARE',
       'all.tag':'TOUS LES PROJETS','all.title':'Tout le travail, au même endroit.','all.intro':'Les 79 projets et livrables du studio, tous métiers confondus. Filtre par métier ou clique une carte pour ouvrir le projet.','all.filterAll':'Tous','all.empty':'Aucun projet ici pour le moment.',
       'p0':'Leadership & CEO','p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
@@ -88,7 +88,7 @@
       'index.label':'SIX CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
       'next.tag':"WHAT'S NEXT",'next.title':'The work, for real.','next.text':'The details live on their own pages: real projects, showcase by craft, background and contact.','next.ctaProjects':'See real projects','next.ctaReal':'See the showcase',
       'craft.projects':'projects','craft.scroll':'See the projects','craft.back':'All crafts','craft.prev':'← Previous','craft.next':'Next →','hub.tag':'THE CRAFTS','hub.title':'Six crafts, six pages.','hub.text':'Pick a craft: each one has its own page with its projects in detail.',
-      'proj.eyebrow':'REAL PROJECTS · iVISION AGENCY','proj.title':'Real projects.','proj.intro':'Four flagship projects from the iVISION studio, in real captures: showcase sites, AI product, loyalty program and art direction.','proj.count':'flagship projects','proj.scroll':'See the projects',
+      'proj.eyebrow':'REAL PROJECTS · iVISION AGENCY','proj.title':'Real projects.','proj.intro':'All 79 projects and deliverables from the iVISION studio, in real captures: showcase sites, AI products, videos, designs and campaigns — across every craft.','proj.count':'projects in total','proj.scroll':'See the projects','proj.flagship':'FLAGSHIP PICKS',
       'all.tag':'ALL PROJECTS','all.title':'All the work, in one place.','all.intro':'All 79 projects and deliverables from the studio, across every craft. Filter by craft or click a card to open the project.','all.filterAll':'All','all.empty':'Nothing here yet.',
       'p0':'Leadership & CEO','p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
@@ -568,7 +568,7 @@
      Routeur multi-pages : Accueil (hero + Six Crafts) / Projets / Réalisations / À propos / Contact
      --------------------------------------------------------- */
   const pageSections = [...document.querySelectorAll('main [data-page]')];
-  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', about:'apropos', contact:'contact' }; // compatibilité anciens liens #section
+  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', allProjects:'projets', portfolio:'realisations', about:'apropos', contact:'contact' }; // compatibilité anciens liens #section
   const routePage = { '':'home', '/':'home', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
   const pageTitles = {
     fr:{ home:'Abdelmalek Labbaci — Accueil', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },

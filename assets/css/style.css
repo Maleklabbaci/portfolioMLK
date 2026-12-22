@@ -886,7 +886,7 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 .brand strong{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
 .nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
 .nav a{font-size:.9rem}
-.nav a[href="#/crafts"],.nav a[href="#portfolio"],.nav a[href="#/apropos"],.nav a.nav__cv{display:none}
+.nav a[href="#/crafts"],.nav a[data-i18n="nav.portfolio"],.nav a[href="#/apropos"],.nav a.nav__cv{display:none}
 .lang{font-size:.85rem}
 
 /* ---------- Barre : transparente en haut, fond givré au scroll ---------- */
@@ -1242,7 +1242,6 @@ html[data-page="home"] .footer__inner{color:rgba(255,255,255,.62)}
 
 /* ---------- Page Projets Réels refaite comme l'accueil : hero clair + fiches alternées ---------- */
 body[data-page="projets"] .work-m{display:block;padding-block:clamp(60px,8vw,110px)}
-body[data-page="projets"] .work-m .sec-head{display:none!important}
 #workMobile{scroll-margin-top:80px}
 @media (min-width:901px){
   body[data-page="projets"] .work-m__item{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(36px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,110px);background:transparent;border:0;box-shadow:none;padding:0}
