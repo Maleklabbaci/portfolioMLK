@@ -901,3 +901,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 
 /* ---------- Hero : photo relevée, tête alignée au début des textes ---------- */
 .hero__media img{object-position:center 38%}
+
+/* ---------- Badges hero : toujours visibles, entrés en douceur ---------- */
+.hero__chip{animation:heroChipIn .7s var(--ease) both}
+.hero__chip--avail{animation-delay:.35s}
+.hero__chip--stat{top:18px;bottom:auto;animation-delay:.5s}
+@keyframes heroChipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
