@@ -886,7 +886,7 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 .brand strong{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
 .nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
 .nav a{font-size:.9rem}
-.nav a[href="#index"],.nav a[href="#portfolio"],.nav a[href="#about"],.nav a.nav__cv{display:none}
+.nav a[href="#index"],.nav a[href="#portfolio"],.nav a[href="#/apropos"],.nav a.nav__cv{display:none}
 .lang{font-size:.85rem}
 
 /* ---------- Barre : transparente en haut, fond givré au scroll ---------- */
@@ -1156,4 +1156,30 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .work-m__item:first-child{margin-top:0}
   .work-m__text{padding:16px 8px 8px}
   .work-m__link{display:inline-flex;align-items:center;gap:6px;background:#0071E3;color:#fff;border-radius:999px;padding:10px 18px;font-size:.82rem;font-weight:600}
+}
+
+/* ---------- Pages : accueil = hero + Six Crafts, détails en pages séparées ---------- */
+.page-off{display:none!important}
+html[data-page="home"] [data-page]:not([data-page="home"]){display:none!important}
+html[data-page="projets"] [data-page]:not([data-page="projets"]){display:none!important}
+html[data-page="realisations"] [data-page]:not([data-page="realisations"]){display:none!important}
+html[data-page="apropos"] [data-page]:not([data-page="apropos"]){display:none!important}
+html[data-page="contact"] [data-page]:not([data-page="contact"]){display:none!important}
+body[data-page="projets"] .stage,body[data-page="projets"] .work-m{margin-top:0}
+body[data-page="apropos"] .about{padding-top:112px}
+
+/* ---------- Accueil : bloc LA SUITE après SIX CRAFTS (la landing ne se termine plus net) ---------- */
+.landing-next{position:relative;z-index:1;margin-top:-44px;background:#000;color:#fff;padding:clamp(110px,13vw,170px) 0 clamp(90px,11vw,140px)}
+.landing-next .tag{color:rgba(255,255,255,.65)}
+.landing-next__title{font-size:clamp(2.3rem,6vw,4.6rem);font-weight:600;letter-spacing:-.032em;line-height:1.04;margin:18px 0 16px}
+.landing-next__text{color:rgba(255,255,255,.72);font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.55;max-width:600px}
+.landing-next__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.landing-next__btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-size:.92rem;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:background .3s,transform .3s;text-decoration:none}
+.landing-next__btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.landing-next__btn--primary{background:#0071E3;border-color:#0071E3}
+.landing-next__btn--primary:hover{background:#0077ED}
+@media (max-width:700px){
+  .landing-next{margin-top:-32px;padding-top:96px}
+  .landing-next__actions{flex-direction:column;align-items:stretch}
+  .landing-next__btn{justify-content:center}
 }

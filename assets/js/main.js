@@ -16,11 +16,12 @@
      --------------------------------------------------------- */
   const I18N = {
     fr: {
-      'nav.index':'Index','nav.work':'Travaux','nav.real':'Réalisations','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Six Crafts','nav.work':'Travaux','nav.real':'Réalisations','nav.portfolio':'Portfolio','nav.about':'À propos','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Développement · IA · Growth · Filmmaking & Editing',
       'hero.scroll':'Découvrir',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Disponible pour nouveaux projets','hero.cta1':'Voir mes réalisations',
       'index.label':'SIX MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
+      'next.tag':'LA SUITE','next.title':'Le travail, en vrai.','next.text':'Les détails sont sur leurs propres pages : projets réels, réalisations par métier, parcours et contact.','next.ctaProjects':'Voir les projets réels','next.ctaReal':'Voir les réalisations',
       'p0':'Leadership & CEO','p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
@@ -77,11 +78,12 @@
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
     en: {
-      'nav.index':'Index','nav.work':'Work','nav.real':'Showcase','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
+      'nav.index':'Six Crafts','nav.work':'Work','nav.real':'Showcase','nav.portfolio':'Portfolio','nav.about':'About','nav.contact':'Contact','nav.cv':'CV',
       'hero.sub':'Development · AI · Growth · Filmmaking & Editing',
       'hero.scroll':'Discover',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Available for new projects','hero.cta1':'View my work',
       'index.label':'SIX CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
+      'next.tag':'COMING NEXT','next.title':'The work, for real.','next.text':'The details live on their own pages: real projects, showcase by craft, background and contact.','next.ctaProjects':'See real projects','next.ctaReal':'See the showcase',
       'p0':'Leadership & CEO','p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
@@ -526,15 +528,6 @@
     revealEls.forEach(el => rev.observe(el));
     window.addEventListener('resize', syncReveals, { passive:true });
 
-    const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-    const navObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
-      });
-    }, { rootMargin:'-40% 0px -55% 0px' });
-    ['index','work','portfolio','realisations','about','contact'].forEach(id => {
-      const el = document.getElementById(id); if (el) navObs.observe(el);
-    });
   } else {
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
@@ -553,6 +546,52 @@
     } catch (e) { el.textContent = ''; }
   }
   setInterval(updateClock, 30000);
+
+  /* ---------------------------------------------------------
+     Routeur multi-pages : Accueil (hero + Six Crafts) / Projets / Réalisations / À propos / Contact
+     --------------------------------------------------------- */
+  const pageSections = [...document.querySelectorAll('main [data-page]')];
+  const pageBySectionId = { hero:'home', index:'home', work:'projets', workMobile:'projets', portfolio:'realisations', realisations:'realisations', about:'apropos', contact:'contact' };
+  const routePage = { '':'home', '/':'home', '/projets':'projets', '/realisations':'realisations', '/apropos':'apropos', '/contact':'contact' };
+  const pageTitles = {
+    fr:{ home:'Abdelmalek Labbaci — Accueil', projets:'Projets Réels — Abdelmalek Labbaci', realisations:'Réalisations — Abdelmalek Labbaci', apropos:'À propos — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' },
+    en:{ home:'Abdelmalek Labbaci — Home', projets:'Real Projects — Abdelmalek Labbaci', realisations:'Showcase — Abdelmalek Labbaci', apropos:'About — Abdelmalek Labbaci', contact:'Contact — Abdelmalek Labbaci' }
+  };
+  let currentPage = '';
+  function showPage(page, anchorId) {
+    if (!routePage['/' + page] && page !== 'home') page = 'home';
+    const same = page === currentPage;
+    currentPage = page;
+    document.body.dataset.page = page;
+    document.documentElement.dataset.page = page;
+    pageSections.forEach(sec => sec.classList.toggle('page-off', sec.dataset.page !== page));
+    const routeHash = page === 'home' ? '#/' : '#/' + page;
+    document.querySelectorAll('.nav a[href^="#/"], .menu nav a[href^="#/"]').forEach(a => {
+      a.classList.toggle('is-active', a.getAttribute('href') === routeHash);
+    });
+    document.title = (pageTitles[lang] && pageTitles[lang][page]) || 'Abdelmalek Labbaci — Portfolio';
+    if (anchorId) {
+      requestAnimationFrame(() => { syncReveals(); updateStage(); });
+      const target = document.getElementById(anchorId);
+      if (target && target.scrollIntoView) setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }), 40);
+    } else {
+      if (!same) document.documentElement.scrollTop = 0;
+      requestAnimationFrame(() => { syncReveals(); updateStage(); });
+    }
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash || '');
+    if (h === '#/crafts') { showPage('home', 'index'); return; }
+    if (h.startsWith('#/')) { showPage(routePage[h.slice(1)] || 'home', null); return; }
+    const id = h.slice(1);
+    if (id && document.getElementById(id)) {
+      const page = pageBySectionId[id] || (id.startsWith('cat-') ? 'realisations' : null);
+      if (page) { showPage(page, id); return; }
+    }
+    showPage('home', null);
+  }
+  window.addEventListener('hashchange', route);
+  route();
 
   /* ---------------------------------------------------------
      9. Init
