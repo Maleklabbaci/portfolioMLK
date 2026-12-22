@@ -1111,3 +1111,8 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero{padding-top:140px}
   .index-section{padding-top:36px}
 }
+
+/* ---------- Desktop : textes dans la feuille remontés (feuille inchangée) ---------- */
+@media (min-width:901px){
+  .index-section{padding-top:48px}
+}
