@@ -348,7 +348,7 @@
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     if (heroImg && !reduceMotion && !window.matchMedia('(max-width:900px)').matches) {
       const hy = Math.min(y, window.innerHeight);
-      heroImg.style.objectPosition = 'center ' + (38 + hy * 0.008).toFixed(2) + '%';
+      heroImg.style.objectPosition = 'center ' + (28 + hy * 0.008).toFixed(2) + '%';
     }
     const menuOpen = menu.classList.contains('is-open');
     header.classList.toggle('is-solid', y > 40 || menuOpen);

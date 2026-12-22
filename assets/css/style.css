@@ -915,3 +915,18 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .hero{padding-top:116px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
 }
+
+/* ---------- Hero raccourci + séparation feuille moderne ---------- */
+.hero{min-height:clamp(600px,86svh,880px);clip-path:none}
+.hero__content{padding-top:clamp(165px,20vh,210px)}
+.hero__media img{object-position:center 28%}
+.hero__chip--avail{bottom:84px}
+.hero__chip--stat{bottom:118px}
+.index-section{position:relative;z-index:2;margin-top:-56px;border-radius:44px 44px 0 0;box-shadow:0 -20px 50px rgba(15,23,42,.10)}
+@media (max-width:900px){
+  .hero{padding-top:96px}
+  .hero__media{height:min(38vh,320px)}
+  .hero__chip--avail{bottom:84px}
+  .hero__chip--stat{bottom:96px}
+  .index-section{border-radius:32px 32px 0 0}
+}
