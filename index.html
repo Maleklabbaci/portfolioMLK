@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222g">
 </head>
 <body>
 
@@ -74,17 +74,26 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero" id="hero">
-      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer" fetchpriority="high"></div>
+      <div class="hero__media"><img src="assets/img/abdelmalek-hero.webp?v=20261222b" alt="Abdelmalek Labbaci, en terrasse face à la mer" fetchpriority="high"><div class="hero__chip hero__chip--avail" data-anim><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></div><div class="hero__chip hero__chip--stat" data-anim><strong>40+</strong><span data-i18n="stat.clients">comptes clients</span></div></div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__topshade" aria-hidden="true"></div>
       <div class="hero__content wrap">
+        <p class="hero__badge" data-anim data-i18n="hero.badge">CEO &amp; Founder · iVISION Agency</p>
         <h1 class="hero__title" data-anim>
           <span data-bind="firstName">Abdelmalek</span>
           <em data-bind="lastName">Labbaci.</em>
         </h1>
         <div class="hero__foot" data-anim>
           <p class="hero__sub" data-i18n="hero.sub">Développement · IA · Growth · Filmmaking &amp; Editing</p>
-          <a class="hero__scroll" href="#index"><span data-i18n="hero.scroll">Découvrir</span><span class="hero__scroll-line"></span><span aria-hidden="true">↓</span></a>
+          <div class="hero__actions">
+            <a class="hero__cta hero__cta--primary" href="#realisations"><span data-i18n="hero.cta1">Voir mes réalisations</span></a>
+            <a class="hero__cta hero__cta--ghost" href="#contact"><span data-i18n="nav.contact">Contact</span></a>
+          </div>
+          <div class="hero__stats">
+            <span><strong>40+</strong> <span data-i18n="stat.clients">comptes clients</span></span><span class="hero__sep" aria-hidden="true">·</span>
+            <span><strong>13</strong> <span data-i18n="stat.sites">sites développés</span></span><span class="hero__sep" aria-hidden="true">·</span>
+            <span><strong>28+</strong> <span data-i18n="stat.videos">vidéos éditées</span></span>
+          </div>
         </div>
       </div>
     </section>
