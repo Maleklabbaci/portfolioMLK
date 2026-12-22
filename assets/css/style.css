@@ -83,7 +83,7 @@ h1,h2,p,figure{margin:0}
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--white);isolation:isolate}
 .hero__media{position:absolute;inset:0;z-index:-2}
-.hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 48%;animation:heroZoom 16s ease-out both}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:heroZoom 16s ease-out both}
 @keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
 .hero__topshade{position:absolute;top:0;left:0;right:0;height:110px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(8,8,8,.5),rgba(8,8,8,0))}
 .hero__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,24,.42) 0%,rgba(8,12,24,.06) 26%,transparent 45%,rgba(6,8,14,.30) 68%,rgba(6,8,14,.74) 100%)}
