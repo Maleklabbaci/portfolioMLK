@@ -1099,3 +1099,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .index-section{margin-top:-24px}
 }
+
+/* ---------- Phone : feuille restaurée comme avant + textes descendus ---------- */
+@media (max-width:900px){
+  .index-section{margin-top:-44px}
+  .hero{padding-top:162px}
+}
