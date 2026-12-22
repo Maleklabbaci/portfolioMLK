@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222bk">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222bl">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -368,14 +368,31 @@
 
     <!-- ================= CONTACT ================= -->
     <section class="contact" id="contact" data-page="contact">
-      <div class="wrap">
+      <div class="wrap contact__wrap">
         <span class="tag" data-i18n="contact.tag">CONTACT</span>
-        <h2 class="contact__title" data-reveal data-i18n="contact.title">Parlons.</h2>
+        <h1 class="contact__title" data-reveal data-i18n="contact.title">Parlons.</h1>
+        <p class="contact__intro" data-anim data-i18n="contact.intro">Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.</p>
         <a class="contact__mail" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com"><span data-bind="email">abdelmaleklabbaci01@gmail.com</span><span aria-hidden="true">↗</span></a>
         <p class="contact__phone" data-anim><span data-i18n="contact.phone">Ou au</span> <a data-bind-href="phoneHref" href="tel:+213697660969"><span data-bind="phone">+213 697 660 969</span></a></p>
+        <div class="contact__cards">
+          <a class="contact__card" data-anim data-bind-href="email" href="mailto:abdelmaleklabbaci01@gmail.com">
+            <span class="contact__card-label">E-mail</span>
+            <span class="contact__card-value" data-bind="email">abdelmaleklabbaci01@gmail.com</span>
+            <span class="contact__card-cta"><span data-i18n="contact.ctaMail">Écrire un e-mail</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="contact__card" data-anim href="https://wa.me/213697660969?text=Bonjour%20Abdelmalek%20!" target="_blank" rel="noopener noreferrer">
+            <span class="contact__card-label">WhatsApp</span>
+            <span class="contact__card-value" data-bind="phone">+213 697 660 969</span>
+            <span class="contact__card-cta"><span data-i18n="wa.label">Discute avec moi</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="contact__card contact__card--static" data-anim>
+            <span class="contact__card-label" data-i18n="contact.locationLabel">Basé à</span>
+            <span class="contact__card-value" data-bind="location">Alger, Algérie</span>
+            <span class="contact__card-cta"><span id="localTime"></span></span>
+          </div>
+        </div>
         <div class="contact__bottom" data-anim>
           <div class="socials" id="socials"></div>
-          <div class="contact__meta"><span data-bind="location">Alger, Algérie</span><span id="localTime"></span></div>
           <a class="contact__top" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
         </div>
       </div>
@@ -402,6 +419,6 @@
   </a>
 
   <script src="assets/js/config.js?v=20261222ap"></script>
-  <script src="assets/js/main.js?v=20261222bi"></script>
+  <script src="assets/js/main.js?v=20261222bj"></script>
 </body>
 </html>

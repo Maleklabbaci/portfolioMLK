@@ -77,7 +77,7 @@
       'folio.intro':'Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.',
       'folio.btn1':'Tout le portfolio sites web','folio.btn2':'Portfolio social & vidéo','folio.visit':'Voir le projet ↗',
       'cv.download':'Télécharger le CV (PDF, anglais)',
-      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au',
+      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.locationLabel':'Basé à',
       'footer.top':'Retour en haut','footer.note':'Fondateur & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · IA · Growth · Image',
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
@@ -143,7 +143,7 @@
       'folio.intro':'A selection of sites and creative work from the iVISION studio. Click a screenshot to open the project.',
       'folio.btn1':'Full web portfolio','folio.btn2':'Social & video portfolio','folio.visit':'View project ↗',
       'cv.download':'Download résumé (PDF)',
-      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call',
+      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.locationLabel':'Based in',
       'footer.top':'Back to top','footer.note':'Founder & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · AI · Growth · Image',
       'ui.localtime':'LOCAL TIME','wa.label':'Chat with me'
     }
