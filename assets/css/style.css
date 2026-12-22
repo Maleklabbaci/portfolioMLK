@@ -600,3 +600,172 @@ a.real-card:hover{border-color:rgba(37,99,235,.45);box-shadow:var(--shadow-lift)
   .cap-card:hover .cap-card__img{transform:none}
   .index-row a:hover{transform:none}
 }
+
+/* ============================================================
+   APPLE DIRECTION — UI épurée type Apple : typographie système
+   (SF-like), navigation givré fine, hero centré « produit »,
+   chapitres alternés, tuiles arrondies, bleu #0071E3.
+   ============================================================ */
+:root{
+  --paper:#FBFBFD; --paper-2:#F5F5F7;
+  --ink:#1D1D1F; --muted:#6E6E73;
+  --line:rgba(0,0,0,.10); --line-soft:rgba(0,0,0,.06);
+  --accent:#0071E3; --accent-light:#0090FF; --white:#FFFFFF;
+  --grad:linear-gradient(100deg,#0071E3 0%,#42A5F5 100%);
+  --shadow-soft:0 4px 20px rgba(0,0,0,.06);
+  --shadow-lift:0 12px 32px rgba(0,0,0,.10);
+}
+html{background:#FBFBFD;scrollbar-color:#C7C7CC #F5F5F7}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+::selection{background:#0071E3;color:#fff}
+:focus-visible{outline-color:#0071E3}
+::-webkit-scrollbar-thumb{background:#C7C7CC;border-color:#F5F5F7}
+::-webkit-scrollbar-thumb:hover{background:#0071E3}
+.grain{display:none}
+.tag,.sec-head,.cap__meta,.real-card__type,.real-chips li,.cv-label,.real-cat__num,.real-cat__count,.cap-card__meta span,.real-card__cta,.index-row .n,.shot__bar,.shot__url,.contact__bottom,.footer__inner,.lang,.brand small,.about__sign,.index-note,.menu__foot,.cv-list b,.about__text{font-family:inherit}
+
+/* ---------- Header Apple : barre givré fine ---------- */
+.header{background:rgba(251,251,253,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(0,0,0,.08);color:#1D1D1F}
+.header.is-solid,.header.is-over-media{background:rgba(251,251,253,.72);color:#1D1D1F;border-bottom-color:rgba(0,0,0,.08)}
+.header__inner{height:52px;margin-top:0;padding-inline:22px;max-width:1080px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header.is-solid .header__inner{background:transparent;box-shadow:none}
+.brand strong{font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+.brand small{display:none}
+.nav a{font-size:.78rem;font-weight:400;color:#424245;opacity:1}
+.nav a::after{display:none}
+.nav a:hover,.nav a.is-active{color:#1D1D1F}
+.header.is-solid .nav a:hover,.header.is-solid .nav a.is-active,.header.is-over-media .nav a:hover,.header.is-over-media .nav a.is-active{color:#1D1D1F}
+.nav__cv{background:transparent;border:0;color:#0071E3;padding:.38rem .5rem;font-weight:500}
+.lang{background:transparent;border:0;color:#424245;font-weight:600;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lang:hover{background:transparent;color:#0071E3}
+.menu-btn{color:#1D1D1F}
+.progress span{background:#0071E3;box-shadow:none}
+.progress span::after{display:none}
+.menu{background:rgba(251,251,253,.94);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.menu__langopt.is-active{background:#0071E3}
+
+/* ---------- Hero centré façon page produit Apple ---------- */
+.hero{background:#FBFBFD;color:#1D1D1F}
+.hero__media{top:auto;right:auto;bottom:0;left:50%;width:min(1060px,94vw);height:52%;transform:translateX(-50%);border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 -18px 70px rgba(0,0,0,.10)}
+.hero__shade,.hero__topshade{display:none}
+.hero__content{justify-content:flex-start;align-items:center;text-align:center;padding-top:132px;padding-bottom:0}
+.hero__title{font-size:clamp(2.9rem,7.5vw,6.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin:12px 0 20px}
+.hero__title em{font-family:inherit;font-weight:700;background:linear-gradient(100deg,#0071E3,#42A5F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__foot{flex-direction:column;align-items:center;gap:22px;border-top:0;padding-top:0}
+.hero__sub{opacity:1;color:#6E6E73;background:transparent;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:inherit;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:400;letter-spacing:-.01em;text-transform:none;line-height:1.45;max-width:38ch}
+.hero__scroll{background:#0071E3;color:#fff;border:0;padding:13px 26px;font-family:inherit;font-size:.98rem;font-weight:500;letter-spacing:0;text-transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.hero__scroll:hover{background:#0077ED;border-color:transparent}
+.hero__scroll-line{display:none}
+.hero__scroll span:last-child{display:none}
+
+/* ---------- En-têtes façon chapitres Apple ---------- */
+.sec-head{border-bottom:0;padding-bottom:14px;font-size:.85rem;font-weight:600;color:#6E6E73;letter-spacing:0;text-transform:none}
+.sec-head span:first-child{color:#0071E3}
+.folio .sec-head,.real .sec-head{justify-content:center}
+.folio .sec-head span:last-child,.real .sec-head span:last-child{display:none}
+.folio__head,.real__head{flex-direction:column;align-items:center;text-align:center;gap:18px;margin-top:28px}
+.folio__intro,.real__intro{max-width:56ch;color:#6E6E73;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.5}
+.folio__title,.real__title,.about__title{font-size:clamp(2.7rem,6vw,5.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.folio__title em,.real__title em,.about__title em{font-family:inherit;font-weight:700;background:linear-gradient(100deg,#0071E3,#42A5F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#0071E3;font-weight:600;font-size:.85rem}
+
+/* ---------- Index : tuiles grises façon Apple ---------- */
+.index-section{background:#FBFBFD}
+.index-row a{background:#F5F5F7;border-color:transparent;box-shadow:none;border-radius:28px;padding:26px 30px}
+.index-row a:hover{padding-left:30px;background:#fff;border-color:transparent;box-shadow:0 12px 32px rgba(0,0,0,.10)}
+.index-row .n{background:#fff;color:#0071E3;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.index-row a:hover .n{color:#0071E3}
+.index-row .t{font-size:clamp(1.4rem,3vw,2.6rem);font-weight:600;letter-spacing:-.02em}
+.index-row a:hover .t{background:none;color:#0071E3;-webkit-text-fill-color:#0071E3}
+.index-row .arrow{background:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.index-row a:hover .arrow{background:#0071E3;border-color:transparent}
+.preview{border-radius:20px;border:0;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+
+/* ---------- Galerie : chapitre cinéma noir ---------- */
+.stage{background:#000}
+.stage__viewport{color:#fff}
+.stage__shade{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 24%,transparent 70%,rgba(0,0,0,.55) 100%)}
+.stage__top{color:rgba(255,255,255,.75);opacity:1}
+.shot{border-radius:24px;border-color:rgba(255,255,255,.14);background:#101012;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.shot__bar{background:#1D1D1F;color:#A1A1A6;border-bottom-color:rgba(255,255,255,.10)}
+.shot__screen{background:#000}
+.shot__tag::before{background:#2997FF;box-shadow:0 0 10px rgba(41,151,255,.9)}
+.cap{text-shadow:none}
+.cap__meta{color:#2997FF;opacity:1}
+.cap a{color:#2997FF;border-bottom-color:rgba(41,151,255,.5)}
+.cap a:hover{color:#53A9FF;border-color:#53A9FF}
+.rail__num{color:#fff}
+.rail__total{color:#A1A1A6;opacity:1}
+.rail__bar{background:rgba(255,255,255,.25)}
+.rail__bar i{background:#2997FF}
+
+/* ---------- Portfolio : tuiles épurées ---------- */
+.folio{background:#FBFBFD}
+.cap-card::before{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(0,113,227,.12),transparent 72%)}
+.cap-card__img{background:#F5F5F7;border-color:transparent;border-radius:28px;padding:14px}
+.cap-card:hover .cap-card__img{background:#fff;border-color:transparent;box-shadow:0 16px 40px rgba(0,0,0,.10)}
+.cap-card__meta strong{font-weight:600}
+.folio__btn{background:#0071E3;border-color:transparent;font-size:.95rem;font-weight:500;padding:13px 24px;box-shadow:none}
+.folio__btn:hover{background:#0077ED;border-color:transparent;filter:none;box-shadow:none;transform:translateY(-2px)}
+.folio__btn--ghost{background:transparent;color:#0071E3;border-color:rgba(0,113,227,.4);box-shadow:none}
+.folio__btn--ghost:hover{background:rgba(0,113,227,.08);border-color:#0071E3;color:#0071E3;filter:none}
+.cv-links a{color:#0071E3;border-bottom-color:rgba(0,113,227,.45)}
+.cv-links a:hover{color:#1D1D1F;border-bottom-color:#1D1D1F}
+.cv-links a::after{content:" ›"}
+.cv-download::after{content:" ›"}
+
+/* ---------- Réalisations : tuiles blanches épurées ---------- */
+.real{background:#F5F5F7}
+.real__stats{background:#fff;border-color:transparent;border-radius:28px;box-shadow:none}
+.real-stat strong{font-weight:700}
+.real-cat__num{background:rgba(0,113,227,.10);border-color:transparent;color:#0071E3;font-weight:600}
+.real-cat__count{background:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.06);color:#1D1D1F}
+.real-card{background:#fff;border-color:transparent;border-radius:28px;box-shadow:none}
+a.real-card:hover{border-color:transparent;box-shadow:0 16px 40px rgba(0,0,0,.10)}
+.real-card__media{background:#F5F5F7}
+.real-card__media--mono{background:linear-gradient(135deg,#fff,#F5F5F7)}
+.real-card__media--mono span{font-family:inherit;font-weight:700;color:#0071E3}
+.real-play{background:rgba(251,251,253,.88);color:#1D1D1F;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.real-card__type{color:#0071E3;font-weight:600;font-size:.72rem;letter-spacing:0;text-transform:none}
+.real-chips li{background:#F5F5F7;border-color:transparent;color:#6E6E73;font-size:.68rem;font-weight:500}
+.real-card__cta{color:#0071E3;font-weight:500}
+.real-card:hover .real-card__cta{color:#0071E3}
+
+/* ---------- À propos : photo carte + parcours en tuiles ---------- */
+.about{background:#FBFBFD}
+.about__media{border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.about__text{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55;color:#424245}
+.cv-toggle{background:transparent;border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:12px 22px;box-shadow:none;color:#0071E3;font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none}
+.cv-toggle:hover{background:rgba(0,113,227,.08);border-color:transparent;color:#0071E3}
+.cv-label{color:#0071E3;font-weight:600}
+.cv-block{background:#F5F5F7;border-color:transparent;border-radius:20px;box-shadow:none}
+.cv-download{color:#0071E3;border-bottom-color:transparent;font-size:.72rem}
+.cv-download:hover{color:#1D1D1F;border-bottom-color:transparent}
+
+/* ---------- Contact & footer ---------- */
+.contact{background:#F5F5F7}
+.contact__title{font-weight:700;letter-spacing:-.03em}
+.contact__mail{background:#0071E3;border-color:transparent;box-shadow:none;font-weight:500}
+.contact__mail:hover{background:#0077ED;border-color:transparent;color:#fff;box-shadow:none;transform:translateY(-2px)}
+.contact__phone a{border-bottom-color:rgba(0,0,0,.25)}
+.footer{background:#F5F5F7;border-top-color:rgba(0,0,0,.08)}
+.wa-bubble__label{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 12px 30px rgba(0,0,0,.10);color:#1D1D1F}
+
+/* ---------- Révélations douces façon Apple (fondu + montée + échelle) ---------- */
+.js [data-anim]{transform:translateY(28px) scale(.98)}
+.js .index-row{transform:translateY(24px) scale(.98)}
+
+@media (max-width:900px){
+  .work-m__shot{border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+  .work-m .shot{border-radius:24px}
+}
+@media (max-width:700px){
+  .hero__media{height:48%;border-radius:28px 28px 0 0}
+  .hero__content{padding-top:104px}
+  .index-row a{padding:18px 20px}
+  .index-row a:hover{padding-left:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .index-row a:hover{transform:none}
+  .js [data-anim],.js .index-row{transform:none}
+}
