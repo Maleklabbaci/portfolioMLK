@@ -71,13 +71,13 @@ h1,h2,p,figure{margin:0}
 .header.is-over-media .lang{border-color:rgba(255,255,255,.7)}
 
 /* ---------- Menu mobile ---------- */
-.menu{position:fixed;inset:0;z-index:95;background:var(--paper);color:var(--ink);padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-101%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
+.menu{position:fixed;inset:0;z-index:95;background:var(--paper);color:var(--ink);padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;transform:translateY(-101%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
 .menu.is-open{transform:none;visibility:visible}
-.menu nav a{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(2rem,9vw,3.4rem);font-weight:500;letter-spacing:-.055em}
+.menu nav a{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;font-size:clamp(1.65rem,7.5vw,2.5rem);font-weight:500;letter-spacing:-.055em}
 .menu nav a span:first-child{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:0;color:var(--accent)}
-.menu__foot{display:flex;flex-direction:column;gap:6px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.menu__langrow{display:flex;gap:10px;margin-bottom:26px}
-.menu__langopt{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.menu__foot{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:18px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.menu__langrow{display:flex;gap:10px;margin-bottom:20px}
+.menu__langopt{flex:1;display:flex;align-items:center;justify-content:center;padding:13px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .menu__langopt.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* ---------- Hero ---------- */
