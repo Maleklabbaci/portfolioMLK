@@ -240,7 +240,7 @@
         frame.appendChild(im);
         const tag = document.createElement('span');
         tag.className = 'shot__tag';
-        tag.textContent = c.label;
+        tag.textContent = c.tag || c.label;
         frame.appendChild(tag);
         const meta = document.createElement('div');
         meta.className = 'cap-card__meta';
