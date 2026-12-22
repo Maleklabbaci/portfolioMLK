@@ -1094,3 +1094,8 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 @media (max-width:900px){
   .hero{padding-top:140px}
 }
+
+/* ---------- Phone : feuille descendue pour ne pas toucher les textes ---------- */
+@media (max-width:900px){
+  .index-section{margin-top:-24px}
+}
