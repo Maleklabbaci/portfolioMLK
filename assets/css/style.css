@@ -1089,3 +1089,8 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__chip--avail{left:16px;right:auto;top:auto;bottom:62px;margin:0}
   .hero__chip--stat{right:16px;left:auto;top:auto;bottom:62px;margin:0}
 }
+
+/* ---------- Phone : textes du hero encore un peu descendus ---------- */
+@media (max-width:900px){
+  .hero{padding-top:140px}
+}
