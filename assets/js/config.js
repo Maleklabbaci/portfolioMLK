@@ -53,7 +53,15 @@ window.SITE = {
   // Pour ajouter / retirer une réalisation, édite simplement ces listes.
   // url : "portfolioSites" / "portfolioSocial" = lien du portfolio iVISION.
   showcase: {
-    // 01 — Développement : sites déjà développés
+    // 01 — Leadership & CEO : projets dirigés
+    lead: [
+      { name:"iVISION Agency", type:"Fondateur & CEO · Depuis 2025", img:"abdelmalek-portrait.webp", url:"https://ivision.agency/", desc:"L'agence que j'ai fondée et que je dirige : plus de 40 comptes clients accompagnés en stratégie, contenu et publicité, avec une équipe créative intégrée (dev, IA, vidéo, design, growth).", features:["40+ comptes clients","Stratégie & direction","Équipe créative intégrée"] },
+      { name:"MoveSmart", type:"Projet dirigé · Immobilier Dubaï", img:"real-movesmart.webp", url:"https://movesmart-ecru.vercel.app/", desc:"Direction du projet de bout en bout : positionnement du produit, site vitrine immersif pour le marché de Dubaï et parcours vers la prise de contact.", features:["Direction de projet","Positionnement","Marché de Dubaï"] },
+      { name:"Fidali", type:"Produit lancé · Fidélité digitale", img:"real-fidali.webp", url:"https://fidali.vercel.app/", desc:"Produit de fidélité digitale conçu et lancé sous ma direction : QR code intelligent, validation sécurisée et notifications temps réel.", features:["Produit lancé","QR code intelligent","Temps réel"] },
+      { name:"JawebFlow", type:"Produit IA · Direction produit", img:"real-jawebflow.webp", url:"portfolioSites", desc:"Assistant IA pour entreprises piloté en direction produit : message clair, démo interactive et espace personnel pour les clients.", features:["Direction produit","Assistant IA","Démo interactive"] }
+    ],
+
+    // 02 — Développement : sites déjà développés
     dev: [
       { name:"MoveSmart", type:"Site vitrine · Immobilier Dubaï", img:"real-movesmart.webp", url:"https://movesmart-ecru.vercel.app/", desc:"Un grand visuel situe le projet à Dubaï. La navigation mène vers les opportunités, le journal et le contact.", features:["Présentation immersive","Opportunités","Journal","Prise de contact"] },
       { name:"JawebFlow", type:"Produit digital · Assistant IA", img:"real-jawebflow.webp", url:"portfolioSites", desc:"Une page d'accueil qui présente l'assistant de discussion aux entreprises, avec une explication rapide, une démo et un accès à l'espace personnel.", features:["Message d'accueil","Démo","Espace personnel"] },

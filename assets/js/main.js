@@ -20,14 +20,16 @@
       'hero.sub':'Développement · IA · Growth · Filmmaking & Editing',
       'hero.scroll':'Découvrir',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Disponible pour nouveaux projets','hero.cta1':'Voir mes réalisations',
-      'index.label':'CINQ MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
-      'p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
+      'index.label':'SIX MÉTIERS','index.note':"Survole un pôle pour l'aperçu · clique pour arriver au détail du métier",'index.noteTouch':'Touche un pôle pour arriver au détail du métier',
+      'p0':'Leadership & CEO','p1':'Développement Web & Logiciel','p2':'IA & Automatisation','p3':'Marketing Digital, Growth & E-commerce','p4':'Design & Direction Artistique','p5':'Filmmaking & Editing',
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
       'real.view':'Voir ↗','real.watch':'Regarder ↗',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
+      'cat.lead.title':'Leadership & CEO',
+      'cat.lead.intro':'Les projets dirigés en tant que CEO & Founder : l\'agence iVISION et les produits lancés sous ma direction, de la stratégie à la livraison.',
       'cat.dev.title':'Développement',
       'cat.dev.intro':'Les sites et produits digitaux déjà développés : vitrines, boutiques et applications SaaS, de Dubaï à Alger.',
       'cat.ai.title':'AI Automation',
@@ -44,7 +46,7 @@
       'c2':'Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.',
       'c3':'Programme de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.',
       'c4':'Affiches match day et direction visuelle pour le club : compositing, lumière et typographie.',
-      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'cinq métiers.',
+      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'six métiers.',
       'about.text':"CEO & Founder d'iVISION Agency — également CEO de Sawtify et eFOLIO. Développement SaaS, automatisation IA et croissance de plus de 40 comptes clients. Direction artistique et production visuelle depuis 2018.",
       'cv.toggle':'Parcours & compétences','cv.hide':'Masquer le parcours','cv.exp':'EXPÉRIENCE',
       'cv.e1':'Fondateur & Marketing Manager · iVISION Agency (40+ comptes clients)',
@@ -79,14 +81,16 @@
       'hero.sub':'Development · AI · Growth · Filmmaking & Editing',
       'hero.scroll':'Discover',
       'hero.badge':'CEO & Founder · iVISION Agency','hero.avail':'Available for new projects','hero.cta1':'View my work',
-      'index.label':'FIVE CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
-      'p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
+      'index.label':'SIX CRAFTS','index.note':'Hover a discipline for a preview · click to jump to the craft details','index.noteTouch':'Tap a discipline to jump to the craft details',
+      'p0':'Leadership & CEO','p1':'Web & Software Development','p2':'AI & Automation','p3':'Digital Marketing, Growth & E-commerce','p4':'Design & Art Direction','p5':'Filmmaking & Editing',
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
       'real.view':'View ↗','real.watch':'Watch ↗',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
+      'cat.lead.title':'Leadership & CEO',
+      'cat.lead.intro':'Projects led as CEO & Founder: the iVISION agency and the products launched under my direction, from strategy to delivery.',
       'cat.dev.title':'Development',
       'cat.dev.intro':'Websites and digital products already built: showcase sites, shops and SaaS apps, from Dubai to Algiers.',
       'cat.ai.title':'AI Automation',
@@ -103,7 +107,7 @@
       'c2':'AI chat assistant for businesses: replies in French and Darja, demo and client area.',
       'c3':'Digital loyalty product: smart QR codes, secure validation and real-time notifications.',
       'c4':'Match-day posters and visual direction for the club: compositing, light and typography.',
-      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'five crafts.',
+      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'six crafts.',
       'about.text':'CEO & Founder of iVISION Agency — also CEO of Sawtify and eFOLIO. SaaS development, AI automation and growth for 40+ client accounts. Art direction and visual production since 2018.',
       'cv.toggle':'Background & skills','cv.hide':'Hide background','cv.exp':'EXPERIENCE',
       'cv.e1':'Founder & Marketing Manager · iVISION Agency (40+ client accounts)',
@@ -256,11 +260,12 @@
       const initials = name => (String(name || '?').trim().split(/[\s—×-]+/).filter(Boolean)
         .slice(0, 2).map(w => w.charAt(0)).join('') || '?').toUpperCase();
       const cats = [
-        { key: 'dev',    num: '01' },
-        { key: 'ai',     num: '02' },
-        { key: 'video',  num: '03' },
-        { key: 'design', num: '04' },
-        { key: 'growth', num: '05' }
+        { key: 'lead',   num: '01' },
+        { key: 'dev',    num: '02' },
+        { key: 'ai',     num: '03' },
+        { key: 'video',  num: '04' },
+        { key: 'design', num: '05' },
+        { key: 'growth', num: '06' }
       ];
       let html = '';
       cats.forEach(cat => {
@@ -399,9 +404,9 @@
   const rows = [...document.querySelectorAll('.index-row')];
   const preview = document.getElementById('preview');
   const previewImg = document.getElementById('previewImg');
-  /* Ordre de l'index : dev, ai, video, design, growth — les liens
+  /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
-  const images = ['real-movesmart.webp','real-jawebflow.webp','real-eminora.webp','real-msc.webp','real-fidali.webp'];
+  const images = ['abdelmalek-portrait.webp','real-movesmart.webp','real-jawebflow.webp','real-bissan-2.webp','real-msc.webp','real-fidali.webp'];
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
