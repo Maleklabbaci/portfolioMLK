@@ -1442,7 +1442,7 @@ body[data-page="projets"] #allProjects{background:var(--paper-2)}
 .reel-slide__media--video img{background:transparent}
 .reel-slide__media--design img{background:transparent}
 .reel-embed{width:100%;height:100%;border:0;background:#000}
-.reel-slide__info{grid-area:1/1;align-self:end;position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-height:62%;overflow:hidden;padding:54px max(20px,calc(50% - 330px)) 24px;background:linear-gradient(180deg,transparent,rgba(5,6,10,.66) 58%)}
+.reel-slide__info{grid-area:1/1;align-self:end;position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-height:62%;overflow:hidden;padding:54px max(20px,calc(50% - 330px)) 24px}
 .reel-slide__type{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6AA6FF}
 .reel-slide__name{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .reel-slide__desc{font-size:.92rem;line-height:1.55;color:rgba(245,245,247,.78)}
@@ -1464,3 +1464,10 @@ body[data-page="projets"] #allProjects{background:var(--paper-2)}
   .reel-slide__media{padding:0}
   .reel-slide__info{padding:54px 150px 84px 16px}
 }
+/* Visionneuse : bouton Cacher/Afficher le texte */
+.reel-slide__info::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(5,6,10,.66) 58%);z-index:-1;transition:opacity .3s ease;pointer-events:none}
+.reel-slide__type,.reel-slide__name,.reel-slide__desc{transition:opacity .3s ease,visibility .3s}
+.reel-view.is-info-hidden .reel-slide__type,.reel-view.is-info-hidden .reel-slide__name,.reel-view.is-info-hidden .reel-slide__desc{opacity:0;visibility:hidden}
+.reel-view.is-info-hidden .reel-slide__info::before{opacity:0}
+.reel-hide-btn{align-self:flex-start;margin-top:6px;background:rgba(245,245,247,.92);color:#0A0A0C;font-family:inherit;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:11px 20px;border:0;border-radius:999px;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.reel-hide-btn:hover{background:#fff;transform:translateY(-1px)}

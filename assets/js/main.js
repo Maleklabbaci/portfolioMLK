@@ -33,7 +33,7 @@
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
-      'real.view':'Voir ↗','real.watch':'Regarder ↗','real.pano':'Panorama','real.grid':'Grille','real.watchOnDrive':'Regarder sur Drive','ai.more':'Voir toutes les automatisations',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗','real.pano':'Panorama','real.grid':'Grille','real.watchOnDrive':'Regarder sur Drive','real.hide':'Cacher','real.show':'Afficher','ai.more':'Voir toutes les automatisations',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
       'cat.lead.title':'Leadership & CEO',
@@ -99,7 +99,7 @@
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
-      'real.view':'View ↗','real.watch':'Watch ↗','real.pano':'Panorama','real.grid':'Grid','real.watchOnDrive':'Watch on Drive','ai.more':'See all automations',
+      'real.view':'View ↗','real.watch':'Watch ↗','real.pano':'Panorama','real.grid':'Grid','real.watchOnDrive':'Watch on Drive','real.hide':'Hide','real.show':'Show','ai.more':'See all automations',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
       'cat.lead.title':'Leadership & CEO',
@@ -719,6 +719,7 @@
     return u;
   };
   let reelCat = '';
+  let reelInfoHidden = false;
   let reelLastFocus = null;
   function reelIndex() {
     const track = document.getElementById('reelTrack');
@@ -782,8 +783,7 @@
     const track = document.getElementById('reelTrack');
     if (!track) return;
     const items = Array.isArray(SITE.showcase[key]) ? SITE.showcase[key] : [];
-    const ctaKey = key === 'video' ? 'real.watch' : 'real.view';
-    const ctaLabel = (I18N[lang] && I18N[lang][ctaKey]) || '';
+    const hideLabel = (I18N[lang] || {})[reelInfoHidden ? 'real.show' : 'real.hide'] || (reelInfoHidden ? 'Afficher' : 'Cacher');
     track.innerHTML = items.map(it => {
       const url = reelResolve(it.url);
       const inner = reelMediaInner(key, it);
@@ -793,7 +793,7 @@
         + (it.type ? '<span class="reel-slide__type">' + reelEsc(it.type) + '</span>' : '')
         + '<h4 class="reel-slide__name">' + reelEsc(it.name) + '</h4>'
         + (it.desc ? '<p class="reel-slide__desc">' + reelEsc(it.desc) + '</p>' : '')
-        + (url && key !== 'video' ? '<a class="reel-slide__cta" href="' + reelEsc(url) + '" target="_blank" rel="noopener noreferrer">' + reelEsc(ctaLabel) + '</a>' : '')
+        + '<button type="button" class="reel-hide-btn" data-reel-hide>' + reelEsc(hideLabel) + '</button>'
         + '</div></section>';
     }).join('');
   }
@@ -842,6 +842,14 @@
       document.getElementById('reelPrev')?.addEventListener('click', () => reelGoTo(reelIndex() - 1));
       document.getElementById('reelNext')?.addEventListener('click', () => reelGoTo(reelIndex() + 1));
       view.addEventListener('click', e => { if (e.target === view) closeReelViewer(); });
+      view.addEventListener('click', e => {
+        if (!e.target.closest('[data-reel-hide]')) return;
+        reelInfoHidden = !reelInfoHidden;
+        view.classList.toggle('is-info-hidden', reelInfoHidden);
+        view.querySelectorAll('[data-reel-hide]').forEach(b => {
+          b.textContent = (I18N[lang] || {})[reelInfoHidden ? 'real.show' : 'real.hide'] || (reelInfoHidden ? 'Afficher' : 'Cacher');
+        });
+      });
       let ticking = false;
       track?.addEventListener('scroll', () => {
         if (ticking) return; ticking = true;
