@@ -1081,3 +1081,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero{padding-bottom:206px}
   .index-section{margin-top:-44px;border-radius:44px 44px 0 0}
 }
+
+/* ---------- Phone : textes descendus + badges petits gauche/droite ---------- */
+@media (max-width:900px){
+  .hero{padding-top:118px}
+  .hero__chip{position:absolute;z-index:3;padding:7px 10px;font-size:.66rem}
+  .hero__chip--avail{left:16px;right:auto;top:auto;bottom:62px;margin:0}
+  .hero__chip--stat{right:16px;left:auto;top:auto;bottom:62px;margin:0}
+}
