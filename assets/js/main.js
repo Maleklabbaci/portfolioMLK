@@ -30,7 +30,7 @@
       'real.label':'RÉALISATIONS DÉTAILLÉES','real.meta':'PAR MÉTIER',
       'real.t1':'Le travail,','real.t2':'en détail.',
       'real.intro':'Sites déjà développés, automations déjà créées, vidéos déjà éditées et designs déjà créés — le détail de chaque métier, avec des projets réels du studio iVISION.',
-      'real.view':'Voir ↗','real.watch':'Regarder ↗','ai.details':'Détails',
+      'real.view':'Voir ↗','real.watch':'Regarder ↗','ai.more':'Voir toutes les automatisations',
       'real.allSites':'Tout le portfolio sites web','real.allVideos':'Toutes les vidéos & designs',
       'stat.sites':'sites développés','stat.videos':'vidéos éditées','stat.designs':'designs créés','stat.clients':'comptes clients',
       'cat.lead.title':'Leadership & CEO',
@@ -96,7 +96,7 @@
       'real.label':'DETAILED WORK','real.meta':'BY CRAFT',
       'real.t1':'The work,','real.t2':'in detail.',
       'real.intro':'Websites already built, automations already created, videos already edited and designs already made — every craft in detail, with real projects from the iVISION studio.',
-      'real.view':'View ↗','real.watch':'Watch ↗','ai.details':'Details',
+      'real.view':'View ↗','real.watch':'Watch ↗','ai.more':'See all automations',
       'real.allSites':'Full web portfolio','real.allVideos':'All videos & designs',
       'stat.sites':'sites built','stat.videos':'videos edited','stat.designs':'designs created','stat.clients':'client accounts',
       'cat.lead.title':'Leadership & CEO',
@@ -647,27 +647,23 @@
     const realSec = document.getElementById('craftDetail');
     if (realSec) realSec.classList.add('is-craft-view');
   }
-  /* AI Automation sur téléphone : bouton dépliant par carte (le CSS ne l'affiche qu'en mobile) */
-  function setupAiAccordion() {
-    const grid = document.querySelector('#cat-ai .real-grid');
-    if (!grid || grid.querySelector('.ai-toggle')) return;
-    grid.querySelectorAll('.real-card').forEach(card => {
-      const body = card.querySelector('.real-card__body');
-      if (!body) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ai-toggle';
-      btn.setAttribute('data-i18n', 'ai.details');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = (I18N[lang] && I18N[lang]['ai.details']) || 'Détails';
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        const open = card.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      body.appendChild(btn);
+  /* AI Automation sur téléphone : on montre les 6 premières, bouton pour tout afficher */
+  function setupAiMobileCut() {
+    const cat = document.getElementById('cat-ai');
+    if (!cat || cat.querySelector('.ai-more-btn')) return;
+    const cards = cat.querySelectorAll('.real-card');
+    if (cards.length <= 6) return;
+    cards.forEach((c, i) => { if (i >= 6) c.classList.add('ai-cut'); });
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ai-more-btn';
+    btn.setAttribute('data-i18n', 'ai.more');
+    btn.textContent = (I18N[lang] && I18N[lang]['ai.more']) || 'Voir toutes les automatisations';
+    btn.addEventListener('click', () => {
+      cat.querySelectorAll('.ai-cut').forEach(c => c.classList.remove('ai-cut'));
+      btn.remove();
     });
+    cat.appendChild(btn);
   }
 
   function showPage(page, anchorId, craftKey) {
@@ -685,7 +681,7 @@
     });
     if (page === 'craft') {
       fillCraftHero(craftKey);
-      if (craftKey === 'ai') setupAiAccordion();
+      if (craftKey === 'ai') setupAiMobileCut();
       const c = CRAFTS[craftIndex(craftKey)];
       document.title = ((I18N[lang] && I18N[lang][c.p]) || c.key) + ' — Abdelmalek Labbaci';
     } else {
