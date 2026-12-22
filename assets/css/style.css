@@ -455,3 +455,148 @@ a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shad
 .wa-bubble:hover .wa-bubble__label,.wa-bubble:focus-visible .wa-bubble__label{opacity:1;transform:translate(0,-50%)}
 @media (max-width:900px){.wa-bubble{width:54px;height:54px}.wa-bubble svg{width:54px;height:54px}.wa-bubble__label{display:none}}
 @media (prefers-reduced-motion:reduce){.wa-bubble__ping{animation:none;display:none}.wa-bubble,.wa-bubble__label{transition:none}}
+
+/* ============================================================
+   MODERN LIGHT — thème clair, aéré, cartes blanches arrondies
+   Accent bleu électrique + turquoise doux (ni noir, ni violet)
+   ============================================================ */
+:root{
+  --paper:#F7F8FA; --paper-2:#EDF3F5;
+  --ink:#162033; --muted:#64748B;
+  --line:rgba(22,32,51,.12); --line-soft:rgba(22,32,51,.07);
+  --accent:#2563EB; --accent-light:#0D9488; --white:#FFFFFF;
+  --grad:linear-gradient(100deg,#2563EB 0%,#0D9488 100%);
+  --shadow-soft:0 16px 40px rgba(15,23,42,.08);
+  --shadow-lift:0 26px 56px rgba(15,23,42,.13);
+}
+html{background:#F7F8FA;scrollbar-color:#C3CEDA #EDF2F5}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:#BFDBFE;color:#162033}
+:focus-visible{outline-color:#2563EB}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#EDF2F5}
+::-webkit-scrollbar-thumb{background:#C3CEDA;border-radius:99px;border:2px solid #EDF2F5}
+::-webkit-scrollbar-thumb:hover{background:#2563EB}
+.grain{opacity:.035}
+.progress span{box-shadow:0 0 12px rgba(37,99,235,.4)}
+.progress span::after{box-shadow:0 0 12px rgba(37,99,235,.5)}
+
+/* ---------- Header : pillule flottante blanche ---------- */
+.header{color:#162033;background:transparent;border-bottom:0}
+.header.is-solid,.header.is-over-media{background:transparent;color:#162033;border-bottom-color:transparent}
+.header__inner{height:64px;margin-top:14px;padding-inline:20px;background:rgba(255,255,255,.85);border:1px solid rgba(22,32,51,.09);border-radius:999px;box-shadow:0 14px 38px rgba(15,23,42,.10);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.header.is-solid .header__inner{background:rgba(255,255,255,.95);box-shadow:0 18px 46px rgba(15,23,42,.14)}
+.header.is-over-media .nav a:hover,.header.is-over-media .nav a.is-active{color:#2563EB}
+.lang{background:rgba(255,255,255,.7);border-color:rgba(22,32,51,.16);color:#162033}
+.lang:hover{background:#EFF6FF;border-color:rgba(37,99,235,.55)}
+.nav__cv{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.menu-btn{color:#162033}
+
+/* ---------- Menu mobile : verre clair ---------- */
+.menu{background:radial-gradient(640px 420px at 90% 0%,rgba(37,99,235,.10),transparent 60%),rgba(247,248,250,.97);color:#162033;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.menu__langopt.is-active{background:#2563EB;color:#fff;border-color:transparent}
+
+/* ---------- Hero : la photo fond dans le fond clair ---------- */
+.hero{color:#162033}
+.hero__shade{background:linear-gradient(180deg,rgba(247,248,250,.30) 0%,rgba(247,248,250,0) 30%,rgba(247,248,250,.35) 62%,#F7F8FA 100%)}
+.hero__topshade{background:linear-gradient(to bottom,rgba(247,248,250,.65),rgba(247,248,250,0))}
+.hero__title{font-weight:600}
+.hero__title em{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:700;letter-spacing:-.075em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__foot{border-top-color:rgba(22,32,51,.16)}
+.hero__sub{opacity:1;color:#334155;background:rgba(255,255,255,.72);border:1px solid rgba(22,32,51,.10);border-radius:18px;padding:12px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero__scroll{color:#162033;padding:11px 18px;border:1px solid rgba(22,32,51,.14);border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.hero__scroll:hover{border-color:rgba(37,99,235,.55);background:#fff}
+.hero__scroll-line{background:rgba(22,32,51,.18)}
+.hero__scroll-line::after{background:#2563EB}
+
+/* ---------- Titres : gras moderne, accent en dégradé bleu ---------- */
+.folio__title,.real__title,.about__title,.cap h2,.real-cat__title,.index-row .t{font-weight:600}
+.folio__title em,.real__title em,.about__title em{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#2563EB;font-weight:600}
+.sec-head span:first-child{color:#2563EB}
+
+/* ---------- Index des métiers : cartes blanches arrondies ---------- */
+.index-section{background:radial-gradient(760px 420px at 100% 0%,rgba(37,99,235,.07),transparent 55%),var(--paper)}
+.index-list{display:flex;flex-direction:column;gap:14px}
+.index-row{border-bottom:0}
+.index-row a{background:#fff;border:1px solid rgba(22,32,51,.09);border-radius:20px;padding:20px 24px;box-shadow:0 8px 24px rgba(15,23,42,.04);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.index-row a:hover{padding-left:24px;transform:translateY(-3px);border-color:rgba(37,99,235,.4);box-shadow:0 18px 40px rgba(15,23,42,.10)}
+.index-row .n{width:44px;height:44px;border-radius:14px;background:#EFF6FF;color:#2563EB;display:grid;place-items:center;font-weight:600}
+.index-row a:hover .n{color:#2563EB}
+.index-row .arrow{width:40px;height:40px;border-radius:50%;border:1px solid rgba(22,32,51,.14);background:#fff;display:grid;place-items:center;font-size:1rem;transition:transform .4s var(--ease),opacity .3s,background .3s,border-color .3s}
+.index-row a:hover .arrow{background:#2563EB;border-color:transparent;color:#fff;opacity:1}
+.preview{border-radius:18px;border:1px solid rgba(22,32,51,.10);box-shadow:0 28px 70px rgba(15,23,42,.20)}
+
+/* ---------- Galerie plein écran : fond clair, fenêtres blanches ---------- */
+.stage{background:#E9EFF5}
+.stage__viewport{color:#162033}
+.stage__shade{background:linear-gradient(180deg,rgba(233,239,245,.55) 0%,transparent 24%,transparent 72%,rgba(233,239,245,.6) 100%)}
+.stage__top{color:#475569;opacity:1}
+.shot{border-radius:22px;border-color:rgba(22,32,51,.10);background:#fff;box-shadow:0 34px 80px rgba(15,23,42,.16)}
+.shot__bar{background:#F8FAFC;color:#64748B;border-bottom-color:rgba(22,32,51,.08)}
+.shot__screen{background:#F1F5F9}
+.shot__tag::before{box-shadow:0 0 8px rgba(13,148,136,.9)}
+.cap{text-shadow:none}
+.cap__meta{color:#2563EB;opacity:1}
+.cap a{border-bottom-color:rgba(22,32,51,.5);color:#162033}
+.rail__total{color:#64748B}
+.rail__bar{background:rgba(22,32,51,.18)}
+.rail__bar i{background:var(--grad)}
+
+/* ---------- Portfolio : cartes blanches très arrondies ---------- */
+.folio{background:#fff}
+.cap-card::before{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(37,99,235,.14),transparent 72%)}
+.cap-card__img{background:#F1F5F9;border-color:rgba(22,32,51,.09);border-radius:22px;padding:10px;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+.cap-card:hover .cap-card__img{transform:translateY(-5px);border-color:rgba(37,99,235,.45);box-shadow:0 24px 50px rgba(15,23,42,.12)}
+
+/* ---------- Boutons : bleu électrique / fantôme blanc ---------- */
+.folio__btn{background:#2563EB;border-color:transparent;color:#fff;box-shadow:0 14px 32px rgba(37,99,235,.28)}
+.folio__btn:hover{background:#1D4ED8;border-color:transparent;color:#fff;box-shadow:0 20px 44px rgba(37,99,235,.35)}
+.folio__btn--ghost{background:#fff;color:#162033;border-color:rgba(22,32,51,.16);box-shadow:0 8px 22px rgba(15,23,42,.05)}
+.folio__btn--ghost:hover{background:#EFF6FF;border-color:rgba(37,99,235,.5);color:#1D4ED8}
+
+/* ---------- Réalisations : cartes blanches, chiffres en dégradé ---------- */
+.real{background:radial-gradient(820px 480px at 100% 0%,rgba(13,148,136,.07),transparent 55%),var(--paper-2)}
+.real__stats{background:#fff;border-color:rgba(22,32,51,.09);border-radius:24px;box-shadow:var(--shadow-soft)}
+.real-stat strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.real-cat__num{color:#2563EB;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:999px;padding:5px 12px}
+.real-cat__count{background:#fff;border-color:rgba(22,32,51,.12);color:#162033;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.real-card{border-color:rgba(22,32,51,.09);border-radius:24px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+a.real-card:hover{border-color:rgba(37,99,235,.45);box-shadow:var(--shadow-lift)}
+.real-card__media{background:#EDF2F5}
+.real-card__media--mono{background:linear-gradient(135deg,#EFF6FF,#ECFDF5)}
+.real-card__media--mono span{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:700;color:#2563EB}
+.real-play{background:#2563EB;box-shadow:0 12px 30px rgba(37,99,235,.45)}
+.real-chips li{background:#F1F5F9;border-color:rgba(22,32,51,.10);color:#475569}
+
+/* ---------- À propos : photo en carte arrondie, CV en cartes ---------- */
+.about{padding:clamp(18px,3vw,44px);gap:clamp(24px,4vw,64px)}
+.about__media{border-radius:32px;box-shadow:0 30px 70px rgba(15,23,42,.14)}
+.cv-toggle{background:#fff;border:1px solid rgba(22,32,51,.12);border-radius:999px;padding:14px 22px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.cv-toggle:hover{color:#2563EB;border-color:rgba(37,99,235,.45)}
+.cv-block{background:#fff;border:1px solid rgba(22,32,51,.09);border-radius:18px;padding:18px 20px;margin-top:12px;box-shadow:0 10px 28px rgba(15,23,42,.05)}
+
+/* ---------- Contact & footer ---------- */
+.contact{background:radial-gradient(820px 480px at 50% 30%,rgba(37,99,235,.10),transparent 62%),#fff}
+.contact__mail{padding:16px 30px;border:1px solid transparent;border-radius:999px;background:#2563EB;color:#fff;box-shadow:0 16px 38px rgba(37,99,235,.30)}
+.contact__mail:hover{color:#fff;border-color:transparent;background:#1D4ED8;box-shadow:0 22px 48px rgba(37,99,235,.38)}
+.footer{background:#fff}
+.wa-bubble__label{background:#fff;color:#162033;border:1px solid rgba(22,32,51,.12);box-shadow:0 12px 30px rgba(15,23,42,.12)}
+
+@media (max-width:900px){
+  .work-m__shot{border-radius:20px;background:#fff;box-shadow:0 18px 40px rgba(15,23,42,.10)}
+  .work-m .shot{border-radius:20px}
+}
+@media (max-width:700px){
+  .header__inner{height:56px;margin-top:10px;padding-inline:16px}
+  .index-row a{padding:16px 18px}
+  .index-row a:hover{padding-left:18px}
+  .index-row .n{width:38px;height:38px;border-radius:12px}
+  .index-row .arrow{width:34px;height:34px;font-size:.9rem}
+  .about{padding:14px}
+  .hero__sub{border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cap-card:hover .cap-card__img{transform:none}
+  .index-row a:hover{transform:none}
+}
