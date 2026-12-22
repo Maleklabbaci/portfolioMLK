@@ -43,9 +43,9 @@ window.SITE = {
     { img: "real-movesmart.webp",  label: "MoveSmart",     url: "https://movesmart-ecru.vercel.app/" },
     { img: "real-jawebflow.webp",  label: "JawebFlow",     url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
     { img: "real-fidali.webp",     label: "Fidali",        url: "https://fidali.vercel.app/" },
-    { img: "real-msc.webp",        label: "MS Cherchell",  url: "https://ivision.agency/portfolio-social-media-algerie.html" },
+    { img: "real-msc.webp",        label: "MS Cherchell",  tag: "Social Media Marketing", url: "https://ivision.agency/portfolio-social-media-algerie.html" },
     { img: "real-sawtify.webp",    label: "Sawtify",       url: "https://ivision.agency/portfolio-sites-web-algerie.html" },
-    { img: "real-bissan-2.webp",     label: "Bissan",        url: "https://ivision.agency/portfolio-social-media-algerie.html" }
+    { img: "real-bissan-2.webp",     label: "Bissan",        tag: "Social Media Marketing", url: "https://ivision.agency/portfolio-social-media-algerie.html" }
   ],
 
   // --- Réalisations détaillées par métier ----------------------
@@ -123,8 +123,6 @@ window.SITE = {
       { name:"Propolis — Mise en avant produit", type:"Post produit · Bien-être", thumb:"15RQ5OxKuW5uQ9JtMWZjsSvsBU745Sfvd", url:"portfolioSocial", desc:"Création publicitaire orientée bénéfices produit et conversion e-commerce." },
       { name:"Graviola — Visuel campagne", type:"Post produit · Bien-être", thumb:"1FmXWnYjdY3KZm8SHJRQHHAx9ybWfj0j8", url:"portfolioSocial", desc:"Design produit haute lisibilité conçu pour les campagnes Meta Ads & Instagram." },
       { name:"Prosta — Packshot & arguments", type:"Post produit · Bien-être", thumb:"1_q2jzuzvGitN7YjA7C-LQiRKB2XHmhAb", url:"portfolioSocial", desc:"Mise en valeur du packaging et des points clés pour publication sponsorisée." },
-      { name:"Bissan — Visuel Fraîcheur 01", type:"Campagne produit · FMCG", thumb:"16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", url:"portfolioSocial", desc:"Direction artistique dynamique et effets visuels autour du produit." },
-      { name:"Bissan — Visuel Fraîcheur 02", type:"Campagne produit · FMCG", thumb:"1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", url:"portfolioSocial", desc:"Déclinaison publicitaire grand public pour réseaux sociaux." },
       { name:"La Payette — Post Instagram", type:"Social media · Marque", thumb:"1VIS3W7C953x-z4bquu1EWPSnvRE7i8qj", url:"portfolioSocial", desc:"Création visuelle sur mesure alignée avec l'univers de la marque." },
       { name:"La Payette — Flyer promotionnel", type:"Print & social · Flyer", thumb:"1FOlgIZSHEP22Y-DrpacRR_0thwqdAG9Y", url:"portfolioSocial", desc:"Support promotionnel décliné pour la communication locale et digitale." },
       { name:"AfricPub — Campagne Hiring", type:"Corporate · Marque employeur", thumb:"13DbeXQHjSDlOAyViiKaDbF_E5ShPp2VD", url:"portfolioSocial", desc:"Annonce de recrutement impactante pour LinkedIn, Facebook et Instagram." },
@@ -132,8 +130,6 @@ window.SITE = {
       { name:"Campagne Social — Visuel 02", type:"Social media · Créative Ads", thumb:"1QDtc-e7xjbtABJkXcm7MDe2HFwK8Jb9X", url:"portfolioSocial", desc:"Composition visuelle moderne pour carrousel et publication fil d'actualité." },
       { name:"Campagne Social — Visuel 03", type:"Social media · Créative Ads", thumb:"1a4Gig4Q7X16ejT3czr3UzDozmDAy8SDy", url:"portfolioSocial", desc:"Design promotionnel haute résolution prêt pour la diffusion sponsorisée." },
       { name:"Campagne Social — Visuel 04", type:"Social media · Créative Ads", thumb:"1H2-olUgrB6vT3KrAtl0GCKLqPJ-2Zq-o", url:"portfolioSocial", desc:"Mise en page éditoriale et appel à l'action structuré pour la conversion." },
-      { name:"MSC × WBM — Match Day", type:"Affiche sportive · Match day", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
-      { name:"MSC — Visual Poster", type:"Affiche sportive · Club", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
       { name:"2e Journée — Édition 01", type:"Affiche sportive · Championnat", thumb:"1AB4DGTJw2uThNaTddCDBi42f0yuKSNRP", url:"portfolioSocial", desc:"Annonce de match grand format conçue pour Instagram et Stories." },
       { name:"2e Journée — Édition 02", type:"Affiche sportive · Championnat", thumb:"1jpL4Ri-VE18RZcJhVaF1t-6xHEl7FP7_", url:"portfolioSocial", desc:"Déclinaison graphique et retouche photo sportive par iVISION." },
       { name:"Poster Sportif — Édition Spéciale", type:"Affiche sportive · Événement", thumb:"1T7GezAI7SFnTw6O3Hks5elVfv5wmrIe5", url:"portfolioSocial", desc:"Direction artistique sportive, travail des textures et des contrastes." }
@@ -146,7 +142,7 @@ window.SITE = {
       { name:"Fidali — Programme de fidélité", type:"Produit growth", desc:"Produit de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.", features:["QR code","Validation sécurisée","Temps réel"] },
       { name:"Analyse & performance", type:"Data & optimisation", desc:"Suivi GA4, optimisation des campagnes et lecture des données pour améliorer le retour sur investissement.", features:["GA4","Reporting","Optimisation"] },
       { name:"JIL-FM — Radio nationale", type:"Graphiste · Radio", desc:"Graphiste pour la radio nationale JIL-FM : visuels et habillage graphique.", features:["Design","Habillage","Radio"] },
-      { name:"MSC — Media Manager", type:"Social media · Club de football", desc:"Gestion des réseaux sociaux du club MSC : contenu, affiches et couverture des matchs.", features:["Social media","Affiches","Match day"] },
+      { name:"MSC — Media Manager", type:"Social Media Marketing", desc:"Gestion des réseaux sociaux du club MSC : contenu, affiches et couverture des matchs.", features:["Social media","Affiches","Match day"] },
       // Eminora — Social Media Marketing (campagnes réseaux sociaux)
       { name:"Eminora — Édition D016", type:"Social Media Marketing", thumb:"1JU3K4s7p5myTzKDtNdxrfbgv25TpHZOM", url:"portfolioSocial", desc:"Composition éditoriale et direction typographique pour campagne social media." },
       { name:"Eminora — Édition D015", type:"Social Media Marketing", thumb:"1t6uRX4MK5P7NydLV7yW8A8qsQx99NjUA", url:"portfolioSocial", desc:"Déclinaison visuelle cohérente pour le fil Instagram et la mise en avant de marque." },
@@ -155,6 +151,11 @@ window.SITE = {
       { name:"Eminora — Édition D017", type:"Social Media Marketing", thumb:"1xWaGUwodHcBYlIpFAYK8IuyZBGOx070Y", url:"portfolioSocial", desc:"Visuel de campagne combinant hiérarchie d'information claire et esthétique premium." },
       { name:"Eminora — Édition D014", type:"Social Media Marketing", thumb:"1xf0Z_ueHzEkiJJ0T3PbygajMiHDM224b", url:"portfolioSocial", desc:"Post social media conçu pour renforcer la reconnaissance visuelle de la marque." },
       { name:"Eminora — Édition D012", type:"Social Media Marketing", thumb:"1E8o4-9F26Tz_bR6rsul6y74NlLFFlNC4", url:"portfolioSocial", desc:"Charte social media et habillage graphique pour publication sponsorisée." },
+      // Bissan & MSC Cherchell — Social Media Marketing
+      { name:"Bissan — Visuel Fraîcheur 01", type:"Social Media Marketing", thumb:"16UUQHdIdYNI7pTzxUaB1HapwgJdDSePw", url:"portfolioSocial", desc:"Direction artistique dynamique et effets visuels autour du produit." },
+      { name:"Bissan — Visuel Fraîcheur 02", type:"Social Media Marketing", thumb:"1GpGDNQDFU5s1nLzWS2_dC_fJU6Y3WLmN", url:"portfolioSocial", desc:"Déclinaison publicitaire grand public pour réseaux sociaux." },
+      { name:"MSC × WBM — Match Day", type:"Social Media Marketing", thumb:"1SWjuPVjABAoOoonM5XTPqhBy5Dklkqoh", url:"portfolioSocial", desc:"Affiche officielle de rencontre sportive : compositing, lumière et typographie." },
+      { name:"MSC — Visual Poster", type:"Social Media Marketing", thumb:"1Sl3TlqJur0BBMoA4Mstoo2GSVbhYer6y", url:"portfolioSocial", desc:"Création graphique à fort impact visuel pour la communauté de supporters." },
     ]
   },
 
