@@ -1063,3 +1063,9 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__chip--stat{margin-top:6px}
   .index-section{margin-top:-100px}
 }
+
+/* ---------- Phone : section FIVE CRAFTS descendue ---------- */
+@media (max-width:900px){
+  .hero{padding-bottom:72px}
+  .index-section{margin-top:-20px}
+}
