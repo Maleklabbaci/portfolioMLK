@@ -455,3 +455,157 @@ a.real-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shad
 .wa-bubble:hover .wa-bubble__label,.wa-bubble:focus-visible .wa-bubble__label{opacity:1;transform:translate(0,-50%)}
 @media (max-width:900px){.wa-bubble{width:54px;height:54px}.wa-bubble svg{width:54px;height:54px}.wa-bubble__label{display:none}}
 @media (prefers-reduced-motion:reduce){.wa-bubble__ping{animation:none;display:none}.wa-bubble,.wa-bubble__label{transition:none}}
+
+/* ============================================================
+   MODERN REDESIGN — dark premium, glassmorphism & dégradés
+   Couche de surcharge en fin de fichier (le contenu ne change pas)
+   ============================================================ */
+:root{
+  --paper:#07070C; --paper-2:#0B0B12;
+  --ink:#F4F4F8; --muted:#A7A4B4;
+  --line:rgba(255,255,255,.13); --line-soft:rgba(255,255,255,.07);
+  --accent:#A78BFA; --accent-light:#22D3EE; --white:#F8F8FA;
+  --grad:linear-gradient(100deg,#A78BFA 0%,#818CF8 48%,#22D3EE 100%);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+}
+html{background:#07070C;scrollbar-color:rgba(167,139,250,.6) #0B0B12}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:#7C5CFF;color:#fff}
+:focus-visible{outline-color:#22D3EE}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0B0B12}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#A78BFA,#22D3EE);border-radius:99px;border:2px solid #0B0B12}
+.grain{opacity:.07;mix-blend-mode:overlay}
+.progress span{background:var(--grad);box-shadow:0 0 14px rgba(129,140,248,.65)}
+.progress span::after{background:#22D3EE;box-shadow:0 0 16px #22D3EE}
+
+/* ---------- Header : verre dépoli permanent ---------- */
+.header{color:#F4F4F8;background:rgba(7,7,12,.5);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.07)}
+.header.is-solid{background:rgba(7,7,12,.82);color:#F4F4F8;border-bottom-color:rgba(255,255,255,.1)}
+.header.is-over-media{background:rgba(7,7,12,.42);color:#F4F4F8;border-bottom-color:rgba(255,255,255,.08)}
+.header.is-solid .nav a:hover,.header.is-solid .nav a.is-active{color:#22D3EE}
+.brand small{opacity:.72;color:#C7C4D4}
+.lang{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang:hover{background:rgba(124,92,255,.22);border-color:rgba(167,139,250,.6)}
+.nav__cv{background:rgba(124,92,255,.14);border-color:rgba(167,139,250,.5)}
+
+/* ---------- Menu mobile : verre sombre ---------- */
+.menu{background:radial-gradient(720px 460px at 90% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(560px 380px at 0% 105%,rgba(34,211,238,.12),transparent 60%),rgba(8,8,13,.95);color:#F4F4F8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.menu__langopt{color:inherit;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.menu__langopt.is-active{background:var(--grad);color:#fff;border-color:transparent}
+
+/* ---------- Hero : halo lumineux + nom en dégradé ---------- */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(640px 420px at 82% 16%,rgba(124,92,255,.30),transparent 62%),radial-gradient(540px 400px at 6% 90%,rgba(34,211,238,.16),transparent 60%)}
+.hero__shade{background:linear-gradient(180deg,rgba(5,5,10,.5) 0%,rgba(5,5,10,.08) 26%,transparent 45%,rgba(5,5,10,.32) 68%,#07070C 100%)}
+.hero__title em{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.075em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(124,92,255,.35))}
+.hero__foot{border-top-color:rgba(255,255,255,.16)}
+.hero__sub{background:rgba(7,7,12,.45);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero__scroll{padding:11px 18px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(7,7,12,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.hero__scroll:hover{border-color:rgba(34,211,238,.7);background:rgba(124,92,255,.18)}
+.hero__scroll-line::after{background:var(--grad)}
+
+/* ---------- Bandeau défilant ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:linear-gradient(90deg,rgba(124,92,255,.10),rgba(34,211,238,.05) 50%,rgba(124,92,255,.10))}
+.marquee__track{display:flex;width:max-content;animation:marqueeMove 28s linear infinite;will-change:transform}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;align-items:center;flex:none}
+.marquee__group span{font-size:.92rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#D9D6E8;padding-inline:22px;white-space:nowrap}
+.marquee__group span.mq-o{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.marquee__group i{font-style:normal;font-size:.68rem;color:#22D3EE;text-shadow:0 0 14px rgba(34,211,238,.85)}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+
+/* ---------- Titres : gras moderne + dégradé ---------- */
+.folio__title,.real__title,.about__title,.cap h2,.real-cat__title,.index-row .t{font-weight:600}
+.folio__title em,.real__title em,.about__title em{font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#67E8F9}
+.contact .tag{color:#67E8F9}
+
+/* ---------- Index des métiers ---------- */
+.index-section{background:radial-gradient(820px 480px at 100% 0%,rgba(34,211,238,.08),transparent 55%),var(--paper)}
+.index-row{border-bottom-color:var(--line-soft)}
+.index-row a:hover{color:var(--ink)}
+.index-row a:hover .t{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.index-row a:hover .n{color:#22D3EE}
+.index-row .arrow{width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.03);font-size:1rem;transition:transform .4s var(--ease),opacity .3s,background .3s,border-color .3s}
+.index-row a:hover .arrow{background:var(--grad);border-color:transparent;color:#fff;opacity:1}
+.preview{border-radius:16px;border:1px solid rgba(255,255,255,.28);background:#0E0E16;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(124,92,255,.22)}
+
+/* ---------- Galerie plein écran : fenêtres sombres lumineuses ---------- */
+.stage{background:#050508}
+.shot{border-radius:18px;border-color:rgba(255,255,255,.22);background:#101019;box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 80px rgba(124,92,255,.15)}
+.shot__bar{background:rgba(255,255,255,.06);color:#B9B6C6;border-bottom-color:rgba(255,255,255,.1)}
+.shot__dots i{background:rgba(255,255,255,.3)}
+.shot__dots i:nth-child(1){background:#F87171}
+.shot__dots i:nth-child(2){background:#FBBF24}
+.shot__dots i:nth-child(3){background:#34D399}
+.shot__screen{background:#0B0B12}
+.shot__tag::before{background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,.95)}
+.cap__meta{color:#67E8F9}
+.cap a{border-bottom-color:rgba(167,139,250,.65);color:#DDD6FE}
+.rail__num{color:#67E8F9}
+.rail__bar i{background:var(--grad)}
+
+/* ---------- Portfolio : cartes verre sur fond aurora ---------- */
+.folio{background:radial-gradient(900px 520px at 90% -5%,rgba(124,92,255,.14),transparent 60%),radial-gradient(700px 460px at 0% 108%,rgba(34,211,238,.08),transparent 60%),var(--paper)}
+.cap-card::before{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(124,92,255,.22),transparent 72%)}
+.cap-card__img{background:#0C0C14;border-color:rgba(255,255,255,.12);border-radius:16px;padding:10px;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+.cap-card:hover .cap-card__img{transform:translateY(-5px);border-color:rgba(167,139,250,.55);box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 38px rgba(124,92,255,.18)}
+.cap-card:hover .cap-card__meta strong{color:#22D3EE}
+.cap-card:hover .cap-card__meta span{color:#A78BFA}
+
+/* ---------- Boutons : dégradé lumineux / fantôme verre ---------- */
+.folio__btn{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 14px 36px rgba(124,92,255,.38)}
+.folio__btn:hover{background:var(--grad);filter:brightness(1.13);border-color:transparent;color:#fff;box-shadow:0 20px 48px rgba(34,211,238,.35)}
+.folio__btn--ghost{background:rgba(255,255,255,.04);color:#F4F4F8;border-color:rgba(255,255,255,.22);box-shadow:none}
+.folio__btn--ghost:hover{background:rgba(124,92,255,.16);border-color:rgba(167,139,250,.75);color:#fff;filter:none}
+
+/* ---------- Réalisations détaillées : verre dépoli ---------- */
+.real{background:radial-gradient(850px 500px at 8% 0%,rgba(34,211,238,.09),transparent 55%),radial-gradient(850px 520px at 95% 100%,rgba(124,92,255,.13),transparent 60%),var(--paper-2)}
+.real__stats{background:var(--glass);border-color:rgba(255,255,255,.12);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.real-stat strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.real-cat__num{color:#67E8F9;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:5px 12px}
+.real-cat__count{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.16);color:#EDEAF8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.real-card{background:var(--glass);border-color:rgba(255,255,255,.11);border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+a.real-card:hover{border-color:rgba(167,139,250,.65);box-shadow:0 26px 58px rgba(0,0,0,.55),0 0 44px rgba(124,92,255,.18)}
+.real-grid--ai .real-card,.real-grid--growth .real-card{border-top:3px solid #A78BFA}
+.real-card__media{background:#08080F}
+.real-card__media--mono{background:radial-gradient(320px 210px at 50% 38%,rgba(124,92,255,.28),transparent 70%),#0B0B13}
+.real-play{background:var(--grad);box-shadow:0 12px 32px rgba(124,92,255,.5)}
+.real-chips li{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);color:#CFCBDE}
+.real-card__type{color:#67E8F9}
+.real-card__cta{color:#DCD9EC}
+.real-card:hover .real-card__cta{color:#22D3EE}
+
+/* ---------- À propos & parcours ---------- */
+.about{background:var(--paper)}
+.about__col{background:radial-gradient(620px 440px at 85% 8%,rgba(124,92,255,.13),transparent 60%)}
+.about__media{background:#0B0B12}
+.about__media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 68%,rgba(7,7,12,.5))}
+.cv-label{color:#67E8F9}
+.cv-download{color:#67E8F9;border-bottom-color:#67E8F9}
+.cv-download:hover{color:#fff;border-bottom-color:#22D3EE}
+.cv-toggle:hover{color:#A78BFA}
+.cv-links a{color:#67E8F9;border-bottom-color:rgba(103,232,249,.6)}
+.cv-links a:hover{color:#fff;border-bottom-color:#A78BFA}
+
+/* ---------- Contact & footer ---------- */
+.contact{background:radial-gradient(920px 540px at 50% 36%,rgba(124,92,255,.20),transparent 62%),radial-gradient(700px 420px at 88% 102%,rgba(34,211,238,.10),transparent 60%),#07070C}
+.contact__mail{padding:16px 30px;border:1px solid rgba(167,139,250,.55);border-radius:999px;background:rgba(124,92,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.contact__mail:hover{color:#fff;border-color:transparent;background:var(--grad);box-shadow:0 18px 46px rgba(124,92,255,.4)}
+.contact__phone a{border-bottom-color:rgba(255,255,255,.25)}
+.footer{background:#050508}
+.wa-bubble__label{background:#15151F;color:#F4F4F8;border:1px solid rgba(255,255,255,.15)}
+
+/* ---------- Révélations premium (fondu + montée + netteté) ---------- */
+.js [data-anim]{filter:blur(10px);transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.05s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-anim].is-visible{filter:blur(0)}
+
+@media (max-width:700px){
+  .marquee__group span{font-size:.78rem;padding-inline:16px}
+  .hero__sub{border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{display:none}
+  .marquee__track{animation:none}
+  .js [data-anim]{filter:none}
+}
