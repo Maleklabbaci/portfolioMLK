@@ -406,7 +406,7 @@
   const previewImg = document.getElementById('previewImg');
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
      pointent vers #cat-* (scroll fluide natif + scroll-margin en CSS). */
-  const images = ['abdelmalek-portrait.webp','real-movesmart.webp','real-jawebflow.webp','real-bissan-2.webp','real-msc.webp','real-fidali.webp'];
+  const images = ['lead-preview.webp','dev-preview.webp','ai-preview.webp','video-preview.webp','design-preview.webp','growth-preview.webp'];
 
   rows.forEach(row => {
     const i = Number(row.dataset.index);
