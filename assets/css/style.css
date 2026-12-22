@@ -1354,9 +1354,6 @@ body[data-page="realisations"] .folio{border-top:0;padding-top:clamp(52px,7vw,84
   #cat-ai .real-card__desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #cat-ai .real-chips{display:none}
   #cat-ai .real-card{cursor:pointer}
-  #cat-ai .real-card.is-open{border-color:rgba(0,113,227,.55);box-shadow:0 14px 34px rgba(0,113,227,.12)}
-  #cat-ai .real-card.is-open .real-card__desc{display:block;-webkit-line-clamp:unset;margin-top:10px}
-  #cat-ai .real-card.is-open .real-chips{display:flex;margin-top:12px}
   #cat-ai .real-card.ai-cut{display:none}
   #cat-ai .ai-more-btn{display:flex;margin:22px auto 0;padding:13px 28px;border:0;border-radius:999px;background:#0071E3;color:#fff;font-size:.9rem;font-weight:600;font-family:inherit;cursor:pointer}
 }
@@ -1366,3 +1363,18 @@ body[data-page="realisations"] .folio{border-top:0;padding-top:clamp(52px,7vw,84
   #cat-ai .real-card__type{font-size:.65rem}
   #cat-ai .real-card__name{font-size:.95rem}
 }
+
+/* ---------- Fenêtre popup détails automation (mobile/tablette) ---------- */
+.ai-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.ai-modal[hidden]{display:none}
+.ai-modal__backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ai-modal__box{position:relative;width:min(92vw,480px);max-height:82vh;overflow:auto;background:#fff;border-radius:26px;padding:28px 24px 24px;margin:0 12px 18px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:aiModalUp .32s cubic-bezier(.22,1,.36,1)}
+@keyframes aiModalUp{from{transform:translateY(28px);opacity:0}}
+.ai-modal__close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.08);background:#F5F5F7;color:#1D1D1F;font-size:.95rem;line-height:1;cursor:pointer}
+.ai-modal__type{display:block;color:#0071E3;font-weight:600;font-size:.8rem}
+.ai-modal__name{margin-top:8px;padding-right:42px;font-size:1.45rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#1D1D1F}
+.ai-modal__desc{margin-top:12px;font-size:.95rem;line-height:1.65;color:#515154}
+.ai-modal__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.ai-modal__chips li{border:1px solid rgba(0,0,0,.09);border-radius:999px;padding:5px 12px;font-size:.72rem;color:#515154;background:#F5F5F7}
+.ai-modal__cta{display:inline-flex;margin-top:22px;padding:12px 26px;border-radius:999px;background:#0071E3;color:#fff;font-size:.9rem;font-weight:600;text-decoration:none}
+.ai-modal__cta[hidden]{display:none}

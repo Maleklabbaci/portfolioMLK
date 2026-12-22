@@ -647,6 +647,47 @@
     const realSec = document.getElementById('craftDetail');
     if (realSec) realSec.classList.add('is-craft-view');
   }
+  /* Fenêtre popup des détails d'une automation (mobile/tablette) */
+  let aiModalEl = null;
+  function openAiModal(card) {
+    if (!aiModalEl) {
+      aiModalEl = document.createElement('div');
+      aiModalEl.className = 'ai-modal';
+      aiModalEl.hidden = true;
+      aiModalEl.innerHTML = '<div class="ai-modal__backdrop"></div>'
+        + '<div class="ai-modal__box" role="dialog" aria-modal="true">'
+        + '<button type="button" class="ai-modal__close" aria-label="Fermer">✕</button>'
+        + '<span class="ai-modal__type"></span>'
+        + '<h3 class="ai-modal__name"></h3>'
+        + '<p class="ai-modal__desc"></p>'
+        + '<ul class="ai-modal__chips"></ul>'
+        + '<a class="ai-modal__cta" target="_blank" rel="noopener noreferrer" hidden></a>'
+        + '</div>';
+      document.body.appendChild(aiModalEl);
+      const closeModal = () => { aiModalEl.hidden = true; document.body.style.overflow = ''; };
+      aiModalEl.querySelector('.ai-modal__backdrop').addEventListener('click', closeModal);
+      aiModalEl.querySelector('.ai-modal__close').addEventListener('click', closeModal);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && aiModalEl && !aiModalEl.hidden) closeModal(); });
+    }
+    const q = s => aiModalEl.querySelector(s);
+    q('.ai-modal__type').textContent = card.querySelector('.real-card__type')?.textContent || '';
+    q('.ai-modal__name').textContent = card.querySelector('.real-card__name')?.textContent || '';
+    q('.ai-modal__desc').textContent = card.querySelector('.real-card__desc')?.textContent || '';
+    const chips = card.querySelector('.real-chips');
+    q('.ai-modal__chips').innerHTML = chips ? chips.innerHTML : '';
+    q('.ai-modal__chips').style.display = chips ? '' : 'none';
+    const cta = q('.ai-modal__cta');
+    if (card.tagName === 'A') {
+      cta.href = card.href;
+      cta.textContent = card.querySelector('.real-card__cta')?.textContent || 'Voir ↗';
+      cta.hidden = false;
+    } else {
+      cta.hidden = true;
+    }
+    aiModalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
   /* AI Automation sur téléphone : on montre les 6 premières, bouton pour tout afficher */
   function setupAiMobileCut() {
     const cat = document.getElementById('cat-ai');
@@ -656,13 +697,8 @@
       card.dataset.aiTap = '1';
       card.addEventListener('click', e => {
         if (window.innerWidth > 1000) return; /* desktop : comportement normal */
-        const wasOpen = card.classList.contains('is-open');
-        cat.querySelectorAll('.real-card.is-open').forEach(c => { if (c !== card) c.classList.remove('is-open'); });
-        if (card.tagName === 'A') {
-          if (!wasOpen) { e.preventDefault(); card.classList.add('is-open'); } /* 1er tap : détails, 2e tap : ouvrir le lien */
-        } else {
-          card.classList.toggle('is-open');
-        }
+        e.preventDefault(); /* mobile/tablette : fenêtre popup avec les détails */
+        openAiModal(card);
       });
     });
     if (cat.querySelector('.ai-more-btn')) return;
