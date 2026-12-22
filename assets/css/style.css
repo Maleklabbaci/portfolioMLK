@@ -1042,3 +1042,14 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
   .hero__media img{opacity:.6}
   .hero__shade{background:linear-gradient(180deg,rgba(251,251,253,.82) 0%,rgba(251,251,253,.44) 55%,rgba(251,251,253,.3) 100%)}
 }
+
+/* ---------- Phone : FIVE CRAFTS compactée jusqu'à la ligne rouge ---------- */
+@media (max-width:900px){
+  .index-section{padding-top:14px}
+  .sec-head{padding-bottom:8px}
+  .index-list{margin-top:10px;gap:8px}
+  .index-row a{grid-template-columns:36px 1fr 32px;gap:12px;padding:11px 14px;border-radius:16px}
+  .index-row .n{width:34px;height:34px;border-radius:10px;font-size:.65rem}
+  .index-row .t{font-size:clamp(1.12rem,5vw,1.5rem)}
+  .index-row .arrow{width:32px;height:32px}
+}
