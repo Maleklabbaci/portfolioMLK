@@ -448,6 +448,7 @@
   const caps = [...document.querySelectorAll('.cap')];
   const num = document.getElementById('stageNum');
   const fill = document.getElementById('railFill');
+  const segs = [...document.querySelectorAll('.rail__segs button')];
   let current = -1;
 
   function updateStage() {
@@ -471,8 +472,26 @@
       }
     }
     if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+    if (segs.length) {
+      const local = p * figures.length - idx;
+      segs.forEach((seg, n) => {
+        const inner = seg.firstElementChild;
+        if (inner) inner.style.width = (n < idx ? 100 : n === idx ? Math.max(0, Math.min(1, local)) * 100 : 0) + '%';
+        seg.classList.toggle('is-on', n === idx);
+      });
+    }
   }
   window.addEventListener('resize', updateStage);
+  /* Segments cliquables : saut direct au projet choisi */
+  segs.forEach(seg => {
+    seg.addEventListener('click', () => {
+      if (!stage) return;
+      const i = Number(seg.dataset.go);
+      const totalH = stage.offsetHeight - window.innerHeight;
+      const top = stage.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + totalH * ((i + 0.5) / figures.length), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------------------------------------------------------
      7. Révélations + nav active
