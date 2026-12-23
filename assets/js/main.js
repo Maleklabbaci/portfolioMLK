@@ -225,6 +225,29 @@
     const btnLabel = btn ? btn.querySelector('[data-i18n="contact.formSend"]') : null;
     const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
     const fld = (n) => form.querySelector('[name="' + n + '"]');
+    function submitClassic(d) {
+      let iframe = document.querySelector('iframe[name="cfFallbackFrame"]');
+      if (!iframe) {
+        iframe = document.createElement('iframe');
+        iframe.name = 'cfFallbackFrame';
+        iframe.style.display = 'none';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.setAttribute('tabindex', '-1');
+        document.body.appendChild(iframe);
+      }
+      const f = document.createElement('form');
+      f.method = 'POST';
+      f.action = 'https://formsubmit.co/abdelmaleklabbaci01@gmail.com';
+      f.target = 'cfFallbackFrame';
+      f.style.display = 'none';
+      const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
+      add('name', d.name); add('email', d.email); add('message', d.message);
+      add('_subject', d._subject); add('_captcha', 'false');
+      add('_url', (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href));
+      document.body.appendChild(f);
+      f.submit();
+      f.remove();
+    }
     function setStatus(msg, kind) {
       if (!status) return;
       status.textContent = msg;
@@ -240,9 +263,7 @@
         email: fld('email').value.trim(),
         message: fld('message').value.trim(),
         _subject: 'Portfolio MLK — Nouveau message',
-        _template: 'table',
-        _captcha: 'false',
-        _url: (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href)
+        _captcha: 'false'
       };
       if (btn) btn.disabled = true;
       if (btnLabel) btnLabel.textContent = t('contact.formSending');
@@ -258,7 +279,13 @@
         setStatus(t('contact.formOk'), 'ok');
         form.reset();
       } catch (err) {
-        setStatus(t('contact.formErr'), 'err');
+        try {
+          submitClassic(data);
+          setStatus(t('contact.formOk'), 'ok');
+          form.reset();
+        } catch (e2) {
+          setStatus(t('contact.formErr'), 'err');
+        }
       } finally {
         if (btn) btn.disabled = false;
         if (btnLabel) btnLabel.textContent = t('contact.formSend');
