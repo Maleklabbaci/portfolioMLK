@@ -1539,3 +1539,7 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
   .real-ceo__avatar{width:48px;height:48px}
   .real-ceo__label{font-size:.72rem;padding:7px 12px}
 }
+
+/* ---------- Leadership : photos des cartes remplies (cover, sans bandes) ---------- */
+.real-grid--lead .real-card__media--img img,
+.real-card[data-craft="lead"] .real-card__media--img img{object-fit:cover}
