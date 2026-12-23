@@ -80,7 +80,7 @@
       'folio.intro':'Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.',
       'folio.btn1':'Tout le portfolio sites web','folio.btn2':'Portfolio social & vidéo','folio.visit':'Voir le projet ↗',
       'cv.download':'Télécharger le CV (PDF, anglais)',
-      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.ctaBook':'Réserver un appel','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler','contact.formTitle':'Écris-moi directement','contact.formIntro':'Un projet en tête ? Laisse-moi un message ici — je réponds sous 24 h.','contact.formName':'Nom','contact.formEmail':'E-mail','contact.formMessage':'Message','contact.formPhName':'Ton nom','contact.formPhEmail':'ton@email.com','contact.formPhMsg':'Bonjour Abdelmalek, j’ai un projet…','contact.formSend':'Envoyer le message','contact.formSending':'Envoi en cours…','contact.formOk':'Merci ! Ton message est bien envoyé — je te réponds très vite.','contact.formErr':'Oups, l’envoi a échoué. Écris-moi directement à abdelmaleklabbaci01@gmail.com','contact.waOff':'Indisponible pour le moment','contact.waOffNote':'Privilégiez l’e-mail ou le formulaire ci-dessous',
+      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.ctaBook':'Réserver un appel','contact.bookTitle':'Réserver un appel','contact.bookIntro':'Choisis un créneau ci-dessous — je te confirme dans la foulée.','contact.bookOpen':'Ouvrir le calendrier en plein écran','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler','contact.formTitle':'Écris-moi directement','contact.formIntro':'Un projet en tête ? Laisse-moi un message ici — je réponds sous 24 h.','contact.formName':'Nom','contact.formEmail':'E-mail','contact.formMessage':'Message','contact.formPhName':'Ton nom','contact.formPhEmail':'ton@email.com','contact.formPhMsg':'Bonjour Abdelmalek, j’ai un projet…','contact.formSend':'Envoyer le message','contact.formSending':'Envoi en cours…','contact.formOk':'Merci ! Ton message est bien envoyé — je te réponds très vite.','contact.formErr':'Oups, l’envoi a échoué. Écris-moi directement à abdelmaleklabbaci01@gmail.com','contact.waOff':'Indisponible pour le moment','contact.waOffNote':'Privilégiez l’e-mail ou le formulaire ci-dessous',
       'footer.top':'Retour en haut','footer.note':'Fondateur & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · IA · Growth · Image',
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
@@ -146,7 +146,7 @@
       'folio.intro':'A selection of sites and creative work from the iVISION studio. Click a screenshot to open the project.',
       'folio.btn1':'Full web portfolio','folio.btn2':'Social & video portfolio','folio.visit':'View project ↗',
       'cv.download':'Download résumé (PDF)',
-      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.ctaBook':'Book a call','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call','contact.formTitle':'Write to me directly','contact.formIntro':'Got a project in mind? Drop me a message here — I reply within 24h.','contact.formName':'Name','contact.formEmail':'Email','contact.formMessage':'Message','contact.formPhName':'Your name','contact.formPhEmail':'you@email.com','contact.formPhMsg':'Hi Abdelmalek, I have a project…','contact.formSend':'Send message','contact.formSending':'Sending…','contact.formOk':'Thank you! Your message is on its way — I’ll get back to you fast.','contact.formErr':'Oops, sending failed. Email me directly at abdelmaleklabbaci01@gmail.com','contact.waOff':'Unavailable for now','contact.waOffNote':'Please use email or the form below',
+      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.ctaBook':'Book a call','contact.bookTitle':'Book a call','contact.bookIntro':'Pick a slot below — I’ll confirm right away.','contact.bookOpen':'Open the calendar full screen','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call','contact.formTitle':'Write to me directly','contact.formIntro':'Got a project in mind? Drop me a message here — I reply within 24h.','contact.formName':'Name','contact.formEmail':'Email','contact.formMessage':'Message','contact.formPhName':'Your name','contact.formPhEmail':'you@email.com','contact.formPhMsg':'Hi Abdelmalek, I have a project…','contact.formSend':'Send message','contact.formSending':'Sending…','contact.formOk':'Thank you! Your message is on its way — I’ll get back to you fast.','contact.formErr':'Oops, sending failed. Email me directly at abdelmaleklabbaci01@gmail.com','contact.waOff':'Unavailable for now','contact.waOffNote':'Please use email or the form below',
       'footer.top':'Back to top','footer.note':'Founder & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · AI · Growth · Image',
       'ui.localtime':'LOCAL TIME','wa.label':'Chat with me'
     }
@@ -237,6 +237,14 @@
         if (btnLabel) btnLabel.textContent = t('contact.formSend');
       }
     });
+    const bookBtn = document.querySelector('.contact-hero__ghost');
+    const booking = document.getElementById('booking');
+    if (bookBtn && booking) {
+      bookBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   }
 
   /* ---------------------------------------------------------

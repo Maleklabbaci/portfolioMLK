@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/sf-pro-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222db">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222dc">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -456,6 +456,12 @@
           <button type="submit" class="contact-form__btn"><span data-i18n="contact.formSend">Envoyer le message</span><span aria-hidden="true">↗</span></button>
           <p class="contact-form__status" id="cfStatus" role="status" aria-live="polite"></p>
         </form>
+        <div class="booking" id="booking" data-anim>
+          <h2 class="booking__title" data-i18n="contact.bookTitle">Réserver un appel</h2>
+          <p class="booking__intro" data-i18n="contact.bookIntro">Choisis un créneau ci-dessous — je te confirme dans la foulée.</p>
+          <div class="booking__frame"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1FEFNkjruyK4L4Y2axm3_zBMltaPrsEAC48kKvWi5j5NvzgAVPdmmp-zyBXu7Gl4wBJKQxhL_i?gv=true" title="Réserver un appel — Appel découverte" loading="lazy"></iframe></div>
+          <p class="booking__fallback"><a href="https://calendar.app.google/KNFZAm7fcUqLYq7L6" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.bookOpen">Ouvrir le calendrier en plein écran</span> <span aria-hidden="true">↗</span></a></p>
+        </div>
         <div class="contact__bottom" data-anim>
           <div class="socials" id="socials"></div>
           <a class="contact__top" href="#top"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
@@ -488,6 +494,6 @@
     </div>
   </div>
   <script src="assets/js/config.js?v=20261222az"></script>
-  <script src="assets/js/main.js?v=20261222cl"></script>
+  <script src="assets/js/main.js?v=20261222cm"></script>
 </body>
 </html>
