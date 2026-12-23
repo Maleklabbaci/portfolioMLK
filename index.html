@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/sf-pro-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222dc">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222dd">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -477,6 +477,21 @@
     </div>
   </footer>
 
+  <!-- ================= WIDGET RÉSERVATION (bouton flottant) ================= -->
+  <button class="book-fab" id="bookFab" type="button" aria-haspopup="dialog" aria-controls="bookModal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span data-i18n="contact.ctaBook">Réserver un appel</span>
+  </button>
+  <div class="book-modal" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <div class="book-modal__backdrop" data-book-close></div>
+    <div class="book-modal__card">
+      <button class="book-modal__close" type="button" data-book-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <h2 class="book-modal__title" id="bookModalTitle" data-i18n="contact.bookTitle">Réserver un appel</h2>
+      <div class="book-modal__frame"><iframe id="bookFrame" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1FEFNkjruyK4L4Y2axm3_zBMltaPrsEAC48kKvWi5j5NvzgAVPdmmp-zyBXu7Gl4wBJKQxhL_i?gv=true" title="Réserver un appel — Appel découverte" loading="lazy"></iframe></div>
+      <p class="book-modal__fallback"><a href="https://calendar.app.google/KNFZAm7fcUqLYq7L6" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.bookOpen">Ouvrir le calendrier en plein écran</span> <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </div>
+
   <!-- Visionneuse Reels plein écran (Vidéo & Design) -->
   <div class="reel-view" id="reelView" hidden role="dialog" aria-modal="true" aria-label="Visionneuse plein écran">
     <span class="reel-view__count" id="reelCount"></span>
@@ -494,6 +509,6 @@
     </div>
   </div>
   <script src="assets/js/config.js?v=20261222az"></script>
-  <script src="assets/js/main.js?v=20261222cm"></script>
+  <script src="assets/js/main.js?v=20261222cn"></script>
 </body>
 </html>

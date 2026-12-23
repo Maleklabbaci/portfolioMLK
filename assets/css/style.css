@@ -1553,3 +1553,22 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
 .booking__fallback a{color:#6B6862;text-decoration:none}
 .booking__fallback a:hover{color:#0071E3;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.booking__frame iframe{height:680px}}
+.book-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:9px;background:#0071E3;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 32px rgba(0,113,227,.35);transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .3s ease}
+.book-fab:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,113,227,.42)}
+.book-fab:active{transform:translateY(0)}
+.book-fab svg{width:18px;height:18px;flex:none}
+.book-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(10px)}
+.book-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px}
+.book-modal[hidden]{display:none}
+.book-modal__backdrop{position:absolute;inset:0;background:rgba(20,20,22,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.book-modal__card{position:relative;width:min(720px,100%);background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 32px 90px rgba(0,0,0,.35);animation:bookIn .35s var(--ease)}
+@keyframes bookIn{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.book-modal__title{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#141414;margin:0;padding:22px 64px 10px 24px}
+.book-modal__close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,20,20,.06);color:#141414;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.book-modal__close:hover{background:rgba(20,20,20,.12)}
+.book-modal__close svg{width:16px;height:16px}
+.book-modal__frame iframe{display:block;width:100%;height:clamp(440px,68vh,640px);border:0}
+.book-modal__fallback{margin:0;padding:12px 24px 20px;font-size:14px}
+.book-modal__fallback a{color:#6B6862;text-decoration:none}
+.book-modal__fallback a:hover{color:#0071E3;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.book-fab{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:12px 17px;font-size:14px}.book-modal{padding:10px}.book-modal__card{border-radius:18px}.book-modal__frame iframe{height:clamp(420px,66vh,600px)}}

@@ -190,6 +190,33 @@
   /* ---------------------------------------------------------
      1b. Formulaire de contact (FormSubmit AJAX -> e-mail direct)
      --------------------------------------------------------- */
+  function setupBookingFab() {
+    const fab = document.getElementById('bookFab');
+    const modal = document.getElementById('bookModal');
+    const frame = document.getElementById('bookFrame');
+    if (!fab || !modal) return;
+    let lastFocus = null;
+    function open() {
+      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const c = modal.querySelector('.book-modal__close');
+      if (c) c.focus({ preventScroll: true });
+    }
+    function close() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    fab.addEventListener('click', open);
+    modal.querySelectorAll('[data-book-close]').forEach(el => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    const booking = document.getElementById('booking');
+    if (booking && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach(en => fab.classList.toggle('is-hidden', en.isIntersecting)), { threshold: 0.12 }).observe(booking);
+    }
+  }
   function setupContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
@@ -1035,6 +1062,7 @@
      --------------------------------------------------------- */
   initSpotlight();
   setupContactForm();
+  setupBookingFab();
   applyLang(lang);
   setCv(false);
   onScroll();
