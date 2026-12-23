@@ -296,7 +296,7 @@
           col.className = 'cap-collage cap-collage--' + Math.min(c.thumbs.length, 8);
           c.thumbs.slice(0, 8).forEach(id => {
             const im = document.createElement('img');
-            im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600';
+            im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w500';
             im.alt = 'Visuel ' + c.label;
             im.loading = 'lazy';
             col.appendChild(im);
@@ -554,7 +554,7 @@
   const videoThumbs = ((SITE.showcase && SITE.showcase.video) || []).filter(it => it.thumb).slice(0, 6);
   if (previewCollage && videoThumbs.length) {
     previewCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy" decoding="async"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w500" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
@@ -688,7 +688,7 @@
   const craftHeroCollage = document.getElementById('craftHeroCollage');
   if (craftHeroCollage && typeof videoThumbs !== 'undefined' && videoThumbs.length) {
     craftHeroCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy" decoding="async"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w500" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   function fillCraftHero(key) {
