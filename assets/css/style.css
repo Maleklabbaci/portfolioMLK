@@ -1543,3 +1543,4 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
 /* ---------- Leadership : photos des cartes remplies (cover, sans bandes) ---------- */
 .real-grid--lead .real-card__media--img img,
 .real-card[data-craft="lead"] .real-card__media--img img{object-fit:cover}
+.contact__card--off{opacity:.55;pointer-events:none}
