@@ -214,7 +214,8 @@
         message: fld('message').value.trim(),
         _subject: 'Portfolio MLK — Nouveau message',
         _template: 'table',
-        _captcha: 'false'
+        _captcha: 'false',
+        _url: (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href)
       };
       if (btn) btn.disabled = true;
       if (btnLabel) btnLabel.textContent = t('contact.formSending');
