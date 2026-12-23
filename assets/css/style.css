@@ -1003,8 +1003,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 }
 
 /* ---------- Desktop : la photo remplit le hero sans l'allonger ---------- */
+/* Fondu par masque sur l'image elle-même : le bord gauche devient transparent,
+   donc aucune couture verticale possible (remplace le voile ::before). */
 @media (min-width:901px){
-  .hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%)}
+  .hero__media::before{display:none}
 }
 
 /* ---------- Desktop : fin du hero rééquilibrée (ni trop haute, ni trop basse) ---------- */
