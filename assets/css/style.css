@@ -1492,3 +1492,26 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
 
 /* ---------- Feuille Six Metiers descendue d\'un cran (16px) ---------- */
 .index-section{margin-top:-28px}
+
+/* ---------- Contact : formulaire d'envoi direct (FormSubmit AJAX) ---------- */
+.contact-form{max-width:1080px;margin:22px auto 0;background:#fff;border:1px solid rgba(22,32,51,.08);border-radius:26px;padding:34px;text-align:left;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.contact-form__title{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;color:#1D1D1F;margin:0 0 6px}
+.contact-form__intro{color:#6E6E73;margin:0 0 24px;font-size:1rem;line-height:1.5}
+.contact-form__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form__field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.contact-form__field label{font-size:.85rem;font-weight:600;color:#1D1D1F}
+.contact-form__field input,.contact-form__field textarea{font:inherit;font-size:1rem;color:#1D1D1F;background:#FBFBFD;border:1px solid rgba(22,32,51,.14);border-radius:16px;padding:13px 16px;width:100%;box-sizing:border-box;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+.contact-form__field textarea{resize:vertical;min-height:132px}
+.contact-form__field input:focus,.contact-form__field textarea:focus{border-color:#0071E3;background:#fff;box-shadow:0 0 0 4px rgba(0,113,227,.12)}
+.contact-form__btn{display:inline-flex;align-items:center;gap:8px;background:#0071E3;color:#fff;border:1px solid transparent;border-radius:999px;padding:14px 28px;font:inherit;font-size:.98rem;font-weight:600;cursor:pointer;transition:background .3s,transform .3s,opacity .3s}
+.contact-form__btn:hover{background:#0077ED;transform:translateY(-2px)}
+.contact-form__btn:disabled{opacity:.55;transform:none;cursor:wait}
+.contact-form__status{min-height:1.5em;margin:14px 0 0;font-size:.95rem;font-weight:500}
+.contact-form__status.is-ok{color:#14802e}
+.contact-form__status.is-err{color:#d92d20}
+.contact-form__honey{position:absolute!important;left:-9999px!important;top:-9999px!important;width:1px;height:1px;opacity:0}
+@media (max-width:700px){
+  .contact-form{padding:24px 20px;margin-top:18px}
+  .contact-form__row{grid-template-columns:1fr}
+  .contact-form__btn{width:100%;justify-content:center}
+}

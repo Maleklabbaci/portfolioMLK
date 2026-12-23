@@ -80,7 +80,7 @@
       'folio.intro':'Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.',
       'folio.btn1':'Tout le portfolio sites web','folio.btn2':'Portfolio social & vidéo','folio.visit':'Voir le projet ↗',
       'cv.download':'Télécharger le CV (PDF, anglais)',
-      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler',
+      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler','contact.formTitle':'Écris-moi directement','contact.formIntro':'Un projet en tête ? Laisse-moi un message ici — je réponds sous 24 h.','contact.formName':'Nom','contact.formEmail':'E-mail','contact.formMessage':'Message','contact.formPhName':'Ton nom','contact.formPhEmail':'ton@email.com','contact.formPhMsg':'Bonjour Abdelmalek, j’ai un projet…','contact.formSend':'Envoyer le message','contact.formSending':'Envoi en cours…','contact.formOk':'Merci ! Ton message est bien envoyé — je te réponds très vite.','contact.formErr':'Oups, l’envoi a échoué. Écris-moi directement à abdelmaleklabbaci01@gmail.com',
       'footer.top':'Retour en haut','footer.note':'Fondateur & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · IA · Growth · Image',
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
@@ -146,7 +146,7 @@
       'folio.intro':'A selection of sites and creative work from the iVISION studio. Click a screenshot to open the project.',
       'folio.btn1':'Full web portfolio','folio.btn2':'Social & video portfolio','folio.visit':'View project ↗',
       'cv.download':'Download résumé (PDF)',
-      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call',
+      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call','contact.formTitle':'Write to me directly','contact.formIntro':'Got a project in mind? Drop me a message here — I reply within 24h.','contact.formName':'Name','contact.formEmail':'Email','contact.formMessage':'Message','contact.formPhName':'Your name','contact.formPhEmail':'you@email.com','contact.formPhMsg':'Hi Abdelmalek, I have a project…','contact.formSend':'Send message','contact.formSending':'Sending…','contact.formOk':'Thank you! Your message is on its way — I’ll get back to you fast.','contact.formErr':'Oops, sending failed. Email me directly at abdelmaleklabbaci01@gmail.com',
       'footer.top':'Back to top','footer.note':'Founder & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · AI · Growth · Image',
       'ui.localtime':'LOCAL TIME','wa.label':'Chat with me'
     }
@@ -162,6 +162,10 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (key in dict) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const key = el.getAttribute('data-i18n-ph');
+      if (key in dict) el.placeholder = dict[key];
     });
     const panel = document.getElementById('cvPanel');
     if (panel && panel.classList.contains('is-open')) {
@@ -181,6 +185,57 @@
     });
     updateClock();
     try { localStorage.setItem('pf2-lang', lang); } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------
+     1b. Formulaire de contact (FormSubmit AJAX -> e-mail direct)
+     --------------------------------------------------------- */
+  function setupContactForm() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    const status = document.getElementById('cfStatus');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnLabel = btn ? btn.querySelector('[data-i18n="contact.formSend"]') : null;
+    const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
+    const fld = (n) => form.querySelector('[name="' + n + '"]');
+    function setStatus(msg, kind) {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle('is-ok', kind === 'ok');
+      status.classList.toggle('is-err', kind === 'err');
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honey = fld('_honey');
+      if (honey && honey.value) { setStatus(t('contact.formOk'), 'ok'); form.reset(); return; }
+      const data = {
+        name: fld('name').value.trim(),
+        email: fld('email').value.trim(),
+        message: fld('message').value.trim(),
+        _subject: 'Portfolio MLK — Nouveau message',
+        _template: 'table',
+        _captcha: 'false'
+      };
+      if (btn) btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = t('contact.formSending');
+      setStatus('', '');
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/abdelmaleklabbaci01@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !(json.success === true || json.success === 'true')) throw new Error('send failed');
+        setStatus(t('contact.formOk'), 'ok');
+        form.reset();
+      } catch (err) {
+        setStatus(t('contact.formErr'), 'err');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnLabel) btnLabel.textContent = t('contact.formSend');
+      }
+    });
   }
 
   /* ---------------------------------------------------------
@@ -969,6 +1024,7 @@
      9. Init
      --------------------------------------------------------- */
   initSpotlight();
+  setupContactForm();
   applyLang(lang);
   setCv(false);
   onScroll();
