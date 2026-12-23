@@ -1516,13 +1516,14 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
   .contact-form__btn{width:100%;justify-content:center}
 }
 
-/* ---------- Hero : photo bureau iVISION + avatar CEO en cercle ---------- */
-.hero__avatar{position:absolute;z-index:3;left:20px;top:68px;width:92px;height:92px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 34px rgba(15,23,42,.28);background:#EEF1F4}
-.hero__avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-@media (min-width:901px){
-  .hero__media img{object-position:62% 42%}
-}
-@media (max-width:900px){
-  .hero__avatar{left:auto;right:16px;top:74px;width:64px;height:64px;border-width:2px}
-  .hero__media img{object-position:60% 30%}
+/* ---------- À propos : photo bureau iVISION + portrait CEO en cercle ---------- */
+.about__media img{object-position:60% 42%}
+.about__ceo{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:12px}
+.about__avatar{width:86px;height:86px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 34px rgba(15,23,42,.30);flex:none;background:#EEF1F4}
+.about__avatar img{object-position:center 18%}
+.about__ceo-label{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:600;color:#1D1D1F;box-shadow:0 10px 26px rgba(15,23,42,.18);white-space:nowrap}
+@media (max-width:700px){
+  .about__ceo{left:12px;bottom:12px;gap:10px}
+  .about__avatar{width:62px;height:62px}
+  .about__ceo-label{font-size:.78rem;padding:8px 13px}
 }
