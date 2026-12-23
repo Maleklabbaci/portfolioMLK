@@ -1527,3 +1527,15 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
   .about__avatar{width:62px;height:62px}
   .about__ceo-label{font-size:.78rem;padding:8px 13px}
 }
+
+/* ---------- Carte iVISION : badge CEO en cercle sur la photo ---------- */
+.real-card__media--img{position:relative}
+.real-ceo{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px}
+.real-ceo__avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.30);flex:none;background:#EEF1F4}
+.real-ceo__avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.real-ceo__label{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:600;color:#1D1D1F;box-shadow:0 10px 26px rgba(15,23,42,.18);white-space:nowrap}
+@media (max-width:700px){
+  .real-ceo{left:10px;bottom:10px;gap:8px}
+  .real-ceo__avatar{width:48px;height:48px}
+  .real-ceo__label{font-size:.72rem;padding:7px 12px}
+}

@@ -380,6 +380,7 @@
           } else if (it.img) {
             media = '<div class="real-card__media real-card__media--img">'
               + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">'
+              + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '')
               + '</div>';
           } else if (cat.key === 'dev') {
             media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
@@ -438,7 +439,7 @@
                   + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
                   + '</div>';
               } else if (it.img) {
-                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy"></div>';
+                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">' + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '') + '</div>';
               } else {
                 media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
               }
