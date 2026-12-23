@@ -1005,8 +1005,11 @@ body{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"SF Pro Text"
 /* ---------- Desktop : la photo remplit le hero sans l'allonger ---------- */
 /* Fondu par masque sur l'image elle-même : le bord gauche devient transparent,
    donc aucune couture verticale possible (remplace le voile ::before). */
+/* animation:none : le zoom lent en scale (heroZoom, 16s) creait une couture d'1px
+   au bord de la photo pendant toute l'animation (mesure : marche ~9 niveaux avec,
+   ~0 sans). On garde l'etat final fixe, visuellement identique. */
 @media (min-width:901px){
-  .hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%)}
+  .hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 12%,rgba(0,0,0,.55) 26%,#000 45%)}
   .hero__media::before{display:none}
 }
 
@@ -1486,3 +1489,86 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
 .menu.is-open nav a:nth-child(4){animation-delay:.15s}
 .menu.is-open nav a:nth-child(5){animation-delay:.2s}
 .menu.is-open nav a:nth-child(6){animation-delay:.25s}
+
+/* ---------- Feuille Six Metiers descendue d\'un cran (16px) ---------- */
+.index-section{margin-top:-28px}
+
+/* ---------- Contact : formulaire d'envoi direct (FormSubmit AJAX) ---------- */
+.contact-form{max-width:1080px;margin:22px auto 0;background:#fff;border:1px solid rgba(22,32,51,.08);border-radius:26px;padding:34px;text-align:left;box-shadow:0 12px 32px rgba(15,23,42,.05)}
+.contact-form__title{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;color:#1D1D1F;margin:0 0 6px}
+.contact-form__intro{color:#6E6E73;margin:0 0 24px;font-size:1rem;line-height:1.5}
+.contact-form__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form__field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.contact-form__field label{font-size:.85rem;font-weight:600;color:#1D1D1F}
+.contact-form__field input,.contact-form__field textarea{font:inherit;font-size:1rem;color:#1D1D1F;background:#FBFBFD;border:1px solid rgba(22,32,51,.14);border-radius:16px;padding:13px 16px;width:100%;box-sizing:border-box;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+.contact-form__field textarea{resize:vertical;min-height:132px}
+.contact-form__field input:focus,.contact-form__field textarea:focus{border-color:#0071E3;background:#fff;box-shadow:0 0 0 4px rgba(0,113,227,.12)}
+.contact-form__btn{display:inline-flex;align-items:center;gap:8px;background:#0071E3;color:#fff;border:1px solid transparent;border-radius:999px;padding:14px 28px;font:inherit;font-size:.98rem;font-weight:600;cursor:pointer;transition:background .3s,transform .3s,opacity .3s}
+.contact-form__btn:hover{background:#0077ED;transform:translateY(-2px)}
+.contact-form__btn:disabled{opacity:.55;transform:none;cursor:wait}
+.contact-form__status{min-height:1.5em;margin:14px 0 0;font-size:.95rem;font-weight:500}
+.contact-form__status.is-ok{color:#14802e}
+.contact-form__status.is-err{color:#d92d20}
+.contact-form__honey{position:absolute!important;left:-9999px!important;top:-9999px!important;width:1px;height:1px;opacity:0}
+@media (max-width:700px){
+  .contact-form{padding:24px 20px;margin-top:18px}
+  .contact-form__row{grid-template-columns:1fr}
+  .contact-form__btn{width:100%;justify-content:center}
+}
+
+/* ---------- À propos : photo bureau iVISION + portrait CEO en cercle ---------- */
+.about__media img{object-position:60% 42%}
+.about__ceo{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:12px}
+.about__avatar{width:86px;height:86px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 34px rgba(15,23,42,.30);flex:none;background:#EEF1F4}
+.about__avatar img{object-position:center 18%}
+.about__ceo-label{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:600;color:#1D1D1F;box-shadow:0 10px 26px rgba(15,23,42,.18);white-space:nowrap}
+@media (max-width:700px){
+  .about__ceo{left:12px;bottom:12px;gap:10px}
+  .about__avatar{width:62px;height:62px}
+  .about__ceo-label{font-size:.78rem;padding:8px 13px}
+}
+
+/* ---------- Carte iVISION : badge CEO en cercle sur la photo ---------- */
+.real-card__media--img{position:relative}
+.real-ceo{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px}
+.real-ceo__avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.30);flex:none;background:#EEF1F4}
+.real-ceo__avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.real-ceo__label{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.08);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:600;color:#1D1D1F;box-shadow:0 10px 26px rgba(15,23,42,.18);white-space:nowrap}
+@media (max-width:700px){
+  .real-ceo{left:10px;bottom:10px;gap:8px}
+  .real-ceo__avatar{width:48px;height:48px}
+  .real-ceo__label{font-size:.72rem;padding:7px 12px}
+}
+
+/* ---------- Leadership : photos des cartes remplies (cover, sans bandes) ---------- */
+.real-grid--lead .real-card__media--img img,
+.real-card[data-craft="lead"] .real-card__media--img img{object-fit:cover}
+.contact__card--off{opacity:.55;pointer-events:none}
+.booking{margin-top:clamp(40px,6vw,64px)}
+.booking__title{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#141414}
+.booking__intro{color:#6B6862;margin:0 0 20px;font-size:16px;line-height:1.5}
+.booking__frame{border-radius:24px;overflow:hidden;border:1px solid rgba(20,20,20,.09);background:#fff;box-shadow:0 24px 60px rgba(15,23,42,.08)}
+.booking__frame iframe{display:block;width:100%;height:640px;border:0}
+.booking__fallback{margin-top:14px;font-size:14px}
+.booking__fallback a{color:#6B6862;text-decoration:none}
+.booking__fallback a:hover{color:#0071E3;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.booking__frame iframe{height:680px}}
+.book-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:9px;background:#0071E3;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 32px rgba(0,113,227,.35);transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .3s ease}
+.book-fab:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,113,227,.42)}
+.book-fab:active{transform:translateY(0)}
+.book-fab svg{width:18px;height:18px;flex:none}
+.book-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(10px)}
+.book-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px}
+.book-modal[hidden]{display:none}
+.book-modal__backdrop{position:absolute;inset:0;background:rgba(20,20,22,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.book-modal__card{position:relative;width:min(720px,100%);background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 32px 90px rgba(0,0,0,.35);animation:bookIn .35s var(--ease)}
+@keyframes bookIn{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.book-modal__title{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#141414;margin:0;padding:22px 64px 10px 24px}
+.book-modal__close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,20,20,.06);color:#141414;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.book-modal__close:hover{background:rgba(20,20,20,.12)}
+.book-modal__close svg{width:16px;height:16px}
+.book-modal__frame iframe{display:block;width:100%;height:clamp(440px,68vh,640px);border:0}
+.book-modal__fallback{margin:0;padding:12px 24px 20px;font-size:14px}
+.book-modal__fallback a{color:#6B6862;text-decoration:none}
+.book-modal__fallback a:hover{color:#0071E3;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.book-fab{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:12px 17px;font-size:14px}.book-modal{padding:10px}.book-modal__card{border-radius:18px}.book-modal__frame iframe{height:clamp(420px,66vh,600px)}}

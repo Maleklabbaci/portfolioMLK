@@ -54,7 +54,7 @@
       'c2':'Assistant de discussion pour entreprises : réponses en français et darija, démo et espace personnel.',
       'c3':'Programme de fidélité digital : QR code intelligent, validation sécurisée et notifications en temps réel.',
       'c4':'Gestion social media du club : affiches match day, compositing, lumière et typographie.',
-      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'six métiers.',
+      'about.tag':'À PROPOS','about.l1':'Un profil,','about.l2':'six métiers.','about.role':'Fondateur & CEO · iVISION Agency',
       'about.text':"CEO & Founder d'iVISION Agency — également CEO de Sawtify et eFOLIO. Développement SaaS, automatisation IA et croissance de plus de 40 comptes clients. Direction artistique et production visuelle depuis 2018.",
       'cv.toggle':'Parcours & compétences','cv.hide':'Masquer le parcours','cv.exp':'EXPÉRIENCE',
       'cv.e1':'Fondateur & Marketing Manager · iVISION Agency (40+ comptes clients)',
@@ -80,7 +80,7 @@
       'folio.intro':'Une sélection de sites et de créations sortis du studio iVISION. Clique sur une capture pour ouvrir le projet.',
       'folio.btn1':'Tout le portfolio sites web','folio.btn2':'Portfolio social & vidéo','folio.visit':'Voir le projet ↗',
       'cv.download':'Télécharger le CV (PDF, anglais)',
-      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler',
+      'contact.tag':'CONTACT','contact.title':'Parlons.','contact.phone':'Ou au','contact.intro':'Un projet, une idée, une collaboration ? Écris-moi — je réponds vite.','contact.ctaMail':'Écrire un e-mail','contact.ctaBook':'Réserver un appel','contact.bookTitle':'Réserver un appel','contact.bookIntro':'Choisis un créneau ci-dessous — je te confirme dans la foulée.','contact.bookOpen':'Ouvrir le calendrier en plein écran','contact.locationLabel':'Basé à','contact.telLabel':'Téléphone','contact.ctaCall':'Appeler','contact.formTitle':'Écris-moi directement','contact.formIntro':'Un projet en tête ? Laisse-moi un message ici — je réponds sous 24 h.','contact.formName':'Nom','contact.formEmail':'E-mail','contact.formMessage':'Message','contact.formPhName':'Ton nom','contact.formPhEmail':'ton@email.com','contact.formPhMsg':'Bonjour Abdelmalek, j’ai un projet…','contact.formSend':'Envoyer le message','contact.formSending':'Envoi en cours…','contact.formOk':'Merci ! Ton message est bien envoyé — je te réponds très vite.','contact.formErr':'Oups, l’envoi a échoué. Écris-moi directement à abdelmaleklabbaci01@gmail.com','contact.waOff':'Indisponible pour le moment','contact.waOffNote':'Privilégiez l’e-mail ou le formulaire ci-dessous',
       'footer.top':'Retour en haut','footer.note':'Fondateur & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · IA · Growth · Image',
       'ui.localtime':'HEURE LOCALE','wa.label':'Discute avec moi'
     },
@@ -120,7 +120,7 @@
       'c2':'AI chat assistant for businesses: replies in French and Darja, demo and client area.',
       'c3':'Digital loyalty product: smart QR codes, secure validation and real-time notifications.',
       'c4':'Social media management for the club: match-day posters, compositing, light and typography.',
-      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'six crafts.',
+      'about.tag':'ABOUT','about.l1':'One profile,','about.l2':'six crafts.','about.role':'Founder & CEO · iVISION Agency',
       'about.text':'CEO & Founder of iVISION Agency — also CEO of Sawtify and eFOLIO. SaaS development, AI automation and growth for 40+ client accounts. Art direction and visual production since 2018.',
       'cv.toggle':'Background & skills','cv.hide':'Hide background','cv.exp':'EXPERIENCE',
       'cv.e1':'Founder & Marketing Manager · iVISION Agency (40+ client accounts)',
@@ -146,7 +146,7 @@
       'folio.intro':'A selection of sites and creative work from the iVISION studio. Click a screenshot to open the project.',
       'folio.btn1':'Full web portfolio','folio.btn2':'Social & video portfolio','folio.visit':'View project ↗',
       'cv.download':'Download résumé (PDF)',
-      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call',
+      'contact.tag':'CONTACT','contact.title':'Let’s talk.','contact.phone':'Or call','contact.intro':'A project, an idea, a collaboration? Drop me a line — I reply fast.','contact.ctaMail':'Write an email','contact.ctaBook':'Book a call','contact.bookTitle':'Book a call','contact.bookIntro':'Pick a slot below — I’ll confirm right away.','contact.bookOpen':'Open the calendar full screen','contact.locationLabel':'Based in','contact.telLabel':'Phone','contact.ctaCall':'Call','contact.formTitle':'Write to me directly','contact.formIntro':'Got a project in mind? Drop me a message here — I reply within 24h.','contact.formName':'Name','contact.formEmail':'Email','contact.formMessage':'Message','contact.formPhName':'Your name','contact.formPhEmail':'you@email.com','contact.formPhMsg':'Hi Abdelmalek, I have a project…','contact.formSend':'Send message','contact.formSending':'Sending…','contact.formOk':'Thank you! Your message is on its way — I’ll get back to you fast.','contact.formErr':'Oops, sending failed. Email me directly at abdelmaleklabbaci01@gmail.com','contact.waOff':'Unavailable for now','contact.waOffNote':'Please use email or the form below',
       'footer.top':'Back to top','footer.note':'Founder & CEO · iVISION · Sawtify · eFOLIO','footer.tagline':'Code · AI · Growth · Image',
       'ui.localtime':'LOCAL TIME','wa.label':'Chat with me'
     }
@@ -162,6 +162,10 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (key in dict) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const key = el.getAttribute('data-i18n-ph');
+      if (key in dict) el.placeholder = dict[key];
     });
     const panel = document.getElementById('cvPanel');
     if (panel && panel.classList.contains('is-open')) {
@@ -181,6 +185,93 @@
     });
     updateClock();
     try { localStorage.setItem('pf2-lang', lang); } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------
+     1b. Formulaire de contact (FormSubmit AJAX -> e-mail direct)
+     --------------------------------------------------------- */
+  function setupBookingFab() {
+    const fab = document.getElementById('bookFab');
+    const modal = document.getElementById('bookModal');
+    const frame = document.getElementById('bookFrame');
+    if (!fab || !modal) return;
+    let lastFocus = null;
+    function open() {
+      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const c = modal.querySelector('.book-modal__close');
+      if (c) c.focus({ preventScroll: true });
+    }
+    function close() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    fab.addEventListener('click', open);
+    modal.querySelectorAll('[data-book-close]').forEach(el => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    const booking = document.getElementById('booking');
+    if (booking && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach(en => fab.classList.toggle('is-hidden', en.isIntersecting)), { threshold: 0.12 }).observe(booking);
+    }
+  }
+  function setupContactForm() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    const status = document.getElementById('cfStatus');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnLabel = btn ? btn.querySelector('[data-i18n="contact.formSend"]') : null;
+    const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
+    const fld = (n) => form.querySelector('[name="' + n + '"]');
+    function setStatus(msg, kind) {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle('is-ok', kind === 'ok');
+      status.classList.toggle('is-err', kind === 'err');
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honey = fld('_honey');
+      if (honey && honey.value) { setStatus(t('contact.formOk'), 'ok'); form.reset(); return; }
+      const data = {
+        name: fld('name').value.trim(),
+        email: fld('email').value.trim(),
+        message: fld('message').value.trim(),
+        _subject: 'Portfolio MLK — Nouveau message',
+        _template: 'table',
+        _captcha: 'false',
+        _url: (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href)
+      };
+      if (btn) btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = t('contact.formSending');
+      setStatus('', '');
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/abdelmaleklabbaci01@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !(json.success === true || json.success === 'true')) throw new Error('send failed');
+        setStatus(t('contact.formOk'), 'ok');
+        form.reset();
+      } catch (err) {
+        setStatus(t('contact.formErr'), 'err');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnLabel) btnLabel.textContent = t('contact.formSend');
+      }
+    });
+    const bookBtn = document.querySelector('.contact-hero__ghost');
+    const booking = document.getElementById('booking');
+    if (bookBtn && booking) {
+      bookBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   }
 
   /* ---------------------------------------------------------
@@ -241,7 +332,7 @@
           col.className = 'cap-collage cap-collage--' + Math.min(c.thumbs.length, 8);
           c.thumbs.slice(0, 8).forEach(id => {
             const im = document.createElement('img');
-            im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600';
+            im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w500';
             im.alt = 'Visuel ' + c.label;
             im.loading = 'lazy';
             col.appendChild(im);
@@ -319,12 +410,13 @@
           let media = '';
           if (it.thumb) {
             media = '<div class="real-card__media real-card__media--thumb">'
-              + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+              + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="' + esc(it.name) + '" loading="lazy" decoding="async">'
               + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
               + '</div>';
           } else if (it.img) {
             media = '<div class="real-card__media real-card__media--img">'
-              + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">'
+              + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy" decoding="async">'
+              + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '')
               + '</div>';
           } else if (cat.key === 'dev') {
             media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
@@ -379,11 +471,11 @@
               let media = '';
               if (it.thumb) {
                 media = '<div class="real-card__media real-card__media--thumb">'
-                  + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+                  + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="' + esc(it.name) + '" loading="lazy" decoding="async">'
                   + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
                   + '</div>';
               } else if (it.img) {
-                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy"></div>';
+                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy" decoding="async">' + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '') + '</div>';
               } else {
                 media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
               }
@@ -498,7 +590,7 @@
   const videoThumbs = ((SITE.showcase && SITE.showcase.video) || []).filter(it => it.thumb).slice(0, 6);
   if (previewCollage && videoThumbs.length) {
     previewCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w500" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
@@ -632,7 +724,7 @@
   const craftHeroCollage = document.getElementById('craftHeroCollage');
   if (craftHeroCollage && typeof videoThumbs !== 'undefined' && videoThumbs.length) {
     craftHeroCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w500" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   function fillCraftHero(key) {
@@ -772,7 +864,7 @@
       ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
       : (it.img ? 'assets/img/' + it.img : '');
     if (!src) return '';
-    let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy">';
+    let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy" decoding="async">';
     if (key === 'video' && it.thumb) {
       const watchLabel = (I18N[lang] && I18N[lang]['real.watchOnDrive']) || 'Watch on Drive';
       html += '<button type="button" class="reel-watch" data-video-id="' + reelEsc(it.thumb) + '" aria-label="' + reelEsc(watchLabel) + '">' + REEL_PLAY + '</button>';
@@ -863,7 +955,7 @@
         if (!media || !slide) return;
         const idx = [...track.children].indexOf(slide);
         const item = (SITE.showcase[reelCat] || [])[idx];
-        media.innerHTML = '<iframe class="reel-embed" src="https://drive.google.com/file/d/' + encodeURIComponent(btn.dataset.videoId) + '/preview" title="' + reelEsc(item ? item.name : 'Vidéo') + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+        media.innerHTML = '<iframe class="reel-embed" src="https://drive.google.com/file/d/' + encodeURIComponent(btn.dataset.videoId) + '/preview" title="' + reelEsc(item ? item.name : 'Vidéo') + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" decoding="async"></iframe>';
       });
       document.addEventListener('keydown', e => {
         if (!isReelOpen()) return;
@@ -969,6 +1061,8 @@
      9. Init
      --------------------------------------------------------- */
   initSpotlight();
+  setupContactForm();
+  setupBookingFab();
   applyLang(lang);
   setCv(false);
   onScroll();
