@@ -22,7 +22,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222da">
+  <link rel="preload" as="image" href="assets/img/abdelmalek-hero.webp?v=20261222b" fetchpriority="high">
+<link rel="preload" href="assets/fonts/sf-pro-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sf-pro-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261222da">
   <script>try{var h=location.hash||'',p='home';if(h.indexOf('#/craft/')===0||h.indexOf('#cat-')===0)p='craft';else if(h==='#/projets'||h==='#workMobile'||h==='#allProjects'||h==='#work')p='projets';else if(h==='#/realisations'||h==='#portfolio'||h==='#realisations'||h==='#craftHub')p='realisations';else if(h==='#/apropos'||h==='#about')p='apropos';else if(h==='#/contact'||h==='#contact')p='contact';document.documentElement.dataset.page=p;}catch(e){}</script>
 </head>
 <body>
@@ -115,7 +118,7 @@
         </ul>
         <p class="index-note"><span class="note--hover" data-i18n="index.note">Survole un pôle pour l'aperçu · clique pour arriver au détail du métier</span><span class="note--touch" data-i18n="index.noteTouch">Touche un pôle pour arriver au détail du métier</span></p>
       </div>
-      <div class="preview" id="preview" aria-hidden="true"><img id="previewImg" src="assets/img/lead-preview.webp?v=5" alt=""><div class="preview__collage" id="previewCollage" hidden></div></div>
+      <div class="preview" id="preview" aria-hidden="true"><img id="previewImg" src="assets/img/lead-preview.webp?v=5" alt="" loading="lazy" decoding="async"><div class="preview__collage" id="previewCollage" hidden></div></div>
     </section>
 
     <!-- ================= LA SUITE (fin de l'accueil) ================= -->
@@ -145,7 +148,7 @@
             <a class="craft-hero__cta" href="#allProjects"><span data-i18n="proj.scroll">Voir les projets</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="craft-hero__visual"><img src="assets/img/real-movesmart.webp" alt="Capture du site MoveSmart, immobilier à Dubaï"></div>
+        <div class="craft-hero__visual"><img loading="lazy" decoding="async"></div>
       </div>
     </section>
 
@@ -180,7 +183,7 @@
           <article class="work-m__item line" data-anim>
             <a class="work-m__shot" href="https://movesmart-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">
               <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">movesmart-ecru.vercel.app</span></div>
-                <div class="shot__screen"><img src="assets/img/real-movesmart.webp" alt="Capture complète du site MoveSmart" loading="lazy"></div><span class="shot__tag">MoveSmart</span></div>
+                <div class="shot__screen"><img src="assets/img/real-movesmart.webp" alt="Capture complète du site MoveSmart" loading="lazy" decoding="async"></div><span class="shot__tag">MoveSmart</span></div>
             </a>
             <div class="work-m__text">
               <span class="work-m__meta">01 / <span data-i18n="cat1">DÉVELOPPEMENT &amp; SAAS</span></span>
@@ -192,7 +195,7 @@
           <article class="work-m__item line" data-anim>
             <a class="work-m__shot" href="https://ivision.agency/portfolio-sites-web-algerie.html" data-bind-href="portfolioSites" target="_blank" rel="noopener noreferrer">
               <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio sites web</span></div>
-                <div class="shot__screen"><img src="assets/img/real-jawebflow.webp" alt="Capture complète du site JawebFlow" loading="lazy"></div><span class="shot__tag">JawebFlow</span></div>
+                <div class="shot__screen"><img src="assets/img/real-jawebflow.webp" alt="Capture complète du site JawebFlow" loading="lazy" decoding="async"></div><span class="shot__tag">JawebFlow</span></div>
             </a>
             <div class="work-m__text">
               <span class="work-m__meta">02 / <span data-i18n="cat2">IA &amp; AUTOMATISATION</span></span>
@@ -204,7 +207,7 @@
           <article class="work-m__item line" data-anim>
             <a class="work-m__shot" href="https://fidali.vercel.app/" target="_blank" rel="noopener noreferrer">
               <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">fidali.vercel.app</span></div>
-                <div class="shot__screen"><img src="assets/img/real-fidali.webp" alt="Capture complète du site Fidali" loading="lazy"></div><span class="shot__tag">Fidali</span></div>
+                <div class="shot__screen"><img src="assets/img/real-fidali.webp" alt="Capture complète du site Fidali" loading="lazy" decoding="async"></div><span class="shot__tag">Fidali</span></div>
             </a>
             <div class="work-m__text">
               <span class="work-m__meta">03 / <span data-i18n="cat3">GROWTH &amp; E-COMMERCE</span></span>
@@ -216,7 +219,7 @@
           <article class="work-m__item line" data-anim>
             <a class="work-m__shot" href="https://ivision.agency/portfolio-social-media-algerie.html" data-bind-href="portfolioSocial" target="_blank" rel="noopener noreferrer">
               <div class="shot"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">ivision.agency · portfolio social & vidéo</span></div>
-                <div class="shot__screen"><img src="assets/img/real-msc.webp" alt="Deux affiches Match Day MS Cherchell" loading="lazy"></div><span class="shot__tag">MS Cherchell</span></div>
+                <div class="shot__screen"><img src="assets/img/real-msc.webp" alt="Deux affiches Match Day MS Cherchell" loading="lazy" decoding="async"></div><span class="shot__tag">MS Cherchell</span></div>
             </a>
             <div class="work-m__text">
               <span class="work-m__meta">04 / <span data-i18n="cat4">DIRECTION ARTISTIQUE</span></span>
@@ -243,7 +246,7 @@
             <a class="craft-hero__back" href="#craftHub"><span aria-hidden="true">↓</span> <span data-i18n="craft.back">Tous les métiers</span></a>
           </div>
         </div>
-        <div class="craft-hero__visual"><img src="assets/img/real-jawebflow.webp" alt="Capture du site JawebFlow"></div>
+        <div class="craft-hero__visual"><img loading="lazy" decoding="async"></div>
       </div>
     </section>
 
@@ -276,12 +279,12 @@
         <h2 class="craft-hub__title" data-reveal data-i18n="hub.title">Six métiers, six pages.</h2>
         <p class="craft-hub__text" data-anim data-i18n="hub.text">Choisis un métier : chaque craft a sa propre page, avec ses projets en détail.</p>
         <div class="craft-hub__grid">
-          <a class="craft-hub__card" href="#/craft/lead"><span class="craft-hub__thumb"><img src="assets/img/lead-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">01</span><h3 data-i18n="p0">Leadership &amp; CEO</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/dev"><span class="craft-hub__thumb"><img src="assets/img/dev-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">02</span><h3 data-i18n="p1">Développement Web &amp; Logiciel</h3><span class="craft-hub__count">13 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/ai"><span class="craft-hub__thumb"><img src="assets/img/ai-preview.webp?v=6" alt="" loading="lazy"></span><span class="craft-hub__num">03</span><h3 data-i18n="p2">IA &amp; Automatisation</h3><span class="craft-hub__count">22 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/video"><span class="craft-hub__thumb"><img src="https://drive.google.com/thumbnail?id=1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-&sz=w600" alt="" loading="lazy"></span><span class="craft-hub__num">04</span><h3 data-i18n="p5">Filmmaking &amp; Editing</h3><span class="craft-hub__count">48 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/design"><span class="craft-hub__thumb"><img src="assets/img/design-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">05</span><h3 data-i18n="p4">Design &amp; Direction Artistique</h3><span class="craft-hub__count">47 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
-          <a class="craft-hub__card" href="#/craft/growth"><span class="craft-hub__thumb"><img src="assets/img/growth-preview.webp?v=5" alt="" loading="lazy"></span><span class="craft-hub__num">06</span><h3 data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</h3><span class="craft-hub__count">8 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/lead"><span class="craft-hub__thumb"><img src="assets/img/lead-preview.webp?v=5" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">01</span><h3 data-i18n="p0">Leadership &amp; CEO</h3><span class="craft-hub__count">4 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/dev"><span class="craft-hub__thumb"><img src="assets/img/dev-preview.webp?v=5" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">02</span><h3 data-i18n="p1">Développement Web &amp; Logiciel</h3><span class="craft-hub__count">13 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/ai"><span class="craft-hub__thumb"><img src="assets/img/ai-preview.webp?v=6" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">03</span><h3 data-i18n="p2">IA &amp; Automatisation</h3><span class="craft-hub__count">22 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/video"><span class="craft-hub__thumb"><img src="https://drive.google.com/thumbnail?id=1Av_YYq_H8Ur0CbyGiyg6B0N1EDx2ZJA-&sz=w600" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">04</span><h3 data-i18n="p5">Filmmaking &amp; Editing</h3><span class="craft-hub__count">48 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/design"><span class="craft-hub__thumb"><img src="assets/img/design-preview.webp?v=5" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">05</span><h3 data-i18n="p4">Design &amp; Direction Artistique</h3><span class="craft-hub__count">47 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
+          <a class="craft-hub__card" href="#/craft/growth"><span class="craft-hub__thumb"><img src="assets/img/growth-preview.webp?v=5" alt="" loading="lazy" decoding="async"></span><span class="craft-hub__num">06</span><h3 data-i18n="p3">Marketing Digital, Growth &amp; E-commerce</h3><span class="craft-hub__count">8 <span data-i18n="craft.projects">projets</span> <span aria-hidden="true">↗</span></span></a>
         </div>
       </div>
     </section>
@@ -300,7 +303,7 @@
             <a class="craft-hero__back" href="#/realisations"><span aria-hidden="true">←</span> <span data-i18n="craft.back">Tous les métiers</span></a>
           </div>
         </div>
-        <div class="craft-hero__visual"><div class="craft-hero__collage" id="craftHeroCollage" hidden></div><img id="craftHeroImg" src="assets/img/lead-preview.webp?v=5" alt="Leadership &amp; CEO"></div>
+        <div class="craft-hero__visual"><div class="craft-hero__collage" id="craftHeroCollage" hidden></div><img id="craftHeroImg" src="assets/img/lead-preview.webp?v=5" alt="Leadership &amp; CEO" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
@@ -380,7 +383,7 @@
 
         <div class="about__sign"><span data-bind="name">Abdelmalek Labbaci</span><span data-bind="location">Alger, Algérie</span></div>
       </div>
-      <div class="about__media" data-anim><img src="assets/img/ivision-office.webp?v=1" alt="Bureaux de iVISION Agency" loading="lazy"><div class="about__ceo"><span class="about__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci"></span><span class="about__ceo-label" data-i18n="about.role">Fondateur &amp; CEO · iVISION Agency</span></div></div>
+      <div class="about__media" data-anim><img src="assets/img/ivision-office.webp?v=1" alt="Bureaux de iVISION Agency" loading="lazy" decoding="async"><div class="about__ceo"><span class="about__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci" loading="lazy" decoding="async"></span><span class="about__ceo-label" data-i18n="about.role">Fondateur &amp; CEO · iVISION Agency</span></div></div>
     </section>
 
     <!-- ================= CONTACT ================= -->
@@ -403,7 +406,7 @@
           </div>
         </div>
         <div class="craft-hero__visual contact-hero__visual">
-          <img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci en costume" fetchpriority="high">
+          <img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt="Abdelmalek Labbaci en costume" loading="lazy" decoding="async">
           <span class="contact-hero__chip"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponible pour nouveaux projets</span></span>
         </div>
       </div>
@@ -494,6 +497,6 @@
     </div>
   </div>
   <script src="assets/js/config.js?v=20261222az"></script>
-  <script src="assets/js/main.js?v=20261222cg"></script>
+  <script src="assets/js/main.js?v=20261222ch"></script>
 </body>
 </html>

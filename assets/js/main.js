@@ -374,12 +374,12 @@
           let media = '';
           if (it.thumb) {
             media = '<div class="real-card__media real-card__media--thumb">'
-              + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+              + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="' + esc(it.name) + '" loading="lazy" decoding="async">'
               + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
               + '</div>';
           } else if (it.img) {
             media = '<div class="real-card__media real-card__media--img">'
-              + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">'
+              + '<img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy" decoding="async">'
               + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '')
               + '</div>';
           } else if (cat.key === 'dev') {
@@ -435,11 +435,11 @@
               let media = '';
               if (it.thumb) {
                 media = '<div class="real-card__media real-card__media--thumb">'
-                  + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w800" alt="' + esc(it.name) + '" loading="lazy">'
+                  + '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="' + esc(it.name) + '" loading="lazy" decoding="async">'
                   + (cat.key === 'video' ? '<span class="real-play" aria-hidden="true">▶</span>' : '')
                   + '</div>';
               } else if (it.img) {
-                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy">' + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '') + '</div>';
+                media = '<div class="real-card__media real-card__media--img"><img src="assets/img/' + esc(it.img) + '" alt="Capture du projet ' + esc(it.name) + '" loading="lazy" decoding="async">' + (it.ceoBadge ? '<span class="real-ceo"><span class="real-ceo__avatar"><img src="assets/img/abdelmalek-portrait.webp?v=20261222b" alt=""></span><span class="real-ceo__label" data-i18n="about.role">' + esc(I18N[lang]['about.role'] || '') + '</span></span>' : '') + '</div>';
               } else {
                 media = '<div class="real-card__media real-card__media--mono" aria-hidden="true"><span>' + esc(initials(it.name)) + '</span></div>';
               }
@@ -554,7 +554,7 @@
   const videoThumbs = ((SITE.showcase && SITE.showcase.video) || []).filter(it => it.thumb).slice(0, 6);
   if (previewCollage && videoThumbs.length) {
     previewCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   /* Ordre de l'index : lead, dev, ai, video, design, growth — les liens
@@ -688,7 +688,7 @@
   const craftHeroCollage = document.getElementById('craftHeroCollage');
   if (craftHeroCollage && typeof videoThumbs !== 'undefined' && videoThumbs.length) {
     craftHeroCollage.innerHTML = videoThumbs.map(it =>
-      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy"></span>'
+      '<span class="preview__cell"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w600" alt="" loading="lazy" decoding="async"></span>'
     ).join('');
   }
   function fillCraftHero(key) {
@@ -828,7 +828,7 @@
       ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.thumb) + '&sz=w1000'
       : (it.img ? 'assets/img/' + it.img : '');
     if (!src) return '';
-    let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy">';
+    let html = '<img src="' + reelEsc(src) + '" alt="' + reelEsc(it.name) + '" loading="lazy" decoding="async">';
     if (key === 'video' && it.thumb) {
       const watchLabel = (I18N[lang] && I18N[lang]['real.watchOnDrive']) || 'Watch on Drive';
       html += '<button type="button" class="reel-watch" data-video-id="' + reelEsc(it.thumb) + '" aria-label="' + reelEsc(watchLabel) + '">' + REEL_PLAY + '</button>';
@@ -919,7 +919,7 @@
         if (!media || !slide) return;
         const idx = [...track.children].indexOf(slide);
         const item = (SITE.showcase[reelCat] || [])[idx];
-        media.innerHTML = '<iframe class="reel-embed" src="https://drive.google.com/file/d/' + encodeURIComponent(btn.dataset.videoId) + '/preview" title="' + reelEsc(item ? item.name : 'Vidéo') + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+        media.innerHTML = '<iframe class="reel-embed" src="https://drive.google.com/file/d/' + encodeURIComponent(btn.dataset.videoId) + '/preview" title="' + reelEsc(item ? item.name : 'Vidéo') + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" decoding="async"></iframe>';
       });
       document.addEventListener('keydown', e => {
         if (!isReelOpen()) return;
