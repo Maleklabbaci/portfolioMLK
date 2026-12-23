@@ -1489,3 +1489,6 @@ body.menu-open .menu-btn__bars::after{transform:translateY(-3.5px) rotate(-45deg
 .menu.is-open nav a:nth-child(4){animation-delay:.15s}
 .menu.is-open nav a:nth-child(5){animation-delay:.2s}
 .menu.is-open nav a:nth-child(6){animation-delay:.25s}
+
+/* ---------- Feuille Six Metiers descendue d\'un cran (16px) ---------- */
+.index-section{margin-top:-28px}
